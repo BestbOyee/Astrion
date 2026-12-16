@@ -48,6 +48,44 @@ export const LAB_SIM_SPEED_LIMITS = {
   defaultValue: 60,
 } as const;
 
+/**
+ * Target-altitude ranges for the maneuver planner. They deliberately extend
+ * beyond the lab's bound-orbit teaching range so learners can compare LEO to
+ * high orbits and see when a bi-elliptic transfer can save delta-v. The
+ * idealized two-body model ignores third-body gravity at these distances.
+ */
+export const MANEUVER_TARGET_ALTITUDE_LIMITS: Record<
+  CentralBodyId,
+  AltitudeLimit
+> = {
+  earth: { min: LAB_ALTITUDE_LIMITS.earth.min, max: 150000, step: 1, defaultValue: 35786 },
+  moon: { min: LAB_ALTITUDE_LIMITS.moon.min, max: 100000, step: 1, defaultValue: 5000 },
+  mars: { min: LAB_ALTITUDE_LIMITS.mars.min, max: 100000, step: 1, defaultValue: 17032 },
+};
+
+export const MANEUVER_INTERMEDIATE_APOAPSIS_LIMITS = {
+  /** Maximum altitude of the intermediate apoapsis for a bi-elliptic plan, km. */
+  max: 500000,
+  /** Minimum gap above the target altitude, km. */
+  minGapAboveTargetKm: 100,
+  step: 100,
+  /** Default gap above the target altitude, km, when a bi-elliptic plan starts. */
+  defaultGapAboveTargetKm: 100000,
+} as const;
+
+export const MANEUVER_PLANE_CHANGE_LIMITS = {
+  min: 0,
+  max: 60,
+  step: 0.5,
+  defaultValue: 15,
+} as const;
+
+export const SAVED_INVESTIGATION_LIMITS = {
+  maxEntries: 20,
+  maxTitleLength: 60,
+  maxNoteLength: 400,
+} as const;
+
 export const DEFAULT_LAB_PARAMS: LabParams = {
   bodyId: "earth",
   periapsisAltitudeKm: LAB_ALTITUDE_LIMITS.earth.defaultValue,

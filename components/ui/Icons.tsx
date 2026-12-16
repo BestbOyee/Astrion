@@ -120,6 +120,16 @@ export function LibraryIcon(props: IconProps) {
   );
 }
 
+export function RocketIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3c3.2 1.7 5 4.8 5 8.5 0 2.3-.7 4.3-2 6H9c-1.3-1.7-2-3.7-2-6C7 7.8 8.8 4.7 12 3Z" />
+      <circle cx="12" cy="10" r="1.4" />
+      <path d="M9 17.5 7.5 21M15 17.5 16.5 21M10.2 19.5 12 22l1.8-2.5" />
+    </Icon>
+  );
+}
+
 export function RotateCcwIcon(props: IconProps) {
   return (
     <Icon {...props}>

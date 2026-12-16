@@ -9,6 +9,7 @@ const EQUATIONS = [
   "ε = v²/2 − μ/r = −μ/(2a)",
   "r_p = a(1 − e),  r_a = a(1 + e)",
   "M = E − e·sin E",
+  "Δv_plane = 2v·sin(Δi/2)",
 ] as const;
 
 const LINK_CLASS =
@@ -115,6 +116,26 @@ export function ModelNotes() {
             enabled, the simulation starts paused and runs only after Play is
             pressed.
           </li>
+          <li>
+            <span className="text-frost">Maneuver planner.</span> Transfers
+            start from a circular parking orbit at the current periapsis
+            radius. Hohmann burns are two impulsive tangential prograde burns
+            on one half-ellipse; bi-elliptic burns add a third retrograde burn
+            after two half-ellipse coasts through an intermediate apoapsis.
+            Delta-v and coast time use the same two-body μ and a = (r_p + r_a)/2
+            relations as the main lab. Plane-change delta-v uses Δv =
+            2v·sin(Δi/2) at constant circular radius and is a separate estimate,
+            not combined with transfer burns. Burns are instantaneous, with no
+            drag, oblateness, third-body gravity, finite-burn loss, or
+            inclination geometry; the overlay is planar.
+          </li>
+          <li>
+            <span className="text-frost">Saved investigations.</span> Saving is
+            optional and uses this browser&apos;s local storage only. A
+            snapshot stores the body, periapsis altitude, eccentricity, mass,
+            title, note, and save time. Nothing is uploaded, and clearing site
+            data or opening another browser removes access to local snapshots.
+          </li>
         </ul>
 
         <p>
@@ -141,6 +162,10 @@ export function ModelNotes() {
           with automated tests in{" "}
           <code className="font-mono text-[12px] text-frost">
             tests/orbitalMechanics.test.ts
+          </code>{" "}
+          and{" "}
+          <code className="font-mono text-[12px] text-frost">
+            tests/orbitalManeuvers.test.ts
           </code>
           .
         </p>

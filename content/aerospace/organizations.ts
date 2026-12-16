@@ -1,0 +1,458 @@
+import type { AerospaceOrganization } from "./types";
+
+export const ORGANIZATIONS: readonly AerospaceOrganization[] = [
+  {
+    id: "nasa",
+    slug: "nasa",
+    name: "NASA",
+    aliases: ["National Aeronautics and Space Administration", "NASA JPL", "JPL"],
+    type: "government-agency",
+    country: "United States",
+    description:
+      "United States civil space agency. Operates Earth science, astrophysics, planetary science and human spaceflight programs, and manages several international partnerships.",
+    sourceIds: ["nasa-orion-overview", "nasa-iss"],
+  },
+  {
+    id: "esa",
+    slug: "esa",
+    name: "ESA",
+    aliases: ["European Space Agency"],
+    type: "government-agency",
+    country: "Europe (ESA member states)",
+    description:
+      "European intergovernmental space agency. Leads European launch vehicle and science programs and contributes to international missions including Hubble, Webb, Orion and the ISS.",
+    sourceIds: ["esa-ariane-6", "esa-iss"],
+  },
+  {
+    id: "jaxa",
+    slug: "jaxa",
+    name: "JAXA",
+    aliases: ["Japan Aerospace Exploration Agency"],
+    type: "government-agency",
+    country: "Japan",
+    description:
+      "Japan's national space and aeronautics agency. Operates Hayabusa2 and contributes modules and cargo spacecraft to the International Space Station.",
+    sourceIds: ["jaxa-hayabusa2", "nasa-iss"],
+  },
+  {
+    id: "isro",
+    slug: "isro",
+    name: "ISRO",
+    aliases: ["Indian Space Research Organisation"],
+    type: "government-agency",
+    country: "India",
+    description:
+      "India's national space agency. Develops launch vehicles and spacecraft for Earth observation, communication and planetary exploration.",
+    sourceIds: ["isro-chandrayaan-3"],
+  },
+  {
+    id: "cmsa",
+    slug: "cmsa",
+    name: "CMSA",
+    aliases: ["China Manned Space Agency", "China Manned Space Engineering Office"],
+    type: "government-agency",
+    country: "China",
+    description:
+      "Chinese agency responsible for the China Manned Space program, including the Tiangong space station and crewed Shenzhou flights.",
+    sourceIds: ["eoportal-tiangong"],
+  },
+  {
+    id: "roscosmos",
+    slug: "roscosmos",
+    name: "Roscosmos",
+    aliases: ["State Space Corporation Roscosmos"],
+    type: "government-agency",
+    country: "Russia",
+    description:
+      "Russian state space corporation. Operates Soyuz launch vehicles and crew/cargo flights and is a partner in the International Space Station.",
+    sourceIds: ["esa-soyuz", "nasa-iss"],
+  },
+  {
+    id: "csa",
+    slug: "csa",
+    name: "CSA",
+    aliases: ["Canadian Space Agency"],
+    type: "government-agency",
+    country: "Canada",
+    description:
+      "Canadian national space agency. Contributes robotics and astronauts to the ISS and is a partner in Artemis, Hubble and Webb.",
+    sourceIds: ["nasa-artemis-ii-return", "nasa-iss"],
+  },
+  {
+    id: "usgs",
+    slug: "usgs",
+    name: "USGS",
+    aliases: ["U.S. Geological Survey"],
+    type: "government-agency",
+    country: "United States",
+    description:
+      "United States science agency that co-operates the Landsat program with NASA and distributes Landsat data products.",
+    sourceIds: ["nasa-iss"],
+  },
+  {
+    id: "noaa",
+    slug: "noaa",
+    name: "NOAA",
+    aliases: ["National Oceanic and Atmospheric Administration"],
+    type: "government-agency",
+    country: "United States",
+    description:
+      "United States agency for weather, climate and ocean science. Operates environmental satellites with NASA and uses research aircraft including the ER-2.",
+    sourceIds: ["noaa-er2"],
+  },
+  {
+    id: "us-space-force",
+    slug: "us-space-force",
+    name: "U.S. Space Force",
+    aliases: ["USSF"],
+    type: "government-agency",
+    country: "United States",
+    description:
+      "United States armed service responsible for space operations, including operation of the GPS constellation.",
+    sourceIds: ["gps-gov"],
+  },
+  {
+    id: "usaf",
+    slug: "usaf",
+    name: "U.S. Air Force",
+    aliases: ["USAF"],
+    type: "government-agency",
+    country: "United States",
+    description:
+      "United States air service. Operated the SR-71 fleet and co-sponsored the X-15 research program with NASA and the U.S. Navy.",
+    sourceIds: ["nmuseum-sr71", "nasa-x15"],
+  },
+  {
+    id: "spacex",
+    slug: "spacex",
+    name: "SpaceX",
+    aliases: ["Space Exploration Technologies Corp."],
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Commercial launch and spacecraft company. Builds and operates Falcon 9, Falcon Heavy, Dragon and Starship.",
+    sourceIds: ["spacex-falcon-9", "spacex-starship"],
+  },
+  {
+    id: "boeing",
+    slug: "boeing",
+    name: "Boeing",
+    aliases: ["The Boeing Company"],
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Aerospace manufacturer. Builds commercial aircraft, the CST-100 Starliner, and major Space Launch System and ISS hardware.",
+    sourceIds: ["boeing-747-8", "boeing-starliner"],
+  },
+  {
+    id: "airbus",
+    slug: "airbus",
+    name: "Airbus",
+    aliases: ["Airbus SE"],
+    type: "manufacturer",
+    country: "Europe",
+    description:
+      "European aerospace manufacturer. Produces the A350 family and builds the Orion European Service Module through Airbus Defence and Space.",
+    sourceIds: ["airbus-a350-900", "nasa-orion-overview"],
+  },
+  {
+    id: "lockheed-martin",
+    slug: "lockheed-martin",
+    name: "Lockheed Martin",
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Aerospace and defense manufacturer. Builds the Orion crew module and has heritage links to the SR-71, Hubble, Mars orbiters and X-59.",
+    sourceIds: ["nasa-orion-overview", "nasa-sr71"],
+  },
+  {
+    id: "northrop-grumman",
+    slug: "northrop-grumman",
+    name: "Northrop Grumman",
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Aerospace manufacturer. Builds Cygnus cargo spacecraft, leads Webb spacecraft integration, and supplies boosters and other hardware.",
+    sourceIds: ["nasa-webb", "nasa-sls"],
+  },
+  {
+    id: "aerojet-rocketdyne",
+    slug: "aerojet-rocketdyne",
+    name: "Aerojet Rocketdyne",
+    aliases: ["L3Harris Aerojet Rocketdyne"],
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Rocket propulsion manufacturer. Produces RS-25 engines for the Space Launch System and supplies propulsion hardware for other programs.",
+    sourceIds: ["nasa-sls", "nasa-rs25"],
+  },
+  {
+    id: "rocket-lab",
+    slug: "rocket-lab",
+    name: "Rocket Lab",
+    type: "manufacturer",
+    country: "United States / New Zealand",
+    description:
+      "Small-launch and space systems company. Builds and operates the Electron rocket and its Rutherford engines.",
+    sourceIds: ["rocketlab-electron"],
+  },
+  {
+    id: "ula",
+    slug: "ula",
+    name: "United Launch Alliance",
+    aliases: ["ULA"],
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Launch services provider formed by Boeing and Lockheed Martin. Operated Delta IV Heavy and builds the Vulcan rocket.",
+    sourceIds: ["ulalaunch-delta-iv-heavy"],
+  },
+  {
+    id: "ariane-group",
+    slug: "ariane-group",
+    name: "ArianeGroup",
+    type: "manufacturer",
+    country: "Europe",
+    description:
+      "European launch vehicle prime contractor. Leads development and production of Ariane 6.",
+    sourceIds: ["arianegroup-ariane-6"],
+  },
+  {
+    id: "arianespace",
+    slug: "arianespace",
+    name: "Arianespace",
+    type: "operator",
+    country: "France / Europe",
+    description:
+      "Commercial launch services company that operates Ariane 6 missions from Europe's Spaceport in French Guiana.",
+    sourceIds: ["esa-ariane-6-four-boosters", "esa-ariane-6"],
+  },
+  {
+    id: "rolls-royce",
+    slug: "rolls-royce",
+    name: "Rolls-Royce",
+    type: "manufacturer",
+    country: "United Kingdom",
+    description:
+      "Aero engine manufacturer. Produces the Trent XWB engines for the Airbus A350 and co-produced the Olympus 593 for Concorde with SNECMA.",
+    sourceIds: ["airbus-a350-facts", "ba-concorde"],
+  },
+  {
+    id: "ge-aerospace",
+    slug: "ge-aerospace",
+    name: "GE Aerospace",
+    aliases: ["General Electric", "GE Aviation"],
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Aircraft engine manufacturer. Produces the GEnx engines for the Boeing 747-8 and the F414 engine family.",
+    sourceIds: ["boeing-747-8-acap"],
+  },
+  {
+    id: "pratt-whitney",
+    slug: "pratt-whitney",
+    name: "Pratt & Whitney",
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Aircraft engine manufacturer. Built the J58 turbojet used by the SR-71 Blackbird.",
+    sourceIds: ["nasa-sr71"],
+  },
+  {
+    id: "mit",
+    slug: "mit",
+    name: "MIT Instrumentation Laboratory",
+    aliases: ["MIT"],
+    type: "research",
+    country: "United States",
+    description:
+      "MIT laboratory that designed the Apollo Guidance Computer and its software for the Apollo spacecraft.",
+    sourceIds: ["nasa-agc"],
+  },
+  {
+    id: "british-airways",
+    slug: "british-airways",
+    name: "British Airways",
+    type: "operator",
+    country: "United Kingdom",
+    description:
+      "Airline that operated Concorde from 1976 until the aircraft's retirement in 2003.",
+    sourceIds: ["ba-concorde"],
+  },
+  {
+    id: "air-france",
+    slug: "air-france",
+    name: "Air France",
+    type: "operator",
+    country: "France",
+    description:
+      "French airline that operated Concorde alongside British Airways.",
+    sourceIds: ["ba-concorde"],
+  },
+  {
+    id: "aerospatiale",
+    slug: "aerospatiale",
+    name: "Aérospatiale",
+    type: "manufacturer",
+    country: "France",
+    description:
+      "French aerospace company that co-developed and built Concorde with the British Aircraft Corporation; later part of Airbus.",
+    sourceIds: ["ba-concorde"],
+  },
+  {
+    id: "bac",
+    slug: "bac",
+    name: "British Aircraft Corporation",
+    aliases: ["BAC"],
+    type: "manufacturer",
+    country: "United Kingdom",
+    description:
+      "British aerospace company that co-developed and built Concorde with Aérospatiale.",
+    sourceIds: ["ba-concorde"],
+  },
+  {
+    id: "wright-brothers",
+    slug: "wright-brothers",
+    name: "Wright Brothers",
+    aliases: ["Wright Cycle Company"],
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Orville and Wilbur Wright designed, built and flew the 1903 Wright Flyer at Kitty Hawk, North Carolina.",
+    sourceIds: ["si-wright-flyer"],
+  },
+  {
+    id: "cast",
+    slug: "cast",
+    name: "China Academy of Space Technology",
+    aliases: ["CAST"],
+    type: "manufacturer",
+    country: "China",
+    description:
+      "Chinese spacecraft manufacturer that developed the Tianhe, Wentian and Mengtian modules of the Tiangong space station.",
+    sourceIds: ["eoportal-tiangong"],
+  },
+  {
+    id: "energia",
+    slug: "energia",
+    name: "RSC Energia",
+    aliases: ["S.P. Korolev Rocket and Space Corporation Energia"],
+    type: "manufacturer",
+    country: "Russia",
+    description:
+      "Russian spacecraft manufacturer with heritage in Soviet human spaceflight, including Mir modules and ISS Russian segment hardware.",
+    sourceIds: ["nasa-shuttle-mir"],
+  },
+  {
+    id: "tskb-progress",
+    slug: "tskb-progress",
+    name: "Progress Rocket Space Centre",
+    aliases: ["TsSKB-Progress"],
+    type: "manufacturer",
+    country: "Russia",
+    description:
+      "Russian launch vehicle manufacturer that produces the Soyuz rocket family.",
+    sourceIds: ["esa-soyuz"],
+  },
+  {
+    id: "north-american-aviation",
+    slug: "north-american-aviation",
+    name: "North American Aviation",
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Historical aerospace manufacturer. Built the X-15 and was prime contractor for the Apollo Command and Service Module and Saturn V second stage.",
+    sourceIds: ["nasa-x15", "nasa-apollo-csm"],
+  },
+  {
+    id: "mcdonnell-douglas",
+    slug: "mcdonnell-douglas",
+    name: "McDonnell Douglas",
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Historical aerospace manufacturer. Converted the Saturn V S-IVB stage into the Skylab orbital workshop; later part of Boeing.",
+    sourceIds: ["nasa-skylab"],
+  },
+  {
+    id: "rockwell-international",
+    slug: "rockwell-international",
+    name: "Rockwell International",
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Historical aerospace manufacturer. Prime contractor for the Space Shuttle orbiter; its aerospace units were later acquired by Boeing.",
+    sourceIds: ["nasa-space-shuttle"],
+  },
+  {
+    id: "ball-aerospace",
+    slug: "ball-aerospace",
+    name: "Ball Aerospace",
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Instrument and spacecraft manufacturer that built the NIRCam instrument for the James Webb Space Telescope.",
+    sourceIds: ["webb-nircam"],
+  },
+  {
+    id: "johns-hopkins-apl",
+    slug: "johns-hopkins-apl",
+    name: "Johns Hopkins APL",
+    aliases: ["Applied Physics Laboratory"],
+    type: "research",
+    country: "United States",
+    description:
+      "University-affiliated laboratory that built and operates New Horizons and contributes to Europa Clipper.",
+    sourceIds: ["nasa-new-horizons", "nasa-europa-clipper"],
+  },
+  {
+    id: "spectrum-astro",
+    slug: "spectrum-astro",
+    name: "Spectrum Astro",
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Spacecraft manufacturer that built the Deep Space 1 spacecraft for NASA.",
+    sourceIds: ["nasa-ds1"],
+  },
+  {
+    id: "nec",
+    slug: "nec",
+    name: "NEC Corporation",
+    type: "manufacturer",
+    country: "Japan",
+    description:
+      "Japanese electronics and space systems company. Prime manufacturer of the Hayabusa2 spacecraft.",
+    sourceIds: ["jaxa-hayabusa2"],
+  },
+  {
+    id: "maxar",
+    slug: "maxar",
+    name: "Maxar Space Systems",
+    type: "manufacturer",
+    country: "United States",
+    description:
+      "Spacecraft manufacturer selected to build the Power and Propulsion Element originally planned for Gateway.",
+    sourceIds: ["nasa-gateway"],
+  },
+  {
+    id: "lufthansa",
+    slug: "lufthansa",
+    name: "Lufthansa",
+    type: "operator",
+    country: "Germany",
+    description:
+      "Airline that operates the Boeing 747-8 Intercontinental and the Airbus A350-900.",
+    sourceIds: ["boeing-747-8", "airbus-a350-900"],
+  },
+  {
+    id: "qatar-airways",
+    slug: "qatar-airways",
+    name: "Qatar Airways",
+    type: "operator",
+    country: "Qatar",
+    description:
+      "Airline that launched the Airbus A350-900 into commercial service.",
+    sourceIds: ["airbus-a350-900"],
+  },
+];

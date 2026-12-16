@@ -4,6 +4,7 @@ export type SectionId =
   | "experiment"
   | "challenges"
   | "discover"
+  | "aerospace"
   | "resources";
 
 export type SectionStatus = "live" | "planned";
@@ -65,7 +66,7 @@ export const SECTIONS: readonly PlatformSection[] = [
       "Ground-track map and side-by-side comparison with LEO, MEO, and geostationary presets",
       "Elliptical extension: raise the apogee from the 420 km circular orbit and see calculated two-burn estimates",
       "Orbital mechanics lab: circular and elliptical orbits around Earth, the Moon, and Mars with Keplerian propagation, live calculated results, scientific graphs, and four guided experiments",
-      "Saved experiment notes in a later milestone",
+      "Transfer and plane-change planner with a 2D/3D overlay and saved investigations stored in this browser",
     ],
   },
   {
@@ -97,8 +98,24 @@ export const SECTIONS: readonly PlatformSection[] = [
     ],
   },
   {
-    id: "resources",
+    id: "aerospace",
     index: "06",
+    name: "Aerospace",
+    href: "/aerospace",
+    status: "live",
+    summary:
+      "Connected aerospace database of spacecraft, launch vehicles, aircraft, stations, planetary systems, missions, components and organizations.",
+    capabilities: [
+      "Five category-specific object catalogs with sourced specifications and data-gap notes",
+      "Mission, component and organization databases linked to each object",
+      "Unified search with suggestions, filters, related objects and adaptive profiles",
+      "Interactive 2D schematic explorer with keyboard, touch and non-3D access",
+      "Existing Discover orbital profiles remain available from the Satellites page",
+    ],
+  },
+  {
+    id: "resources",
+    index: "07",
     name: "Resources",
     href: "/resources",
     status: "live",

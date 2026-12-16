@@ -21,8 +21,11 @@ import { GuidedExperiments } from "./GuidedExperiments";
 import { LabCharts } from "./LabCharts";
 import { LabControlPanel } from "./LabControlPanel";
 import { LabResultsPanel } from "./LabResultsPanel";
+import { ManeuverPlanner } from "./ManeuverPlanner";
 import { ModelNotes } from "./ModelNotes";
 import { OrbitLabViewport } from "./OrbitLabViewport";
+import { SavedInvestigations } from "./SavedInvestigations";
+import { useManeuverPlanner } from "./useManeuverPlanner";
 import { useOrbitalLab } from "./useOrbitalLab";
 import {
   DEFAULT_ORBIT_VIEW_SETTINGS,
@@ -77,6 +80,8 @@ export function OrbitalLab() {
   const [viewSettings, setViewSettings] = useState<OrbitViewSettings>(() => ({
     ...DEFAULT_ORBIT_VIEW_SETTINGS,
   }));
+  const maneuver = useManeuverPlanner(orbit.bodyId, orbit);
+  const { reset: resetManeuver } = maneuver;
 
   const explanation = useMemo(
     () => describeOrbitChange(orbit, params, lastChange),
@@ -94,9 +99,18 @@ export function OrbitalLab() {
   const handleResetAll = useCallback(() => {
     resetAll();
     resetClock();
+    resetManeuver();
     setTimeScale(LAB_SIM_SPEED_LIMITS.defaultValue);
     setViewSettings({ ...DEFAULT_ORBIT_VIEW_SETTINGS });
-  }, [resetAll, resetClock, setTimeScale]);
+  }, [resetAll, resetClock, resetManeuver, setTimeScale]);
+
+  const handleLoadSaved = useCallback(
+    (savedParams: typeof params, savedTitle: string) => {
+      applyExperimentSetup(savedParams, `Saved: ${savedTitle}`);
+      resetClock();
+    },
+    [applyExperimentSetup, resetClock],
+  );
 
   const handleViewSettingChange = useCallback(
     (key: keyof OrbitViewSettings, value: boolean) => {
@@ -122,6 +136,9 @@ export function OrbitalLab() {
                 playing={playing}
                 invalidateSignal={revision}
                 settings={viewSettings}
+                maneuverPlan={
+                  viewSettings.showManeuver ? maneuver.plan : null
+                }
               />
             </div>
 
@@ -222,6 +239,34 @@ export function OrbitalLab() {
       </div>
 
       <section
+        aria-labelledby="lab-maneuvers-heading"
+        className="space-y-5"
+      >
+        <div className="max-w-3xl">
+          <SectionLabel>Maneuver planner</SectionLabel>
+          <h2
+            id="lab-maneuvers-heading"
+            className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-frost sm:text-[1.75rem]"
+          >
+            Plan a transfer between circular orbits
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-mist">
+            Compare a two-burn Hohmann transfer with a three-burn bi-elliptic
+            transfer from the current periapsis radius. The selected plan
+            overlays the viewport, and every burn, time, and plane-change
+            estimate comes from the same SI engine.
+          </p>
+        </div>
+
+        <ManeuverPlanner
+          orbit={orbit}
+          controller={maneuver}
+          viewSettings={viewSettings}
+          onViewSettingChange={handleViewSettingChange}
+        />
+      </section>
+
+      <section
         aria-labelledby="lab-graphs-heading"
         className="space-y-5"
       >
@@ -290,6 +335,32 @@ export function OrbitalLab() {
         </div>
 
         <ConceptExplanations />
+      </section>
+
+      <section
+        aria-labelledby="lab-saved-heading"
+        className="space-y-5"
+      >
+        <div className="max-w-3xl">
+          <SectionLabel>Saved investigations</SectionLabel>
+          <h2
+            id="lab-saved-heading"
+            className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-frost sm:text-[1.75rem]"
+          >
+            Keep a local record of what you tested
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-mist">
+            Save parameter snapshots with a short note, then load them again
+            in this browser. Saving is optional and account-free; nothing is
+            uploaded or stored on a server.
+          </p>
+        </div>
+
+        <SavedInvestigations
+          params={params}
+          orbit={orbit}
+          onLoadSaved={handleLoadSaved}
+        />
       </section>
 
       <ModelNotes />

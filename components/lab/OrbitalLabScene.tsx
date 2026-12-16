@@ -21,6 +21,8 @@ import {
   propagateBoundOrbit,
   type BoundOrbit,
   type CentralBodyId,
+  type ManeuverPath,
+  type TransferPlan,
 } from "@/modules/orbital-mechanics";
 import type { OrbitViewSettings } from "./viewTypes";
 
@@ -39,10 +41,19 @@ const CANVAS_CAMERA = {
   far: 4000,
 };
 
-function fitDistanceFor(orbit: BoundOrbit): number {
-  const apoapsisUnits = orbit.apoapsisRadiusM / orbit.bodyMeanRadiusM;
+function fitDistanceFor(
+  orbit: BoundOrbit,
+  maneuverPlan?: TransferPlan | null,
+): number {
+  const largestRadiusM = maneuverPlan
+    ? Math.max(
+        orbit.apoapsisRadiusM,
+        ...maneuverPlan.paths.map((path) => path.orbit.apoapsisRadiusM),
+      )
+    : orbit.apoapsisRadiusM;
+  const radiusUnits = largestRadiusM / orbit.bodyMeanRadiusM;
   const halfFovRad = THREE.MathUtils.degToRad(FOV_DEG / 2);
-  return Math.max(3.6, (apoapsisUnits * FIT_MARGIN) / Math.tan(halfFovRad));
+  return Math.max(3.6, (radiusUnits * FIT_MARGIN) / Math.tan(halfFovRad));
 }
 
 class LabTextureLoader extends THREE.TextureLoader {
@@ -216,6 +227,70 @@ function OrbitTrail({
         toneMapped={false}
       />
     </mesh>
+  );
+}
+
+function ManeuverTrail({
+  path,
+  viewDistance,
+}: {
+  path: ManeuverPath;
+  viewDistance: number;
+}) {
+  const geometry = useMemo(() => {
+    const radiusUnits = path.orbit.bodyMeanRadiusM;
+    const points = orbitPlanePointsM(path.orbit, 260)
+      .slice(0, -1)
+      .map((point) => {
+        const x = point.xM / radiusUnits;
+        const z = -point.yM / radiusUnits;
+        return new THREE.Vector3(x, 0, z);
+      });
+    const curve = new THREE.CatmullRomCurve3(points, true, "centripetal");
+    const tubeRadius = Math.min(
+      0.1,
+      Math.max(0.004, viewDistance * 0.0014),
+    );
+    return new THREE.TubeGeometry(curve, 240, tubeRadius, 6, true);
+  }, [path, viewDistance]);
+
+  useEffect(() => () => geometry.dispose(), [geometry]);
+
+  return (
+    <mesh
+      geometry={geometry}
+      name={path.label}
+      renderOrder={1}
+      userData={{ role: path.role }}
+    >
+      <meshBasicMaterial
+        color={path.role === "target" ? "#65d3a6" : "#dfb264"}
+        transparent
+        opacity={0.82}
+        depthWrite={false}
+        toneMapped={false}
+      />
+    </mesh>
+  );
+}
+
+function ManeuverOverlay({
+  maneuverPlan,
+  viewDistance,
+}: {
+  maneuverPlan: TransferPlan;
+  viewDistance: number;
+}) {
+  return (
+    <group name="Planned maneuver">
+      {maneuverPlan.paths.map((path) => (
+        <ManeuverTrail
+          key={path.id}
+          path={path}
+          viewDistance={viewDistance}
+        />
+      ))}
+    </group>
   );
 }
 
@@ -464,11 +539,13 @@ function SceneInvalidator({
   orbit,
   playing,
   settings,
+  maneuverPlan,
 }: {
   invalidateSignal: number;
   orbit: BoundOrbit;
   playing: boolean;
   settings: OrbitViewSettings;
+  maneuverPlan?: TransferPlan | null;
 }) {
   const invalidate = useThree((state) => state.invalidate);
 
@@ -482,7 +559,9 @@ function SceneInvalidator({
     settings.showTrajectory,
     settings.showApsides,
     settings.showRadius,
+    settings.showManeuver,
     settings,
+    maneuverPlan,
   ]);
 
   return null;
@@ -497,6 +576,7 @@ export interface OrbitalLabSceneProps {
   /** Increment when the paused clock resets so the scene redraws. */
   invalidateSignal: number;
   settings: OrbitViewSettings;
+  maneuverPlan?: TransferPlan | null;
 }
 
 function OrbitalLabSceneComponent({
@@ -506,8 +586,9 @@ function OrbitalLabSceneComponent({
   resetViewSignal,
   invalidateSignal,
   settings,
+  maneuverPlan = null,
 }: OrbitalLabSceneProps) {
-  const viewDistance = fitDistanceFor(orbit);
+  const viewDistance = fitDistanceFor(orbit, maneuverPlan);
   const body = getCentralBody(orbit.bodyId);
   const periapsisAltitude = formatNumber(
     metresToKilometres(orbit.periapsisAltitudeM),
@@ -517,10 +598,13 @@ function OrbitalLabSceneComponent({
     orbit.classification === "circular"
       ? "a circular orbit"
       : `an elliptical orbit with eccentricity ${formatFixed(orbit.eccentricity, 2)}, periapsis altitude ${periapsisAltitude} kilometres, and apoapsis altitude ${formatNumber(metresToKilometres(orbit.apoapsisAltitudeM), 0)} kilometres`;
+  const maneuverLabel = maneuverPlan
+    ? ` A planned ${maneuverPlan.kind === "hohmann" ? "Hohmann" : "bi-elliptic"} transfer to ${formatNumber(metresToKilometres(maneuverPlan.targetAltitudeM), 0)} kilometres altitude is overlaid.`
+    : "";
   const sceneLabel =
     orbit.classification === "circular"
-      ? `3D view of a satellite on a circular orbit around ${body.name} at ${periapsisAltitude} kilometres altitude.`
-      : `3D view of a satellite on ${shapeLabel} around ${body.name}.`;
+      ? `3D view of a satellite on a circular orbit around ${body.name} at ${periapsisAltitude} kilometres altitude.${maneuverLabel}`
+      : `3D view of a satellite on ${shapeLabel} around ${body.name}.${maneuverLabel}`;
 
   return (
     <Canvas
@@ -545,6 +629,7 @@ function OrbitalLabSceneComponent({
         orbit={orbit}
         playing={playing}
         settings={settings}
+        maneuverPlan={maneuverPlan}
       />
       <CameraController
         viewDistance={viewDistance}
@@ -564,6 +649,13 @@ function OrbitalLabSceneComponent({
       />
 
       <CentralBody bodyId={orbit.bodyId} />
+
+      {maneuverPlan ? (
+        <ManeuverOverlay
+          maneuverPlan={maneuverPlan}
+          viewDistance={viewDistance}
+        />
+      ) : null}
 
       {settings.showTrajectory ? (
         <OrbitTrail orbit={orbit} viewDistance={viewDistance} />

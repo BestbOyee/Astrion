@@ -113,17 +113,20 @@ describe("Resources index", () => {
 
 describe("section availability with every section live", () => {
   it("marks Resources as live and every platform section as available", () => {
-    expect(SECTIONS).toHaveLength(6);
+    expect(SECTIONS).toHaveLength(7);
     expect(SECTIONS.every((section) => section.status === "live")).toBe(true);
+    expect(getSectionById("aerospace")?.status).toBe("live");
+    expect(getSectionById("aerospace")?.href).toBe("/aerospace");
     expect(getSectionById("resources")?.status).toBe("live");
     expect(getSectionById("resources")?.href).toBe("/resources");
+    expect(getSectionById("resources")?.index).toBe("07");
     expect(getSectionById("unknown")).toBeUndefined();
   });
 
   it("omits the planned-sections sentence when nothing is in development", () => {
     const summary = getAvailabilitySummary();
     expect(summary).toBe(
-      "Explore, Learn, Experiment, Challenges, Discover, and Resources are available now.",
+      "Explore, Learn, Experiment, Challenges, Discover, Aerospace, and Resources are available now.",
     );
     expect(summary).not.toMatch(/in development/i);
     expect(summary).not.toMatch(/0 sections/);

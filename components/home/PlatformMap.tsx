@@ -14,6 +14,7 @@ import {
   FlaskIcon,
   LibraryIcon,
   OrbitIcon,
+  RocketIcon,
   type IconProps,
 } from "@/components/ui/Icons";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -24,6 +25,7 @@ const SECTION_ICONS: Record<SectionId, ComponentType<IconProps>> = {
   experiment: FlaskIcon,
   challenges: ChallengeIcon,
   discover: CompassIcon,
+  aerospace: RocketIcon,
   resources: LibraryIcon,
 };
 
@@ -46,12 +48,12 @@ export function PlatformMap() {
               id="platform-heading"
               className="mt-5 text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-frost sm:text-4xl"
             >
-              One lab. Six connected sections.
+              One lab. Seven connected sections.
             </h2>
             <p className="mt-4 text-[15px] leading-7 text-mist">
               Each section has a distinct job: explore systems, learn
               principles, run experiments, solve design problems, study real
-              missions, and find open resources.
+              missions, connect aerospace objects and find open resources.
             </p>
             <p className="mt-4 text-sm leading-6 text-dim">
               {getAvailabilitySummary()}

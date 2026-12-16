@@ -13,6 +13,7 @@ import {
   radiansToDegrees,
   type BoundOrbit,
   type KeplerState,
+  type TransferPlan,
 } from "@/modules/orbital-mechanics";
 import { OrbitalLabFallback } from "./OrbitalLabFallback";
 import type { OrbitViewSettings } from "./viewTypes";
@@ -40,6 +41,8 @@ export interface OrbitLabViewportProps {
   /** Increments when the paused clock resets, so the scene redraws. */
   invalidateSignal: number;
   settings: OrbitViewSettings;
+  /** Planned transfer overlay, or null when the toggle is off. */
+  maneuverPlan?: TransferPlan | null;
 }
 
 /**
@@ -54,6 +57,7 @@ export function OrbitLabViewport({
   playing,
   invalidateSignal,
   settings,
+  maneuverPlan = null,
 }: OrbitLabViewportProps) {
   const webgl = useWebGL2Support();
   const [sceneFailed, setSceneFailed] = useState(false);
@@ -63,7 +67,12 @@ export function OrbitLabViewport({
   const handleSceneError = useCallback(() => setSceneFailed(true), []);
 
   const fallback = (
-    <OrbitalLabFallback orbit={orbit} telemetry={telemetry} settings={settings} />
+    <OrbitalLabFallback
+      orbit={orbit}
+      telemetry={telemetry}
+      settings={settings}
+      maneuverPlan={maneuverPlan}
+    />
   );
 
   const currentRadiusKm = metresToKilometres(telemetry.radiusM);
@@ -82,6 +91,7 @@ export function OrbitLabViewport({
               resetViewSignal={resetViewSignal}
               invalidateSignal={invalidateSignal}
               settings={settings}
+              maneuverPlan={maneuverPlan}
             />
           </WebGLBoundary>
         ) : (
@@ -105,6 +115,24 @@ export function OrbitLabViewport({
             />
             Spacecraft
           </span>
+          {maneuverPlan ? (
+            <>
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full border border-[#dfb264] bg-[#dfb264]/20"
+                />
+                Transfer
+              </span>
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full border border-[#65d3a6] bg-[#65d3a6]/20"
+                />
+                Target orbit
+              </span>
+            </>
+          ) : null}
           <span className="hidden whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-dim backdrop-blur-sm sm:inline-block">
             Orbit to scale · markers enlarged
           </span>
@@ -115,7 +143,7 @@ export function OrbitLabViewport({
             type="button"
             onClick={() => setResetViewSignal((value) => value + 1)}
             aria-label="Reset view"
-            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm transition-colors hover:border-signal/50 hover:text-frost"
+            className="pointer-events-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm transition-colors hover:border-signal/50 hover:text-frost"
           >
             <RotateCcwIcon className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Reset view</span>

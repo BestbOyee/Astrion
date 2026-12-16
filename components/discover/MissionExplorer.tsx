@@ -245,8 +245,9 @@ export function MissionExplorer() {
                 return (
                   <li key={mission.id} className="min-w-0">
                     <article
+                      id={`mission-${mission.id}`}
                       aria-labelledby={cardHeadingId}
-                      className="flex h-full flex-col rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6"
+                      className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6"
                     >
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
                         <Badge

@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 export const metadata: Metadata = {
   title: "Orbital mechanics lab",
   description:
-    "Interactive orbital mechanics laboratory with a validated SI calculation engine, Keplerian propagation, circular and elliptical orbits around Earth, the Moon, and Mars, live results, scientific graphs, and four guided experiments.",
+    "Interactive orbital mechanics laboratory with a validated SI calculation engine, Keplerian propagation, circular and elliptical orbits around Earth, the Moon, and Mars, transfer and plane-change planning, local saved investigations, live results, scientific graphs, and four guided experiments.",
 };
 
 export default function OrbitalMechanicsLabPage() {
@@ -32,11 +32,12 @@ export default function OrbitalMechanicsLabPage() {
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
               Build circular and elliptical orbits around Earth, the Moon, or
-              Mars. Change altitude, velocity, eccentricity, semi-major axis,
+              Mars.               Change altitude, velocity, eccentricity, semi-major axis,
               and spacecraft mass, then watch the trajectory and spacecraft
-              respond. Positions come from Keplerian propagation, and every
-              result, marker, and graph comes from the same SI calculation
-              engine.
+              respond. Plan Hohmann or bi-elliptic transfers, estimate plane
+              changes, and save lab snapshots in this browser. Positions come
+              from Keplerian propagation, and every result, marker, and graph
+              comes from the same SI calculation engine.
             </p>
           </div>
 

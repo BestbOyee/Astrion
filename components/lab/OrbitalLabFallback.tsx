@@ -10,6 +10,7 @@ import {
   orbitPlanePointsM,
   type BoundOrbit,
   type KeplerState,
+  type TransferPlan,
 } from "@/modules/orbital-mechanics";
 import type { OrbitViewSettings } from "./viewTypes";
 
@@ -17,6 +18,21 @@ interface OrbitalLabFallbackProps {
   orbit: BoundOrbit;
   telemetry: KeplerState;
   settings: OrbitViewSettings;
+  maneuverPlan?: TransferPlan | null;
+}
+
+function pointsToPath(
+  points: readonly { xM: number; yM: number }[],
+  radiusUnits: number,
+): string {
+  return points
+    .map(
+      (point, index) =>
+        `${index === 0 ? "M" : "L"}${(point.xM / radiusUnits).toFixed(4)} ${(
+          -point.yM / radiusUnits
+        ).toFixed(4)}`,
+    )
+    .join(" ");
 }
 
 /**
@@ -29,6 +45,7 @@ export function OrbitalLabFallback({
   orbit,
   telemetry,
   settings,
+  maneuverPlan = null,
 }: OrbitalLabFallbackProps) {
   const rawId = useId();
   const gradientId = `lab-body-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -36,20 +53,30 @@ export function OrbitalLabFallback({
   const visual = BODY_VISUALS[orbit.bodyId];
   const radiusUnits = orbit.bodyMeanRadiusM;
 
-  const path = useMemo(() => {
-    const points = orbitPlanePointsM(orbit, 220);
-    return points
-      .map(
-        (point, index) =>
-          `${index === 0 ? "M" : "L"}${(point.xM / radiusUnits).toFixed(4)} ${(
-            -point.yM / radiusUnits
-          ).toFixed(4)}`,
-      )
-      .join(" ");
-  }, [orbit, radiusUnits]);
+  const path = useMemo(
+    () => pointsToPath(orbitPlanePointsM(orbit, 220), radiusUnits),
+    [orbit, radiusUnits],
+  );
+  const plannedPaths = useMemo(
+    () =>
+      maneuverPlan
+        ? maneuverPlan.paths.map((planned) => ({
+            id: planned.id,
+            role: planned.role,
+            d: pointsToPath(orbitPlanePointsM(planned.orbit, 220), radiusUnits),
+            apoapsisRadiusM: planned.orbit.apoapsisRadiusM,
+          }))
+        : [],
+    [maneuverPlan, radiusUnits],
+  );
 
   const apoapsisUnits = orbit.apoapsisRadiusM / radiusUnits;
-  const halfSpan = Math.max(1.25, apoapsisUnits * 1.16);
+  const largestApoapsisUnits = plannedPaths.reduce(
+    (largest, planned) =>
+      Math.max(largest, planned.apoapsisRadiusM / radiusUnits),
+    apoapsisUnits,
+  );
+  const halfSpan = Math.max(1.25, largestApoapsisUnits * 1.16);
   const periapsisUnits = orbit.periapsisRadiusM / radiusUnits;
   const spacecraftX = telemetry.positionM.xM / radiusUnits;
   const spacecraftY = -telemetry.positionM.yM / radiusUnits;
@@ -64,7 +91,12 @@ export function OrbitalLabFallback({
       ? `Periapsis altitude ${formatNumber(metresToKilometres(orbit.periapsisAltitudeM), 0)} kilometres; apoapsis altitude ${formatNumber(metresToKilometres(orbit.apoapsisAltitudeM), 0)} kilometres.`
       : `Circular orbit at ${formatNumber(metresToKilometres(orbit.periapsisAltitudeM), 0)} kilometres altitude.`,
     `Current spacecraft radius ${formatNumber(metresToKilometres(telemetry.radiusM), 0)} kilometres and speed ${formatFixed(telemetry.speedMps / 1000, 3)} kilometres per second. Exact values are in the results panel.`,
-  ].join(" ");
+    maneuverPlan
+      ? `A planned ${maneuverPlan.kind === "hohmann" ? "Hohmann" : "bi-elliptic"} transfer and its circular target orbit are overlaid as dashed paths.`
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <svg
@@ -85,6 +117,20 @@ export function OrbitalLabFallback({
       {/* Central body glow and sphere: one scene unit equals the mean radius. */}
       <circle r={1.08} fill={visual.glowColor} opacity={0.12} />
       <circle r={1} fill={`url(#${gradientId})`} />
+
+      {plannedPaths.map((planned) => (
+        <path
+          key={planned.id}
+          d={planned.d}
+          fill="none"
+          stroke={planned.role === "target" ? "#65d3a6" : "#dfb264"}
+          strokeWidth={1.8}
+          strokeDasharray="7 5"
+          strokeLinejoin="round"
+          opacity={0.9}
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
 
       {settings.showTrajectory ? (
         <path
