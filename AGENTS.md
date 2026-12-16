@@ -1,0 +1,96 @@
+# ASTRION — Agent Guide
+
+ASTRION is an accessible, interactive aerospace engineering education platform. Read `architecture.md` before changing architecture, scientific calculations, or the 3D scene, and `README.md` for setup and commands.
+
+## Non-negotiables
+
+1. **Science stays out of components.** Put equations, constants, validation, and derived values in `modules/<domain>/` with explicit units, JSDoc, and Vitest tests. Components only call modules and render results.
+2. **Do not fake functionality.** If a section, control, or model is not implemented, label it clearly. Planned pages may describe planned capabilities but must state that they are not built. Never add a button that looks operational but does nothing.
+3. **State model limits next to results.** Any simplification (spherical Earth, no J2, no drag, no GMST, not-to-scale geometry) must be documented in code and visible in the interface where it matters.
+4. **Keep the core account-free.** No auth, payments, database, or backend service is needed for exploration or learning features.
+   Planned routes are explicit files (`app/discover/page.tsx`, `app/resources/page.tsx`) that render `PlannedSectionView`. Do not add a catch-all `[section]` route; Next.js 16 `cacheComponents` made it stream HTTP 200 for first-time unknown slugs. When a section becomes live, replace its placeholder page and update its `status` in `content/sections.ts` so navigation, homepage, and availability copy stay in sync. Challenges is now live; do not add it back to `requirePlannedSection`.
+5. **Branding and content are centralised.** Product name and shared copy live in `lib/brand.ts`; navigation, section data, and capabilities live in `content/sections.ts`; the reference scenario lives in `content/referenceMission.ts`; experiment ranges/presets live in `content/experiment.ts`; lesson questions and learning-path data live in `content/lessons.ts`; challenge briefs and requirement limits live in `content/challenges.ts`. Do not hard-code "ASTRION" across components when `BRAND` is available.
+
+## Architecture rules
+
+- Next.js App Router + TypeScript strict. Server Components are the default. Add `"use client"` only to components that need state, effects, or browser APIs.
+- Three.js / R3F / Drei code belongs in `components/3d/` and must load via `next/dynamic(..., { ssr: false })`. The initial homepage bundle should not include Three.js. Keep the 2D schematic available for devices without WebGL 2.
+- Reuse `lib/hooks/useOrbitSimulation.ts` for time-based simulations. 3D scenes read `timeRef.current` in `useFrame`; React readouts update at a throttled telemetry interval. Do not add a second independent clock for the same scene.
+- Experiment lab state: keep validated numbers and raw text drafts separate (`components/experiment/useExperimentControls.ts`). Invalid text shows an error while calculations keep the last valid orbit. Never pass invalid values to `modules/orbits`. The comparison preset selection is presentational and combines validated inputs from `content/experiment.ts` with module outputs.
+- Recharts code belongs in client components (`components/experiment/ExperimentCharts.tsx`). Disable chart animation, provide a sample data table, and label charts with captions. Input ranges shown in the UI belong in `content/experiment.ts`; the science module still validates every value.
+- Ground tracks are calculated in `modules/orbits` (`groundTrackSamples`, `groundTrackOverOrbits`, `earthRotationDuringOrbitDeg`). `components/orbits/GroundTrackMap.tsx` is a shared presentational SVG map; it splits lines at orbit boundaries and 180° longitude. Do not put projection or physics formulas inside the map component.
+- Challenge requirement checks use `modules/orbits/constraints.ts` (`checkMinimum`, `checkMaximum`, `checkRange`) with numeric limits in `content/challenges.ts`. Requirement results must show values and margins as text and must not rely on colour alone. Challenge state stays in component memory unless a later milestone adds opt-in persistence.
+- Learn interactive components are client-only and stateless outside React state. `KnowledgeCheck` receives each lesson's questions as a prop; do not import one lesson's questions inside it. Knowledge-check answers must not be sent to a server or saved unless a later milestone explicitly adds opt-in persistence.
+- The Canvas uses `frameloop="demand"` while paused. Any state change that alters the image while paused must call `invalidate()` (see `SceneInvalidator` and `CameraController`).
+- 3D scene units: 1 unit = Earth mean radius (6371 km). ECI km → scene via `eciToThreeScene`: `(x, y, z)_ECI → (x, z, −y)_scene`, Y-up.
+- Follow the current React Hooks lint rules (they are enforced as errors):
+  - Do not read or write refs during render. Use effects for initial placement (`useLayoutEffect` in `Satellite.tsx`) or event callbacks.
+  - Do not call `setState` synchronously in an effect body. Derive state, update inside async/event callbacks, or use `useSyncExternalStore` (see `useReducedMotionPreference.ts` and `useWebGL2Support.ts`).
+  - Do not mutate values returned from hooks during render (`Earth.tsx` uses a `TextureLoader` subclass to set sRGB color space during loading instead).
+- Use `lib/cn.ts` and Tailwind theme tokens from `app/globals.css`. Reuse components from `components/ui/` before adding new primitives.
+- Validate all user-controlled numeric inputs; throw `RangeError` in scientific modules and ignore invalid UI settings gracefully.
+
+## UI and accessibility baseline
+
+- Keep the restrained visual language: deep navy/near-black surfaces, subtle blue/cyan accents, frost/mist/dim text hierarchy, mono technical labels, precise spacing, no heavy glow or generic marketing gradients.
+- Every page needs one `h1`, landmarks, a keyboard path for every action, visible focus styles, and honest status text (not colour alone).
+- The 3D satellite is pointer-selectable, but the "Select satellite" overlay button is the required keyboard/alternative path. Keep it in sync with `aria-pressed` and the information panel.
+- Honour reduced motion: simulation starts paused; OS preference changes pause active motion; CSS transitions collapse. Never auto-play before the client preference is known.
+- Keep desktop + mobile layouts usable at small widths (the Explore viewport is designed for 390 px wide phones).
+- Use plain language in user-facing copy. Avoid jargon without explanation.
+
+## Scientific module contract
+
+When adding calculations (orbits, atmospheres, propulsion, structures, etc.):
+
+- Define constants with names that include units, or document units in JSDoc on every exported value.
+- Validate finite values, ranges, and sample counts; throw `RangeError` with a clear message.
+- Use SI or clearly documented km/s/deg/rad units consistently; convert at boundaries.
+- Write independent tests that check physical identities, known approximate values, boundary behaviour, and invalid inputs.
+- Document assumptions in the module header and, when relevant, in the page's "Scientific model and assumptions" panel.
+
+## Commands
+
+Run the smallest sufficient check, and before finishing any non-trivial change run:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Then verify the affected page in a browser when UI, WebGL, or interaction changed. Report what was observed and what remains unverified; do not claim runtime behaviour from a passing build alone.
+
+## File map
+
+- `app/` — routes, layout, metadata, global CSS, 404, favicon.
+- `components/3d/` — Earth, satellite, orbit path, starfield, viewport, WebGL boundary.
+- `components/explore/` — Explore experience, controls, info panel, 2D fallback.
+- `components/challenges/` — Challenge designer workspace.
+- `components/experiment/` — Circular orbit lab controls, preview, ground track, comparison, Recharts graphs.
+- `components/learn/` — Lesson sliders, plane/ground-track lab, knowledge check, learning path.
+- `components/home/`, `components/layout/`, `components/orbits/` (shared schematic and ground-track map), `components/ui/`.
+- `content/` — section map, reference mission, experiment presets, lesson data, challenge brief.
+- `lib/` — brand, formatting, projection, WebGL check, hooks.
+- `modules/orbits/` — pure circular-orbit model, experiment helpers, and constraint checks.
+- `tests/` — Vitest suites (94 tests).
+- `public/textures/` — Earth imagery and credit note.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
