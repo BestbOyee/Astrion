@@ -331,13 +331,25 @@ export default function OrbitPlanesLessonPage() {
                 Keep exploring
               </h2>
               <p className="mt-3 text-[15px] leading-7 text-mist">
-                The Experiment lab includes a ground-track map and a two-orbit
-                comparison. The polar climate observer challenge asks you to
-                choose an altitude and inclination that meet four mission
+                Lesson 03 moves from circular paths to ellipses and shows how
+                semi-major axis, speed, and energy are linked. The Experiment
+                lab also includes a ground-track map and a two-orbit
+                comparison, and the polar climate observer challenge asks you
+                to choose an altitude and inclination that meet four mission
                 requirements.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/experiment" className={buttonClasses()}>
+                <Link
+                  href="/learn/elliptical-orbits"
+                  className={buttonClasses()}
+                >
+                  Next lesson: Elliptical orbits and energy
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/experiment"
+                  className={buttonClasses({ variant: "secondary" })}
+                >
                   Open the ground-track lab
                   <ArrowUpRightIcon className="h-4 w-4" />
                 </Link>

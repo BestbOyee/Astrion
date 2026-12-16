@@ -30,6 +30,7 @@ import {
   AltitudeSweepChart,
   LatitudeProfileChart,
 } from "./ExperimentCharts";
+import { EllipseExperiment } from "./EllipseExperiment";
 import { useExperimentControls } from "./useExperimentControls";
 
 /**
@@ -494,6 +495,8 @@ export function ExperimentExperience() {
         />
       </section>
 
+      <EllipseExperiment />
+
       <details className="group rounded-2xl border border-line/80 bg-panel/60">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-frost transition-colors hover:bg-white/[0.025] sm:px-6">
           Model, units, and assumptions
@@ -551,6 +554,14 @@ export function ExperimentExperience() {
               west by the calculated angle each orbit.
             </li>
             <li>
+              The elliptical extension keeps perigee fixed at 420 km. It
+              models an ideal tangential perigee burn to raise apogee and an
+              optional ideal apogee burn to circularize. Both burns are
+              instantaneous and in the orbital plane; finite-burn losses,
+              drag, Earth&apos;s oblateness (J2), and plane changes are
+              ignored. The ellipse diagram is not to scale.
+            </li>
+            <li>
               The geostationary preset uses this model&apos;s spherical-Earth
               altitude (about 35,793 km). The familiar 35,786 km value uses the
               equatorial radius 6378.137 km.
@@ -575,6 +586,13 @@ export function ExperimentExperience() {
               className="font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
             >
               Lesson 02 on ground tracks
+            </Link>
+            . For ellipses and orbital energy, read{" "}
+            <Link
+              href="/learn/elliptical-orbits"
+              className="font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+            >
+              Lesson 03
             </Link>
             . Ready to choose an orbit against mission limits? Try the{" "}
             <Link

@@ -88,6 +88,55 @@ export const ORBIT_PLANES_QUESTIONS: readonly KnowledgeCheckQuestion[] = [
   },
 ];
 
+/**
+ * Questions for the third lesson. They are answered only in the browser and
+ * are not stored or sent anywhere.
+ */
+export const ELLIPTICAL_ORBIT_QUESTIONS: readonly KnowledgeCheckQuestion[] = [
+  {
+    id: "same-a-same-period",
+    prompt:
+      "Two bound orbits have the same semi-major axis but different eccentricities. Which statement is true?",
+    options: [
+      "They have the same period and specific energy.",
+      "The more eccentric orbit has a longer period.",
+      "The more eccentric orbit has less specific energy.",
+      "The circular orbit has a higher perigee speed.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Period T = 2π √(a³ / μ) and specific energy ε = −μ / (2a) depend only on the semi-major axis a. Eccentricity changes how radius and speed vary around the orbit, not the period or energy.",
+  },
+  {
+    id: "fastest-point",
+    prompt:
+      "A satellite on an elliptical orbit moves fastest at which point?",
+    options: [
+      "Apogee, the farthest point from Earth",
+      "Perigee, the closest point to Earth",
+      "The centre of the ellipse",
+      "Every point, because orbital speed is constant",
+    ],
+    correctIndex: 1,
+    explanation:
+      "The vis-viva equation v = √(μ (2/r − 1/a)) gives a higher speed when r is smaller. The satellite is fastest at perigee and slowest at apogee. Constant speed applies only to a circular orbit.",
+  },
+  {
+    id: "raise-apogee",
+    prompt:
+      "A satellite in a circular 420 km orbit makes a prograde tangential burn at perigee to raise its apogee. What happens to a, T, and ε?",
+    options: [
+      "a and T increase; ε becomes less negative (increases).",
+      "a increases; T stays the same; ε decreases.",
+      "a stays the same; T increases; ε stays the same.",
+      "a, T, and ε all decrease.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Raising apogee while keeping perigee fixed increases the semi-major axis a = (r_p + r_a) / 2. Period grows as a^(3/2), and ε = −μ / (2a) moves closer to zero, so specific energy increases.",
+  },
+];
+
 export interface LearningPathItem {
   id: string;
   index: string;
@@ -119,8 +168,9 @@ export const ORBITAL_MECHANICS_PATH: readonly LearningPathItem[] = [
     id: "elliptical-orbits",
     index: "03",
     title: "Elliptical orbits and energy",
-    meta: "In development",
-    status: "planned",
+    meta: "Intermediate · about 14 minutes",
+    status: "live",
+    href: "/learn/elliptical-orbits",
   },
 ];
 
@@ -136,4 +186,11 @@ export const ORBIT_PLANES_LESSON = {
   title: "Orbit planes, inclination, and ground tracks",
   summary:
     "How inclination and RAAN set an orbit's plane, how that plane maps to latitude and longitude on a turning Earth, and how to read a ground track.",
+} as const;
+
+export const ELLIPTICAL_ORBIT_LESSON = {
+  index: "03",
+  title: "Elliptical orbits and energy",
+  summary:
+    "How eccentricity shapes a bound orbit, why speed changes from perigee to apogee, and why period and specific orbital energy depend only on the semi-major axis.",
 } as const;

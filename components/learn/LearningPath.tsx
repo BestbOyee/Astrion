@@ -84,7 +84,7 @@ export function LearningPath({ currentLessonId }: LearningPathProps) {
         </ol>
 
         <p className="mt-4 text-xs leading-5 text-dim">
-          Lesson 03 and additional learning paths are in development.
+          More lessons and additional learning paths are in development.
         </p>
       </div>
 
@@ -99,6 +99,15 @@ export function LearningPath({ currentLessonId }: LearningPathProps) {
               className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
             >
               Open the circular orbit lab
+              <ArrowUpRightIcon className="h-4 w-4" />
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/experiment#ellipse-lab"
+              className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-mist transition-colors hover:text-frost"
+            >
+              Try the apogee-raising extension
               <ArrowUpRightIcon className="h-4 w-4" />
             </Link>
           </li>

@@ -38,8 +38,8 @@ export function SiteFooter() {
             environment.
           </p>
           <p className="sm:text-right">
-            Earth imagery: NASA Blue Marble. Orbital model: two-body circular
-            approximation.
+            Earth imagery: NASA Blue Marble. Orbital models: idealized two-body
+            circular and Keplerian elliptical approximations.
           </p>
         </div>
       </div>

@@ -8,8 +8,8 @@ ASTRION is an accessible, interactive aerospace engineering education platform. 
 2. **Do not fake functionality.** If a section, control, or model is not implemented, label it clearly. Planned pages may describe planned capabilities but must state that they are not built. Never add a button that looks operational but does nothing.
 3. **State model limits next to results.** Any simplification (spherical Earth, no J2, no drag, no GMST, not-to-scale geometry) must be documented in code and visible in the interface where it matters.
 4. **Keep the core account-free.** No auth, payments, database, or backend service is needed for exploration or learning features.
-   Planned routes are explicit files (`app/discover/page.tsx`, `app/resources/page.tsx`) that render `PlannedSectionView`. Do not add a catch-all `[section]` route; Next.js 16 `cacheComponents` made it stream HTTP 200 for first-time unknown slugs. When a section becomes live, replace its placeholder page and update its `status` in `content/sections.ts` so navigation, homepage, and availability copy stay in sync. Challenges is now live; do not add it back to `requirePlannedSection`.
-5. **Branding and content are centralised.** Product name and shared copy live in `lib/brand.ts`; navigation, section data, and capabilities live in `content/sections.ts`; the reference scenario lives in `content/referenceMission.ts`; experiment ranges/presets live in `content/experiment.ts`; lesson questions and learning-path data live in `content/lessons.ts`; challenge briefs and requirement limits live in `content/challenges.ts`. Do not hard-code "ASTRION" across components when `BRAND` is available.
+   All six current sections (Explore, Learn, Experiment, Challenges, Discover, Resources) are live; there is no `PlannedSectionView` or `requirePlannedSection` helper. If a future section must start as a placeholder, give it an explicit static route file and label it honestly. Do not add a catch-all `[section]` route; Next.js 16 `cacheComponents` made it stream HTTP 200 for first-time unknown slugs. When a section changes status, update `content/sections.ts` so navigation, homepage, and availability copy stay in sync. `getAvailabilitySummary()` omits the planned-sections sentence when no section is planned.
+5. **Branding and content are centralised.** Product name and shared copy live in `lib/brand.ts`; navigation, section data, and capabilities live in `content/sections.ts`; the reference scenario lives in `content/referenceMission.ts`; experiment ranges/presets live in `content/experiment.ts`; lesson metadata, question sets for all three lessons, and learning-path data live in `content/lessons.ts`; challenge briefs and requirement limits live in `content/challenges.ts`; Discover mission profiles and public dataset links live in `content/missions.ts`; orbital lab limits/defaults/experiments/concepts live in `content/orbitalLab.ts`; curated free resources live in `content/resources.ts`. Do not hard-code "ASTRION" across components when `BRAND` is available.
 
 ## Architecture rules
 
@@ -19,8 +19,15 @@ ASTRION is an accessible, interactive aerospace engineering education platform. 
 - Experiment lab state: keep validated numbers and raw text drafts separate (`components/experiment/useExperimentControls.ts`). Invalid text shows an error while calculations keep the last valid orbit. Never pass invalid values to `modules/orbits`. The comparison preset selection is presentational and combines validated inputs from `content/experiment.ts` with module outputs.
 - Recharts code belongs in client components (`components/experiment/ExperimentCharts.tsx`). Disable chart animation, provide a sample data table, and label charts with captions. Input ranges shown in the UI belong in `content/experiment.ts`; the science module still validates every value.
 - Ground tracks are calculated in `modules/orbits` (`groundTrackSamples`, `groundTrackOverOrbits`, `earthRotationDuringOrbitDeg`). `components/orbits/GroundTrackMap.tsx` is a shared presentational SVG map; it splits lines at orbit boundaries and 180° longitude. Do not put projection or physics formulas inside the map component.
+- Elliptical orbit calculations live in `modules/orbits/ellipticalOrbit.ts` (`createEllipticalOrbit`, `speedAtRadiusKm`, `ellipsePlanePoints`, and the ideal-burn helpers). The elliptical model is planar and limited to bound ellipses (0 ≤ e < 1). `components/orbits/EllipticalOrbitSchematic.tsx` only scales and draws points from `ellipsePlanePoints`; do not add orbit geometry formulas to it. Lesson 03 and the Experiment ellipse extension call the module and keep their ranges in the UI components; any new UI range must stay inside the module domain (100–100000 km, apogee ≥ perigee).
 - Challenge requirement checks use `modules/orbits/constraints.ts` (`checkMinimum`, `checkMaximum`, `checkRange`) with numeric limits in `content/challenges.ts`. Requirement results must show values and margins as text and must not rely on colour alone. Challenge state stays in component memory unless a later milestone adds opt-in persistence.
+- Phase 2 orbital mechanics calculations live in `modules/orbital-mechanics/` (`constants.ts`, `units.ts`, `mechanics.ts`, `kepler.ts`, `index.ts`) and store SI units internally with display conversions at the boundary. This engine is separate from `modules/orbits`, which stays unchanged for existing pages. Components and `lib/orbitalLab.ts` must call the engine; never add orbital equations, Kepler solving, or body constants inside a React component or 3D scene.
+- Lab UI state is split: `components/lab/useOrbitalLab.ts` holds validated `LabParams` and raw text drafts (invalid drafts show errors and keep the last valid orbit); `lib/hooks/useLabClock.ts` owns simulation time, play/pause, speed, reset, and reduced-motion behavior and calls `propagateBoundOrbit` only to derive telemetry. The 3D scene reads `simulationTimeRef` in `useFrame`; React readouts refresh on a throttled interval. Do not move clock logic into the engine or add a second simulation clock.
+- `components/lab/OrbitalLabScene.tsx` is loaded through `next/dynamic(..., { ssr: false })` in `OrbitLabViewport.tsx` and wrapped by `WebGLBoundary`; `OrbitalLabFallback.tsx` is the SVG fallback when WebGL 2 is unavailable or the scene errors. Drei `Html` labels and camera fitting rely on live bounds; keep scene position, periapsis/apoapsis markers, and vehicle animation driven by engine outputs. Recharts graphs belong in `LabCharts.tsx` with disabled animation and sample data tables.
+- Guided experiments and concepts are data-driven from `content/orbitalLab.ts`; dynamic explanations are pure functions in `lib/orbitalLab.ts` built from the actual orbit and last change. Keep explanations tied to calculated values, not fixed claims.
+- Resources content lives in `content/resources.ts` (`RESOURCE_CATEGORIES`, `RESOURCE_COUNT`, `RESOURCES_REVIEWED`); `app/resources/page.tsx` renders it statically. Every external item must use an official or publisher `https://` URL, `target="_blank"`, `rel="noreferrer"`, explicit access text, and hidden "(opens in a new tab)" text. Related internal links must point to real routes. Verify URLs before adding or replacing them, and do not fetch, mirror, or claim affiliation with external providers. `tests/resources.test.ts` checks structure, URL shape, related routes, and availability copy; URL reachability is checked manually.
 - Learn interactive components are client-only and stateless outside React state. `KnowledgeCheck` receives each lesson's questions as a prop; do not import one lesson's questions inside it. Knowledge-check answers must not be sent to a server or saved unless a later milestone explicitly adds opt-in persistence.
+- Discover data lives in `content/missions.ts` (`MISSION_PROFILES`, `PUBLIC_DATASETS`). Profiles are static snapshots with official `https://` source links. `components/discover/MissionExplorer.tsx` calls `modules/orbits` (`createCircularOrbit`, `orbitsPerDay`, `maxLatitudeDeg`) and must not add orbit formulas. Keep published altitude/inclination visually separate from calculated values, keep each profile's model limits honest, do not fetch datasets at runtime, and keep `tests/missions.test.ts` passing when profiles change.
 - The Canvas uses `frameloop="demand"` while paused. Any state change that alters the image while paused must call `invalidate()` (see `SceneInvalidator` and `CameraController`).
 - 3D scene units: 1 unit = Earth mean radius (6371 km). ECI km → scene via `eciToThreeScene`: `(x, y, z)_ECI → (x, z, −y)_scene`, Y-up.
 - Follow the current React Hooks lint rules (they are enforced as errors):
@@ -45,7 +52,7 @@ When adding calculations (orbits, atmospheres, propulsion, structures, etc.):
 
 - Define constants with names that include units, or document units in JSDoc on every exported value.
 - Validate finite values, ranges, and sample counts; throw `RangeError` with a clear message.
-- Use SI or clearly documented km/s/deg/rad units consistently; convert at boundaries.
+- Use SI internally for new scientific domains and convert only at display boundaries (the Phase 2 `modules/orbital-mechanics/` engine is the reference pattern); the older `modules/orbits/` model keeps its documented km/s/deg/rad units.
 - Write independent tests that check physical identities, known approximate values, boundary behaviour, and invalid inputs.
 - Document assumptions in the module header and, when relevant, in the page's "Scientific model and assumptions" panel.
 
@@ -68,13 +75,16 @@ Then verify the affected page in a browser when UI, WebGL, or interaction change
 - `components/3d/` — Earth, satellite, orbit path, starfield, viewport, WebGL boundary.
 - `components/explore/` — Explore experience, controls, info panel, 2D fallback.
 - `components/challenges/` — Challenge designer workspace.
-- `components/experiment/` — Circular orbit lab controls, preview, ground track, comparison, Recharts graphs.
-- `components/learn/` — Lesson sliders, plane/ground-track lab, knowledge check, learning path.
-- `components/home/`, `components/layout/`, `components/orbits/` (shared schematic and ground-track map), `components/ui/`.
-- `content/` — section map, reference mission, experiment presets, lesson data, challenge brief.
-- `lib/` — brand, formatting, projection, WebGL check, hooks.
-- `modules/orbits/` — pure circular-orbit model, experiment helpers, and constraint checks.
-- `tests/` — Vitest suites (94 tests).
+- `components/experiment/` — Circular orbit lab controls, preview, ground track, comparison, elliptical extension, Recharts graphs.
+- `components/lab/` — Orbital mechanics lab: coordinator, controls, viewport, 3D scene, 2D SVG fallback, results, dynamic explanation, charts, guided experiments, concepts, model notes, and UI hook.
+- `components/learn/` — Lesson sliders, plane/ground-track lab, ellipse lab, knowledge check, learning path.
+- `components/discover/` — Mission profile explorer for `/discover`.
+- `components/home/`, `components/layout/`, `components/orbits/` (shared orbital schematic, ground-track map, and elliptical orbit schematic), `components/ui/`.
+- `content/` — section map, reference mission, experiment presets, lesson data, challenge brief, mission profiles and public dataset links, orbital lab content, and free-resource index.
+- `lib/` — brand, formatting, projection, WebGL check, orbital lab model helpers, hooks (including `useLabClock.ts`).
+- `modules/orbits/` — pure km-based circular and elliptical orbit models, experiment helpers, and constraint checks.
+- `modules/orbital-mechanics/` — pure SI orbital mechanics engine for the Phase 2 lab: constants/body data, units, mechanics, Kepler propagation.
+- `tests/` — Vitest suites (156 tests).
 - `public/textures/` — Earth imagery and credit note.
 
 <!-- BEGIN:nextjs-agent-rules -->

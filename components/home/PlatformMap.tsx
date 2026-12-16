@@ -28,6 +28,10 @@ const SECTION_ICONS: Record<SectionId, ComponentType<IconProps>> = {
 };
 
 export function PlatformMap() {
+  const hasPlannedSections = SECTIONS.some(
+    (section) => section.status === "planned",
+  );
+
   return (
     <section
       id="platform"
@@ -50,7 +54,10 @@ export function PlatformMap() {
               missions, and find open resources.
             </p>
             <p className="mt-4 text-sm leading-6 text-dim">
-              {getAvailabilitySummary()} Planned sections are labeled clearly.
+              {getAvailabilitySummary()}
+              {hasPlannedSections
+                ? " Sections still in development are labeled clearly."
+                : " Every section is live."}
             </p>
           </div>
 

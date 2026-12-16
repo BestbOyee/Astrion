@@ -16,7 +16,7 @@ export interface PlatformSection {
   href: `/${SectionId}`;
   status: SectionStatus;
   summary: string;
-  /** What the section contains or is intended to contain (shown on planned pages). */
+  /** What the section contains. */
   capabilities: readonly string[];
 }
 
@@ -46,8 +46,9 @@ export const SECTIONS: readonly PlatformSection[] = [
     capabilities: [
       "Lesson 01: How a circular orbit works, with an interactive altitude example and knowledge check",
       "Lesson 02: Orbit planes, inclination, and ground tracks, with an interactive ground-track map and knowledge check",
+      "Lesson 03: Elliptical orbits and energy, with an interactive ellipse, calculated energy comparison, and knowledge check",
       "Worked feedback on every knowledge-check answer",
-      "Lesson 03 on elliptical orbits and additional learning paths in development",
+      "More lessons and additional learning paths in development",
     ],
   },
   {
@@ -62,6 +63,8 @@ export const SECTIONS: readonly PlatformSection[] = [
       "Circular orbit lab with validated altitude, inclination, and RAAN inputs",
       "Live orbital schematic and scientific graphs of period, speed, and latitude",
       "Ground-track map and side-by-side comparison with LEO, MEO, and geostationary presets",
+      "Elliptical extension: raise the apogee from the 420 km circular orbit and see calculated two-burn estimates",
+      "Orbital mechanics lab: circular and elliptical orbits around Earth, the Moon, and Mars with Keplerian propagation, live calculated results, scientific graphs, and four guided experiments",
       "Saved experiment notes in a later milestone",
     ],
   },
@@ -84,13 +87,13 @@ export const SECTIONS: readonly PlatformSection[] = [
     index: "05",
     name: "Discover",
     href: "/discover",
-    status: "planned",
+    status: "live",
     summary:
-      "Real aerospace missions and public scientific datasets from reputable sources.",
+      "Real aerospace mission profiles and links to public scientific datasets from reputable sources.",
     capabilities: [
-      "Mission profiles and spacecraft records",
-      "Curated NASA and partner datasets",
-      "Guided dataset explorations",
+      "Eight sourced mission profiles across low, medium, and geostationary orbit",
+      "Filterable comparison of published orbit parameters with values from the circular model",
+      "Curated links to public NASA datasets and archives that open on external sites",
     ],
   },
   {
@@ -98,13 +101,13 @@ export const SECTIONS: readonly PlatformSection[] = [
     index: "06",
     name: "Resources",
     href: "/resources",
-    status: "planned",
+    status: "live",
     summary:
-      "Free textbooks, research papers, course notes, and engineering references in one index.",
+      "Curated free textbooks, course notes, NASA reference data, and technical reports linked to lessons and labs.",
     capabilities: [
-      "Open textbooks and university lecture notes",
-      "Research papers and technical reports",
-      "Engineering reference tables and tools",
+      "Open textbooks and free university lecture notes on orbital mechanics",
+      "NASA and JPL reference data, ephemeris tools, and technical report archives",
+      "Access notes and related ASTRION lesson and lab links on every entry",
     ],
   },
 ] as const;
@@ -120,8 +123,10 @@ function formatNameList(names: readonly string[]): string {
 }
 
 /**
- * One sentence shared by navigation, homepage, and planned pages so status
- * copy stays in sync when a section moves from planned to live.
+ * One sentence shared by navigation, homepage, and PlatformMap so status copy
+ * stays in sync when a section moves from planned to live. When every section
+ * is live, the planned-sections sentence is omitted instead of reporting
+ * "0 sections are in development."
  */
 export function getAvailabilitySummary(): string {
   const liveNames = SECTIONS.filter((section) => section.status === "live").map(
@@ -129,18 +134,9 @@ export function getAvailabilitySummary(): string {
   );
   const plannedCount = SECTIONS.length - liveNames.length;
   const liveVerb = liveNames.length === 1 ? "is" : "are";
-  const plannedNoun = plannedCount === 1 ? "section is" : "sections are";
-  return `${formatNameList(liveNames)} ${liveVerb} available now. ${plannedCount} ${plannedNoun} in development.`;
-}
+  const liveSummary = `${formatNameList(liveNames)} ${liveVerb} available now.`;
+  if (plannedCount === 0) return liveSummary;
 
-/**
- * Fetch a section that must still be a planned placeholder route. Throws at
- * build time if the section data and the explicit route fall out of sync.
- */
-export function requirePlannedSection(id: SectionId): PlatformSection {
-  const section = getSectionById(id);
-  if (!section || section.status !== "planned") {
-    throw new Error(`Missing planned section definition for /${id}.`);
-  }
-  return section;
+  const plannedNoun = plannedCount === 1 ? "section is" : "sections are";
+  return `${liveSummary} ${plannedCount} ${plannedNoun} in development.`;
 }

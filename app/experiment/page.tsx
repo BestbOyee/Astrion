@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ExperimentExperience } from "@/components/experiment/ExperimentExperience";
 import { Badge } from "@/components/ui/Badge";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "Circular orbit lab",
   description:
-    "Change altitude, inclination, and RAAN in a validated circular orbit model and watch period, speed, peak latitude, and orbit graphs update live.",
+    "Change altitude, inclination, and RAAN in a validated circular orbit model, explore ground tracks and preset comparisons, and raise the apogee to calculate an elliptical transfer."
 };
 
 export default function ExperimentPage() {
@@ -27,7 +29,8 @@ export default function ExperimentPage() {
             <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
               Change altitude, inclination, and RAAN. Read the calculated
               period, speed, and path from the same documented model used in
-              Explore.
+              Explore. The lower sections add ground tracks, a preset
+              comparison, and an apogee-raising ellipse extension.
             </p>
           </div>
 
@@ -45,6 +48,27 @@ export default function ExperimentPage() {
             </p>
           </div>
         </header>
+
+        <div className="mb-7 flex flex-col gap-4 rounded-2xl border border-signal/25 bg-signal/[0.055] p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 lg:mb-9">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+              Interactive orbital mechanics lab
+            </p>
+            <p className="mt-2 text-sm leading-6 text-mist">
+              Go beyond circular orbits: change altitude, velocity,
+              eccentricity, semi-major axis, and central body in a coordinated
+              3D and 2D lab with Keplerian propagation, live calculated
+              results, scientific graphs, and four guided experiments.
+            </p>
+          </div>
+          <Link
+            href="/experiment/orbital-mechanics"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-signal/50 bg-signal/[0.12] px-4 py-2.5 text-sm font-medium text-signal transition-colors hover:border-signal hover:bg-signal/[0.18] hover:text-signal-strong"
+          >
+            Open orbital mechanics lab
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </div>
 
         <ExperimentExperience />
       </div>
