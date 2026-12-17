@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OrbitalLab } from "@/components/lab/OrbitalLab";
+import { JourneyNav } from "@/components/journey/JourneyNav";
 import { Badge } from "@/components/ui/Badge";
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export default function OrbitalMechanicsLabPage() {
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
               Build circular and elliptical orbits around Earth, the Moon, or
-              Mars.               Change altitude, velocity, eccentricity, semi-major axis,
+              Mars. Change altitude, velocity, eccentricity, semi-major axis,
               and spacecraft mass, then watch the trajectory and spacecraft
               respond. Plan Hohmann or bi-elliptic transfers, estimate plane
               changes, and save lab snapshots in this browser. Positions come
@@ -58,6 +59,8 @@ export default function OrbitalMechanicsLabPage() {
         </header>
 
         <OrbitalLab />
+
+        <JourneyNav current="experiment" />
       </div>
     </div>
   );

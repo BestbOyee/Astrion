@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExperimentExperience } from "@/components/experiment/ExperimentExperience";
+import { JourneyNav } from "@/components/journey/JourneyNav";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
@@ -71,6 +72,8 @@ export default function ExperimentPage() {
         </div>
 
         <ExperimentExperience />
+
+        <JourneyNav current="experiment" />
       </div>
     </div>
   );

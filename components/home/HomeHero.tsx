@@ -52,7 +52,7 @@ export function HomeHero() {
               <span className="px-2.5 text-dim" aria-hidden="true">
                 /
               </span>
-              <span className="text-mist">Aerospace</span>
+              <span className="text-mist">For every student</span>
             </p>
 
             <h1 className="mt-6 text-balance text-[2.65rem] font-semibold leading-[1.03] tracking-[-0.04em] text-frost sm:text-[3.35rem] lg:text-[3.6rem] xl:text-[3.9rem]">
@@ -61,10 +61,11 @@ export function HomeHero() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-mist sm:text-[17px] sm:leading-8">
-              {BRAND.name} is an open, interactive lab for aerospace
-              engineering. Explore orbiting systems, test documented physical
-              models, and build intuition that usually needs expensive
-              equipment or a university lab.
+              {BRAND.name} gives every student a free aerospace lab in the
+              browser. Explore a 3D Earth and real mission data, change orbital
+              parameters with your own hands, and understand the physics behind
+              the results. No university equipment, no special software, no
+              account.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -85,7 +86,7 @@ export function HomeHero() {
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-ok"
               />
-              Open access. No account. No payment.
+              Open access. No account. No payment. Works on any device.
             </p>
           </div>
 

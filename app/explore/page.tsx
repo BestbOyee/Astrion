@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ExploreExperience } from "@/components/explore/ExploreExperience";
+import { JourneyNav } from "@/components/journey/JourneyNav";
 import { Badge } from "@/components/ui/Badge";
 
 export const metadata: Metadata = {
@@ -45,6 +46,8 @@ export default function ExplorePage() {
         </header>
 
         <ExploreExperience />
+
+        <JourneyNav current="explore" />
       </div>
     </div>
   );

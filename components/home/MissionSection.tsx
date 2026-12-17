@@ -6,7 +6,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 const PRINCIPLES = [
   {
     title: "Access first",
-    text: "Core exploration and learning tools need no account, no payment, and no special hardware.",
+    text: "Core exploration and learning tools need no account, no payment, and no special hardware. Every page works on a phone and with a keyboard, and 3D views keep a 2D alternative.",
   },
   {
     title: "Models before animation",

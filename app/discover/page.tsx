@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MissionExplorer } from "@/components/discover/MissionExplorer";
+import { JourneyNav } from "@/components/journey/JourneyNav";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
@@ -261,6 +262,8 @@ export default function DiscoverPage() {
             </aside>
           </div>
         </section>
+
+        <JourneyNav current="discover" />
       </div>
     </div>
   );

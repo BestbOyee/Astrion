@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JourneyNav } from "@/components/journey/JourneyNav";
 import {
   CIRCULAR_ORBIT_LESSON,
   CIRCULAR_ORBIT_QUESTIONS,
@@ -351,6 +352,8 @@ export default function LearnPage() {
 
           <LearningPath currentLessonId="circular-orbits" />
         </div>
+
+        <JourneyNav current="understand" />
       </div>
     </div>
   );

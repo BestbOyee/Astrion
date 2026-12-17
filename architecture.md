@@ -67,7 +67,8 @@ components/
   discover/             Mission profile explorer with filters and comparison (client)
   explore/              Explore page UI, controls, info panel, 2D fallback
   experiment/           Lab controls, preview, ground track/comparison, ellipse extension, Recharts charts
-  home/                 Homepage sections and hero visual
+  home/                 Homepage sections and hero visual (including the four-step journey overview)
+  journey/              Guided-journey bar reused at the bottom of Explore, Discover, Experiment, and Learn
   lab/                  Orbital mechanics lab coordinator, controls, viewport, 3D scene, SVG fallback, results, charts, experiments, concepts
   layout/               Header and footer
   learn/                Lesson sliders, plane/ground-track lab, ellipse lab, knowledge check, learning path
@@ -76,6 +77,7 @@ components/
 
 content/
   sections.ts           Platform map: names, summaries, status, availability copy
+  journey.ts            Guided path steps: Explore → Discover → Experiment → Understand
   referenceMission.ts   ASTRION-1 scenario data + validated REFERENCE_ORBIT
   experiment.ts         Lab input ranges, defaults, LEO/MEO/GEO example presets
   lessons.ts            Lesson metadata, questions, learning-path items
@@ -405,7 +407,7 @@ The schematic is used in three places:
 
 - Tokens live in `app/globals.css` under `@theme`: near-black/navy backgrounds, line colors, frost/mist/dim text, cyan signal accent, solar amber for planned/warning states, green for open/live indicators, plus Geist Sans/Mono.
 - `components/ui` provides reusable `Button` (with exported `buttonClasses` for Next `Link`), `Badge`, `Panel`, `SectionLabel`, `Logo`/`LogoMark`, and inline SVG icons. Icons are hand-written to avoid an icon dependency. Experiment, Learn, Challenges, Discover, Resources, and the orbital mechanics lab use the same tokens with native form, fieldset, table, and details patterns; Recharts axes and tooltips use the same palette. `components/orbits/GroundTrackMap.tsx` is the shared SVG ground-track map used by Experiment, Lesson 02, and Challenge 01; its inline colours match the theme accents (cyan signal and amber comparison). `components/orbits/EllipticalOrbitSchematic.tsx` is the shared ellipse schematic used by Lesson 03 and Experiment; it uses the same cyan orbit stroke and cyan/amber perigee and apogee markers. `components/discover/MissionExplorer.tsx` builds its cards, filter selects, and comparison table from the shared `Badge`, `Button`, and panel tokens. The orbital mechanics lab reuses `ChartCard` from `components/experiment/ChartCard.tsx` for its four graphs and uses `Badge`, `SectionLabel`, and button/link tokens elsewhere; periapsis is green, apoapsis amber, trajectory cyan. The Resources page uses `Badge`, `buttonClasses`, and `ArrowUpRightIcon` for external links.
-- Brand name, tagline, description, and mission are in `lib/brand.ts`; nav labels, summaries, status, and capabilities are in `content/sections.ts`; the reference scenario is in `content/referenceMission.ts`; lab ranges and presets are in `content/experiment.ts`; lesson metadata, question sets and path items are in `content/lessons.ts`; challenge briefs and requirement limits are in `content/challenges.ts`; mission profiles and public dataset links are in `content/missions.ts`; Phase 2 lab limits/defaults/experiments/concepts/visuals, maneuver planner ranges, and saved-snapshot limits are in `content/orbitalLab.ts`; the free-resource index is in `content/resources.ts`. The provisional ASTRION name can be changed in one file.
+- Brand name, tagline, description, and mission are in `lib/brand.ts`; nav labels, summaries, status, and capabilities are in `content/sections.ts`; the reference scenario is in `content/referenceMission.ts`; lab ranges and presets are in `content/experiment.ts`; lesson metadata, question sets and path items are in `content/lessons.ts`; challenge briefs and requirement limits are in `content/challenges.ts`; mission profiles and public dataset links are in `content/missions.ts`; Phase 2 lab limits/defaults/experiments/concepts/visuals, maneuver planner ranges, and saved-snapshot limits are in `content/orbitalLab.ts`; the free-resource index is in `content/resources.ts`. The ASTRION name can be changed in one file.
 - Visual direction: restrained borders, fine technical labels, mono telemetry, low-contrast blueprint grid in the hero, one cyan accent, no large glow effects or gradients beyond subtle radial lighting and the orbital schematic.
 - Global utility classes in `globals.css`: `.hero-grid`, `.space-backdrop`, `.page-glow`, plus reduced-motion rules. `lib/format.ts` adds `formatNumber()` for grouped fixed-decimal display.
 

@@ -2,11 +2,13 @@
 
 ASTRION is an accessible, interactive aerospace engineering education platform. Its mission is to make meaningful engineering exploration available to everyone, regardless of financial resources, geographical location, or educational background.
 
-This repository contains the application foundation, the responsive homepage, the 3D **Explore** viewport, the **Circular orbit lab** and **Orbital mechanics lab** (with transfer planning and local saved investigations) in Experiment, three interactive lessons in Learn, the first interactive design brief in Challenges, a sourced mission-profile explorer with a public dataset index in Discover, a connected aerospace database with unified search, sourced profiles and a lightweight 2D object explorer in Aerospace, and a curated free-resource index in Resources. The name ASTRION is provisional. All branding lives in [`lib/brand.ts`](lib/brand.ts), with shared copy in [`content/`](content).
+This repository contains the application foundation, the responsive homepage, the 3D **Explore** viewport, the **Circular orbit lab** and **Orbital mechanics lab** (with transfer planning and local saved investigations) in Experiment, three interactive lessons in Learn, the first interactive design brief in Challenges, a sourced mission-profile explorer with a public dataset index in Discover, a connected aerospace database with unified search, sourced profiles and a lightweight 2D object explorer in Aerospace, and a curated free-resource index in Resources. The homepage and the four core pages present one guided path: **Explore → Discover → Experiment → Understand**. All branding lives in [`lib/brand.ts`](lib/brand.ts), with shared copy in [`content/`](content).
+
+For the hackathon submission pack (short pitch, problem and audience, accessibility notes, 3-minute demo script, technology list, and screenshots), see [`SUBMISSION.md`](SUBMISSION.md).
 
 ## What works now
 
-- **Homepage (`/`)** — hero with a live 2D orbital schematic driven by the same model as Explore, featured experience, platform map with live status for every section, and mission statement.
+- **Homepage (`/`)** — hero stating who the platform helps and how, a four-step **Explore → Discover → Experiment → Understand** path with direct links into each working experience, featured experience with a live 2D orbital schematic driven by the same model as Explore, platform map with live status for every section, and mission statement.
 - **Explore (`/explore`)** — interactive 3D Earth, the ASTRION-1 reference satellite on a documented circular orbit, selectable satellite information panel, live telemetry, simulation speed control, pause/reset, camera reset, and clear model assumptions. A **2D view** button switches to the schematic at any time.
 - **Learn (`/learn`, `/learn/orbit-planes`, and `/learn/elliptical-orbits`)** — three interactive lessons in the Orbital mechanics path:
   - **Lesson 01, How a circular orbit works (`/learn`)**: formulas and units, an altitude slider that recalculates radius, period, and speed, a computed LEO-vs-geostationary comparison, and a three-question knowledge check.
@@ -130,6 +132,7 @@ app/                  Routes, layout, metadata, global styles
 components/3d/        React Three Fiber scene, WebGL error boundary
 components/aerospace/ Unified search, 2D schematic explorer, category glyphs, object profile
 components/explore/   Explore page UI (controls, info panel, fallback)
+components/journey/   Shared guided-journey navigation for the four core pages
 components/challenges/ Challenge designer workspace
 components/discover/  Mission profile explorer for Discover
 components/experiment/ Circular orbit lab, ground track, comparison, elliptical extension, and Recharts charts
@@ -139,7 +142,7 @@ components/layout/    Site header and footer
 components/learn/     Lesson sliders, plane/ground-track lab, ellipse lab, knowledge check, learning path
 components/orbits/    Shared 2D orbital schematic, ground-track map, and ellipse schematic
 components/ui/        Buttons, badges, panel, labels, icons, logo
-content/              Section map, reference mission, experiment presets, lessons, challenge, missions/datasets, lab and planner content, aerospace database (objects, missions, components, organizations, sources), and free resources
+content/              Section map, guided journey steps, reference mission, experiment presets, lessons, challenge, missions/datasets, lab and planner content, aerospace database (objects, missions, components, organizations, sources), and free resources
 lib/                  Brand config, formatting, hooks (including lab clock and saved investigations), projection, WebGL check, orbital lab model, aerospace search index, and saved-investigation helpers
 modules/orbits/       Original km-based circular and elliptical models and constraint checks (unchanged by Phase 2)
 modules/orbital-mechanics/  Phase 2 SI engine: constants, units, mechanics, Kepler propagation, maneuvers
@@ -147,7 +150,7 @@ public/textures/      Earth texture and its credits
 tests/                Vitest tests for orbital models, lab engine/model, maneuvers, saved investigations, constraints, challenge, projection, Discover, Resources, and the aerospace database/search/profiles
 ```
 
-Read [`architecture.md`](architecture.md) for the data flow, rendering design, and technical decisions. [`AGENTS.md`](AGENTS.md) contains project rules for future coding agents.
+Read [`architecture.md`](architecture.md) for the data flow, rendering design, and technical decisions. The submission pack, demo script, and screenshots live in [`SUBMISSION.md`](SUBMISSION.md) and [`docs/screenshots/`](docs/screenshots). [`AGENTS.md`](AGENTS.md) contains project rules for future coding agents.
 
 Run `npm run dev` and open `/`, `/explore`, `/learn`, `/learn/orbit-planes`, `/learn/elliptical-orbits`, `/experiment`, `/experiment/orbital-mechanics`, `/challenges`, `/discover`, `/aerospace`, `/aerospace/search`, `/aerospace/explorer`, `/aerospace/missions`, `/aerospace/components`, `/aerospace/organizations`, `/aerospace/satellites`, and `/resources`. `npm test` runs 184 tests.
 
