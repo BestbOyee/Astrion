@@ -4,7 +4,7 @@ import { MissionExplorer } from "@/components/discover/MissionExplorer";
 import { JourneyNav } from "@/components/journey/JourneyNav";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
-import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import { ArrowUpRightIcon, ChevronDownIcon } from "@/components/ui/Icons";
 import { MISSION_PROFILES, PUBLIC_DATASETS } from "@/content/missions";
 
 export const metadata: Metadata = {
@@ -35,11 +35,11 @@ export default function DiscoverPage() {
         <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
-              05 / Discover
+              Explore
               <span className="px-2 text-dim" aria-hidden="true">
                 /
               </span>
-              <span className="text-mist">Mission profiles and public data</span>
+              <span className="text-mist">Mission profiles</span>
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
               <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
@@ -71,20 +71,22 @@ export default function DiscoverPage() {
           </div>
         </header>
 
-        <div className="mb-8 grid gap-4 md:grid-cols-3">
-          {READING_NOTES.map((note) => (
-            <section
-              key={note.label}
-              aria-label={note.label}
-              className="rounded-2xl border border-line/80 bg-panel/60 p-4 sm:p-5"
-            >
-              <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal">
-                {note.label}
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-mist">{note.body}</p>
-            </section>
-          ))}
-        </div>
+        <details className="group mb-8 rounded-2xl border border-line/80 bg-panel/60">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-frost transition-colors hover:bg-white/[0.025] sm:px-6">
+            How to read these profiles
+            <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="grid gap-4 border-t border-line/60 p-4 sm:grid-cols-3 sm:p-5">
+            {READING_NOTES.map((note) => (
+              <section key={note.label} aria-label={note.label}>
+                <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal">
+                  {note.label}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-mist">{note.body}</p>
+              </section>
+            ))}
+          </div>
+        </details>
 
         <section
           aria-labelledby="missions-heading"
@@ -263,7 +265,7 @@ export default function DiscoverPage() {
           </div>
         </section>
 
-        <JourneyNav current="discover" />
+        <JourneyNav current="explore" />
       </div>
     </div>
   );

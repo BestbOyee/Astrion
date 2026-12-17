@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import {
+  ChevronDownIcon,
   PauseIcon,
   PlayIcon,
   RotateCcwIcon,
@@ -48,6 +49,51 @@ import {
 const TEXT_LINK =
   "rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal";
 
+/** Collapsible secondary panel so the main lab stays focused at first. */
+function LabDisclosure({
+  id,
+  eyebrow,
+  title,
+  intro,
+  children,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={`${id}-heading`}>
+      <details
+        id={id}
+        className="group scroll-mt-24 rounded-2xl border border-line/80 bg-panel/60"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/[0.025] sm:px-6">
+          <span className="min-w-0">
+            <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+              {eyebrow}
+            </span>
+            <h2
+              id={`${id}-heading`}
+              className="mt-1.5 text-lg font-semibold tracking-[-0.015em] text-frost sm:text-xl"
+            >
+              {title}
+            </h2>
+            <span className="mt-1 block text-xs leading-5 text-dim">
+              {intro}
+            </span>
+          </span>
+          <ChevronDownIcon className="h-5 w-5 shrink-0 text-dim transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="border-t border-line/60 px-4 py-5 sm:px-6">
+          {children}
+        </div>
+      </details>
+    </section>
+  );
+}
+
 function NextStepLinks({ orbit }: { orbit: BoundOrbit }) {
   const isCircular = orbit.classification === "circular";
   return (
@@ -80,8 +126,8 @@ function NextStepLinks({ orbit }: { orbit: BoundOrbit }) {
           )}
         </li>
         <li>
-          <Link href="#lab-maneuvers-heading" className={TEXT_LINK}>
-            Go to the maneuver planner
+          <Link href="#lab-maneuvers" className={TEXT_LINK}>
+            Open the maneuver planner section
           </Link>{" "}
           to compare Hohmann and bi-elliptic transfers from this periapsis
           radius.
@@ -268,16 +314,17 @@ export function OrbitalLab({
           <p className="mt-2 max-w-3xl text-sm leading-6 text-mist">
             Change <span className="font-medium text-frost">Periapsis altitude</span>{" "}
             or <span className="font-medium text-frost">Eccentricity</span> in the
-            Parameters panel, then read the calculated results and explanation
-            below the viewport. For a guided path, open the{" "}
+            Parameters panel, then read the calculated results below the
+            viewport. New here? Try the{" "}
             <a href="#lab-experiments-heading" className={TEXT_LINK}>
               four guided experiments
             </a>{" "}
             or read{" "}
             <Link href="/learn/elliptical-orbits" className={TEXT_LINK}>
               Lesson 03
-            </Link>{" "}
-            first.
+            </Link>
+            . Graphs, transfer planning, concepts, and saved investigations sit
+            in compact sections below.
           </p>
         </section>
       )}
@@ -400,55 +447,28 @@ export function OrbitalLab({
         </div>
       </div>
 
-      <section
-        aria-labelledby="lab-maneuvers-heading"
-        className="space-y-5"
+      <LabDisclosure
+        id="lab-maneuvers"
+        eyebrow="Maneuver planner"
+        title="Plan a transfer between circular orbits"
+        intro="Compare a Hohmann two-burn transfer with a three-burn bi-elliptic transfer from this periapsis radius. Open to set targets and overlay the plan on the viewport."
       >
-        <div className="max-w-3xl">
-          <SectionLabel>Maneuver planner</SectionLabel>
-          <h2
-            id="lab-maneuvers-heading"
-            className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-frost sm:text-[1.75rem]"
-          >
-            Plan a transfer between circular orbits
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-mist">
-            Compare a two-burn Hohmann transfer with a three-burn bi-elliptic
-            transfer from the current periapsis radius. The selected plan
-            overlays the viewport, and every burn, time, and plane-change
-            estimate comes from the same SI engine.
-          </p>
-        </div>
-
         <ManeuverPlanner
           orbit={orbit}
           controller={maneuver}
           viewSettings={viewSettings}
           onViewSettingChange={handleViewSettingChange}
         />
-      </section>
+      </LabDisclosure>
 
-      <section
-        aria-labelledby="lab-graphs-heading"
-        className="space-y-5"
+      <LabDisclosure
+        id="lab-graphs"
+        eyebrow="Scientific graphs"
+        title="What the equations look like"
+        intro="Four charts calculated by the same engine as the viewport. Each includes a sample data table."
       >
-        <div className="max-w-3xl">
-          <SectionLabel>Scientific graphs</SectionLabel>
-          <h2
-            id="lab-graphs-heading"
-            className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-frost sm:text-[1.75rem]"
-          >
-            What the equations look like
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-mist">
-            Four graphs calculated by the same engine that drives the viewport
-            and results panel. Each graph has a sample data table for keyboard
-            and screen-reader readers.
-          </p>
-        </div>
-
         <LabCharts orbit={orbit} params={params} />
-      </section>
+      </LabDisclosure>
 
       <section
         aria-labelledby="lab-experiments-heading"
@@ -477,53 +497,27 @@ export function OrbitalLab({
         />
       </section>
 
-      <section
-        aria-labelledby="lab-concepts-heading"
-        className="space-y-5"
+      <LabDisclosure
+        id="lab-concepts"
+        eyebrow="Concepts"
+        title="The physics behind the controls"
+        intro="Short explanations of orbits, gravity, energy, and escape speed."
       >
-        <div className="max-w-3xl">
-          <SectionLabel>Concepts</SectionLabel>
-          <h2
-            id="lab-concepts-heading"
-            className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-frost sm:text-[1.75rem]"
-          >
-            The physics behind the controls
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-mist">
-            Short explanations of orbits, gravity, energy, and escape speed.
-            Open an item when you want the reasoning behind what the
-            visualization shows.
-          </p>
-        </div>
-
         <ConceptExplanations />
-      </section>
+      </LabDisclosure>
 
-      <section
-        aria-labelledby="lab-saved-heading"
-        className="space-y-5"
+      <LabDisclosure
+        id="lab-saved"
+        eyebrow="Saved investigations"
+        title="Keep a local record of what you tested"
+        intro="Save optional parameter snapshots with a short note in this browser. Nothing is uploaded."
       >
-        <div className="max-w-3xl">
-          <SectionLabel>Saved investigations</SectionLabel>
-          <h2
-            id="lab-saved-heading"
-            className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-frost sm:text-[1.75rem]"
-          >
-            Keep a local record of what you tested
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-mist">
-            Save parameter snapshots with a short note, then load them again
-            in this browser. Saving is optional and account-free; nothing is
-            uploaded or stored on a server.
-          </p>
-        </div>
-
         <SavedInvestigations
           params={params}
           orbit={orbit}
           onLoadSaved={handleLoadSaved}
         />
-      </section>
+      </LabDisclosure>
 
       <ModelNotes />
     </div>

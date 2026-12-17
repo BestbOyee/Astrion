@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
-import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import { ArrowUpRightIcon, ChevronDownIcon } from "@/components/ui/Icons";
 import {
   RESOURCE_CATEGORIES,
   RESOURCE_COUNT,
@@ -37,11 +37,11 @@ export default function ResourcesPage() {
         <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
-              07 / Resources
+              Explore
               <span className="px-2 text-dim" aria-hidden="true">
                 /
               </span>
-              <span className="text-mist">Free textbooks, notes, and references</span>
+              <span className="text-mist">Resources</span>
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
               <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
@@ -75,20 +75,22 @@ export default function ResourcesPage() {
           </div>
         </header>
 
-        <div className="mb-8 grid gap-4 md:grid-cols-3">
-          {CURATION_NOTES.map((note) => (
-            <section
-              key={note.label}
-              aria-label={note.label}
-              className="rounded-2xl border border-line/80 bg-panel/60 p-4 sm:p-5"
-            >
-              <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal">
-                {note.label}
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-mist">{note.body}</p>
-            </section>
-          ))}
-        </div>
+        <details className="group mb-8 rounded-2xl border border-line/80 bg-panel/60">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-frost transition-colors hover:bg-white/[0.025] sm:px-6">
+            How this index is curated
+            <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="grid gap-4 border-t border-line/60 p-4 sm:grid-cols-3 sm:p-5">
+            {CURATION_NOTES.map((note) => (
+              <section key={note.label} aria-label={note.label}>
+                <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal">
+                  {note.label}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-mist">{note.body}</p>
+              </section>
+            ))}
+          </div>
+        </details>
 
         <div className="space-y-12 sm:space-y-14">
           {RESOURCE_CATEGORIES.map((category) => (

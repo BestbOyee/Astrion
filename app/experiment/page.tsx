@@ -35,7 +35,7 @@ export default function ExperimentPage({
         <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
-              03 / Experiment
+              Experiment
               <span className="px-2 text-dim" aria-hidden="true">
                 /
               </span>
@@ -45,10 +45,9 @@ export default function ExperimentPage({
               Circular orbit lab
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
-              Change altitude, inclination, and RAAN. Read the calculated
-              period, speed, and path from the same documented model used in
-              Explore. The lower sections add ground tracks, a preset
-              comparison, and an apogee-raising ellipse extension.
+              Change altitude, inclination, and RAAN. The model recalculates
+              period, speed, and path from the same documented equations used
+              in Explore.
             </p>
           </div>
 
@@ -67,27 +66,6 @@ export default function ExperimentPage({
           </div>
         </header>
 
-        <div className="mb-7 flex flex-col gap-4 rounded-2xl border border-signal/25 bg-signal/[0.055] p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 lg:mb-9">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
-              Interactive orbital mechanics lab
-            </p>
-            <p className="mt-2 text-sm leading-6 text-mist">
-              Go beyond circular orbits: change altitude, velocity,
-              eccentricity, semi-major axis, and central body in a coordinated
-              3D and 2D lab with Keplerian propagation, calculated results,
-              scientific graphs, and four guided experiments.
-            </p>
-          </div>
-          <Link
-            href="/experiment/orbital-mechanics"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-signal/50 bg-signal/[0.12] px-4 py-2.5 text-sm font-medium text-signal transition-colors hover:border-signal hover:bg-signal/[0.18] hover:text-signal-strong"
-          >
-            Open orbital mechanics lab
-            <ArrowRightIcon className="h-4 w-4" />
-          </Link>
-        </div>
-
         <Suspense
           fallback={
             <p
@@ -100,6 +78,21 @@ export default function ExperimentPage({
         >
           <ExperimentLabWithTransfer searchParams={searchParams} />
         </Suspense>
+
+        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-line/80 bg-panel/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+          <p className="max-w-2xl text-sm leading-6 text-mist">
+            <span className="font-medium text-frost">Need elliptical orbits?</span>{" "}
+            Change eccentricity, central body, and transfer plans in the full
+            orbital mechanics lab.
+          </p>
+          <Link
+            href="/experiment/orbital-mechanics"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-signal/50 bg-signal/[0.12] px-4 py-2.5 text-sm font-medium text-signal transition-colors hover:border-signal hover:bg-signal/[0.18] hover:text-signal-strong"
+          >
+            Open orbital mechanics lab
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </div>
 
         <JourneyNav current="experiment" />
       </div>

@@ -15,7 +15,11 @@ interface LearningPathProps {
  */
 export function LearningPath({ currentLessonId }: LearningPathProps) {
   return (
-    <aside aria-label="Learning path" className="lg:sticky lg:top-24 lg:h-fit">
+    <aside
+      id="learning-path"
+      aria-label="Learning path"
+      className="scroll-mt-24 lg:sticky lg:top-24 lg:h-fit"
+    >
       <div className="rounded-2xl border border-line/80 bg-panel/70 p-5">
         <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim">
           Learning path

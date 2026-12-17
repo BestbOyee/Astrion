@@ -17,7 +17,7 @@ export default function AerospaceExplorerPage() {
           <div className="max-w-3xl">
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
               <Link href="/aerospace" className="transition-colors hover:text-signal-strong">
-                06 / Aerospace
+                Explore / Aerospace
               </Link>
               <span aria-hidden="true" className="px-2 text-dim">
                 /

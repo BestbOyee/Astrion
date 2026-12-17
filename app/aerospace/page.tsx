@@ -76,11 +76,11 @@ export default function AerospaceHubPage() {
         <header className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-12">
           <div>
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
-              <span className="text-dim">06</span>
+              Explore
               <span aria-hidden="true" className="px-2 text-dim">
                 /
               </span>
-              Aerospace
+              <span className="text-mist">Aerospace</span>
             </p>
             <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-frost sm:text-4xl lg:text-[3rem]">
               One connected aerospace knowledge system.
@@ -114,14 +114,8 @@ export default function AerospaceHubPage() {
             </form>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link href="/aerospace/search" className={buttonClasses({ variant: "secondary", size: "sm" })}>
-                Unified search
-              </Link>
               <Link href="/aerospace/explorer" className={buttonClasses({ variant: "secondary", size: "sm" })}>
                 Object explorer
-              </Link>
-              <Link href="/discover" className={buttonClasses({ variant: "ghost", size: "sm" })}>
-                Existing Discover explorer →
               </Link>
             </div>
           </div>

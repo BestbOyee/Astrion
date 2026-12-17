@@ -16,11 +16,11 @@ export default function ExplorePage() {
         <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
-              01 / Explore
+              Explore
               <span className="px-2 text-dim" aria-hidden="true">
                 /
               </span>
-              <span className="text-mist">Low Earth orbit</span>
+              <span className="text-mist">Earth orbit</span>
             </p>
             <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
               Earth orbit viewport

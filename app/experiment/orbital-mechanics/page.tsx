@@ -38,7 +38,7 @@ export default function OrbitalMechanicsLabPage({
                 href="/experiment"
                 className="transition-colors hover:text-signal-strong"
               >
-                03 / Experiment
+                Experiment
               </Link>
               <span className="px-2 text-dim" aria-hidden="true">
                 /
@@ -49,13 +49,9 @@ export default function OrbitalMechanicsLabPage({
               Orbital mechanics lab
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
-              Build circular and elliptical orbits around Earth, the Moon, or
-              Mars. Change altitude, velocity, eccentricity, semi-major axis,
-              and spacecraft mass, then watch the trajectory and spacecraft
-              respond. Plan Hohmann or bi-elliptic transfers, estimate plane
-              changes, and save lab snapshots in this browser. Positions come
-              from Keplerian propagation, and every result, marker, and graph
-              comes from the same SI calculation engine.
+              Change altitude, eccentricity, or the central body and watch the
+              orbit respond. Try the guided experiments, plan a transfer, and
+              see every result calculated from the same SI engine.
             </p>
           </div>
 

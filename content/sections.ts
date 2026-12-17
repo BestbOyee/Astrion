@@ -140,9 +140,10 @@ function formatNameList(names: readonly string[]): string {
 }
 
 /**
- * One sentence shared by navigation, homepage, and PlatformMap so status copy
- * stays in sync when a section moves from planned to live. When every section
- * is live, the planned-sections sentence is omitted instead of reporting
+ * One sentence that summarizes availability of the seven underlying section
+ * pages. The visible primary navigation groups these pages into three
+ * destinations defined in `content/navigation.ts`. When every section is
+ * live, the planned-sections sentence is omitted instead of reporting
  * "0 sections are in development."
  */
 export function getAvailabilitySummary(): string {

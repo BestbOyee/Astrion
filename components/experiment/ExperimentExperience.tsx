@@ -522,48 +522,60 @@ export function ExperimentExperience({
         </div>
       </section>
 
-      <section
-        aria-labelledby="experiment-graphs-heading"
-        className="space-y-5"
+      <details
+        id="experiment-graphs"
+        className="group scroll-mt-24 rounded-2xl border border-line/80 bg-panel/60"
       >
-        <div className="max-w-3xl">
-          <SectionLabel>Calculated graphs</SectionLabel>
-          <h2
-            id="experiment-graphs-heading"
-            className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-frost sm:text-[1.75rem]"
-          >
-            How the orbit responds
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-mist">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/[0.025] sm:px-6">
+          <span className="min-w-0">
+            <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+              Calculated graphs
+            </span>
+            <h2
+              id="experiment-graphs-heading"
+              className="mt-1.5 text-lg font-semibold tracking-[-0.015em] text-frost sm:text-xl"
+            >
+              How the orbit responds
+            </h2>
+            <span className="mt-1 block text-xs leading-5 text-dim">
+              Optional charts for altitude trends and latitude. Each includes a
+              sample data table.
+            </span>
+          </span>
+          <ChevronDownIcon className="h-5 w-5 shrink-0 text-dim transition-transform group-open:rotate-180" />
+        </summary>
+
+        <div className="space-y-5 border-t border-line/60 px-4 py-5 sm:px-6">
+          <p className="text-sm leading-6 text-mist">
             The curves and markers use the same model as the preview. Each
             graph includes a sample data table for keyboard and screen-reader
             readers.
           </p>
-        </div>
 
-        <div className="grid gap-5 lg:grid-cols-2">
-          <AltitudeSweepChart
-            kind="period"
-            data={sweepPoints}
-            currentAltitudeKm={orbit.altitudeKm}
-            currentPeriodMinutes={orbit.periodSeconds / 60}
-            currentSpeedKmPerSecond={orbit.speedKmPerSecond}
-          />
-          <AltitudeSweepChart
-            kind="speed"
-            data={sweepPoints}
-            currentAltitudeKm={orbit.altitudeKm}
-            currentPeriodMinutes={orbit.periodSeconds / 60}
-            currentSpeedKmPerSecond={orbit.speedKmPerSecond}
+          <div className="grid gap-5 lg:grid-cols-2">
+            <AltitudeSweepChart
+              kind="period"
+              data={sweepPoints}
+              currentAltitudeKm={orbit.altitudeKm}
+              currentPeriodMinutes={orbit.periodSeconds / 60}
+              currentSpeedKmPerSecond={orbit.speedKmPerSecond}
+            />
+            <AltitudeSweepChart
+              kind="speed"
+              data={sweepPoints}
+              currentAltitudeKm={orbit.altitudeKm}
+              currentPeriodMinutes={orbit.periodSeconds / 60}
+              currentSpeedKmPerSecond={orbit.speedKmPerSecond}
+            />
+          </div>
+
+          <LatitudeProfileChart
+            points={trackPoints}
+            periodMinutes={orbit.periodSeconds / 60}
+            peakLatitudeDeg={peakLatitude}
           />
         </div>
-
-        <LatitudeProfileChart
-          points={trackPoints}
-          periodMinutes={orbit.periodSeconds / 60}
-          peakLatitudeDeg={peakLatitude}
-        />
-      </section>
+      </details>
 
       <EllipseExperiment />
 

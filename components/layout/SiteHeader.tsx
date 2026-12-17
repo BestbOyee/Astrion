@@ -3,19 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { getAvailabilitySummary, SECTIONS } from "@/content/sections";
+import {
+  PRIMARY_SECTIONS,
+  isPathInPrimarySection,
+} from "@/content/navigation";
 import { cn } from "@/lib/cn";
-import { Badge } from "@/components/ui/Badge";
 import {
   ArrowUpRightIcon,
   CloseIcon,
   MenuIcon,
 } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
-
-function isSectionActive(pathname: string, href: string): boolean {
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -50,16 +48,16 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8">
         <Logo className="shrink-0" />
 
-        <nav aria-label="Primary" className="hidden h-16 items-center gap-6 lg:flex xl:gap-7">
-          {SECTIONS.map((section) => {
-            const active = isSectionActive(pathname, section.href);
+        <nav aria-label="Primary" className="hidden h-16 items-center gap-7 lg:flex">
+          {PRIMARY_SECTIONS.map((section) => {
+            const active = isPathInPrimarySection(pathname, section);
             return (
               <Link
                 key={section.id}
                 href={section.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-16 items-center text-[13px] transition-colors",
+                  "relative flex h-16 items-center text-sm transition-colors",
                   active ? "text-frost" : "text-mist hover:text-frost",
                 )}
               >
@@ -78,13 +76,13 @@ export function SiteHeader() {
 
         <p className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-dim xl:flex">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ok" />
-          Open access
+          No account needed
         </p>
 
         <button
           ref={menuButtonRef}
           type="button"
-          className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-md text-frost transition-colors hover:bg-white/[0.05] lg:hidden"
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-frost transition-colors hover:bg-white/[0.05] lg:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -101,19 +99,22 @@ export function SiteHeader() {
         >
           <nav
             aria-label="Mobile primary"
-            className="mx-auto max-w-[1280px] px-5 pb-6 pt-1 sm:px-8"
+            className="mx-auto max-w-[1280px] px-5 pb-6 pt-2 sm:px-8"
           >
-            <ul className="divide-y divide-line/60">
-              {SECTIONS.map((section) => {
-                const active = isSectionActive(pathname, section.href);
+            <ul className="space-y-4 py-2">
+              {PRIMARY_SECTIONS.map((section) => {
+                const active = isPathInPrimarySection(pathname, section);
                 return (
-                  <li key={section.id}>
+                  <li
+                    key={section.id}
+                    className="border-b border-line/60 pb-4 last:border-b-0 last:pb-0"
+                  >
                     <Link
                       href={section.href}
                       onClick={closeMenu}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center justify-between gap-4 py-4 transition-colors",
+                        "flex min-h-11 items-center justify-between gap-4 py-1.5 transition-colors",
                         active ? "text-frost" : "text-mist hover:text-frost",
                       )}
                     >
@@ -121,27 +122,34 @@ export function SiteHeader() {
                         <span className="font-mono text-[10px] text-dim">
                           {section.index}
                         </span>
-                        <span className="text-[15px] font-medium">
+                        <span className="text-base font-medium">
                           {section.name}
                         </span>
                       </span>
-                      <span className="flex items-center gap-2.5">
-                        {section.status === "live" ? (
-                          <Badge tone="signal">Available</Badge>
-                        ) : (
-                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
-                            Planned
-                          </span>
-                        )}
-                        <ArrowUpRightIcon className="h-4 w-4 text-dim" />
-                      </span>
+                      <ArrowUpRightIcon className="h-4 w-4 text-dim" />
                     </Link>
+                    <p className="mt-0.5 text-xs leading-5 text-dim">
+                      {section.summary}
+                    </p>
+                    <ul className="mt-1.5 grid grid-cols-1 gap-0.5 sm:grid-cols-2">
+                      {section.tools.map((tool) => (
+                        <li key={tool.href}>
+                          <Link
+                            href={tool.href}
+                            onClick={closeMenu}
+                            className="flex min-h-10 items-center rounded-md px-3 py-2 text-[13px] text-mist transition-colors hover:bg-white/[0.04] hover:text-frost"
+                          >
+                            {tool.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 );
               })}
             </ul>
-            <p className="pt-4 text-xs leading-5 text-dim">
-              {getAvailabilitySummary()}
+            <p className="border-t border-line/60 pt-3 text-xs leading-5 text-dim">
+              All tools work without an account.
             </p>
           </nav>
         </div>

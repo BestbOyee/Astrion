@@ -7,9 +7,9 @@ interface JourneyNavProps {
 }
 
 /**
- * Compact "guided journey" bar shown at the end of the four core pages. It
- * marks the current step and names the next one so learners can move through
- * Explore, Discover, Experiment, and Understand in order.
+ * Compact path bar shown at the end of the core pages. It marks the current
+ * primary destination and names the next one so learners can move through
+ * Explore, Experiment, and Learn in order.
  */
 export function JourneyNav({ current }: JourneyNavProps) {
   const currentIndex = JOURNEY_STEPS.findIndex((step) => step.id === current);
@@ -23,7 +23,7 @@ export function JourneyNav({ current }: JourneyNavProps) {
     >
       <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
-          Explore → Discover → Experiment → Understand
+          Explore → Experiment → Learn
         </p>
         <p className="text-xs text-dim">
           {next ? (
@@ -50,7 +50,7 @@ export function JourneyNav({ current }: JourneyNavProps) {
         </p>
       </div>
 
-      <ol className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="mt-4 grid gap-2 sm:grid-cols-3">
         {JOURNEY_STEPS.map((step) => {
           const active = step.id === current;
           return (

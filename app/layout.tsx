@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { PrimarySubnav } from "@/components/layout/PrimarySubnav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { BRAND } from "@/lib/brand";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <SiteHeader />
+        <PrimarySubnav />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>

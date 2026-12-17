@@ -78,12 +78,12 @@ export default function LearnPage() {
       <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
         <header className="max-w-3xl">
           <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
-            02 / Learn
+            Learn
             <span className="px-2 text-dim" aria-hidden="true">
               /
             </span>
             <span className="text-mist">
-              Orbital mechanics · Lesson {CIRCULAR_ORBIT_LESSON.index}
+              Lesson {CIRCULAR_ORBIT_LESSON.index}
             </span>
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -354,7 +354,7 @@ export default function LearnPage() {
           <LearningPath currentLessonId="circular-orbits" />
         </div>
 
-        <JourneyNav current="understand" />
+        <JourneyNav current="learn" />
       </div>
     </div>
   );
