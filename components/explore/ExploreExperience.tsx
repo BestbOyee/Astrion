@@ -113,13 +113,13 @@ export function ExploreExperience() {
   const showCanvasLoader = mode === "3d" && !sceneReady;
 
   return (
-    <section aria-label="Earth orbit viewport" className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] xl:gap-6">
+    <section aria-label="Earth orbit viewport" className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px] xl:gap-6">
       <div className="min-w-0">
-        <div className="overflow-hidden rounded-2xl border border-line/80 bg-panel/70">
+        <div className="overflow-hidden surface-card">
           <div className="space-backdrop relative h-[430px] overflow-hidden sm:h-[520px] lg:h-[590px] xl:h-[630px]">
             {mode === "checking" ? (
               <div className="absolute inset-0 flex items-center justify-center">
-                <p className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+                <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
                   <span aria-hidden="true" className={SPINNER_CLASSES} />
                   Preparing viewport
                 </p>
@@ -138,7 +138,7 @@ export function ExploreExperience() {
               <WebGLBoundary
                 onError={handleFallback}
                 fallback={
-                  <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+                  <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
                     Switching to the 2D schematic…
                   </div>
                 }
@@ -159,9 +159,9 @@ export function ExploreExperience() {
             {showCanvasLoader ? (
               <div
                 role="status"
-                className="absolute inset-0 z-10 flex items-center justify-center bg-[#03070e]/80 backdrop-blur-[2px]"
+                className="absolute inset-0 z-10 flex items-center justify-center bg-abyss/80 backdrop-blur-[2px]"
               >
-                <p className="flex items-center gap-3 rounded-full border border-line/70 bg-abyss/85 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+                <p className="flex items-center gap-3 rounded-full border border-line/70 bg-abyss/85 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
                   <span aria-hidden="true" className={SPINNER_CLASSES} />
                   Loading Earth model
                 </p>
@@ -173,11 +173,11 @@ export function ExploreExperience() {
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-3 sm:p-4">
                   <div className="pointer-events-auto flex flex-wrap items-center gap-2">
                     {mode === "fallback" ? (
-                      <span className="hidden rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mist backdrop-blur-sm sm:inline-flex">
+                      <span className="hidden rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm sm:inline-flex">
                         2D schematic
                       </span>
                     ) : (
-                      <span className="hidden rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mist backdrop-blur-sm sm:inline-flex">
+                      <span className="hidden rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm sm:inline-flex">
                         3D viewport · inertial frame
                       </span>
                     )}
@@ -191,7 +191,7 @@ export function ExploreExperience() {
                             ? "Switch to 2D schematic view"
                             : "Switch to 3D Earth view"
                         }
-                        className="rounded-md border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-signal backdrop-blur-sm transition-colors hover:border-signal/55 hover:bg-signal/[0.08]"
+                        className="rounded-lg border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-signal backdrop-blur-sm transition-colors hover:border-signal/55 hover:bg-signal/[0.08]"
                       >
                         {mode === "3d" ? (
                           <>
@@ -206,7 +206,7 @@ export function ExploreExperience() {
                         )}
                       </button>
                     ) : (
-                      <span className="rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mist backdrop-blur-sm sm:hidden">
+                      <span className="rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm sm:hidden">
                         2D schematic
                       </span>
                     )}
@@ -254,7 +254,7 @@ export function ExploreExperience() {
                 </div>
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-3 p-3 sm:p-4">
-                  <div className="flex items-center gap-4 rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
+                  <div className="flex items-center gap-4 rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
                     <span className="flex items-center gap-2">
                       <span
                         aria-hidden="true"
@@ -272,7 +272,7 @@ export function ExploreExperience() {
                     </span>
                   </div>
                   {mode === "3d" ? (
-                    <span className="hidden rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-dim backdrop-blur-sm md:inline">
+                    <span className="hidden rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.02em] text-dim backdrop-blur-sm md:inline">
                       Drag or arrow keys rotate · Scroll or pinch to zoom
                     </span>
                   ) : null}
@@ -319,7 +319,7 @@ export function ExploreExperience() {
               role="status"
               className="mt-4 flex flex-col gap-1 rounded-xl border border-signal/25 bg-signal/[0.045] px-4 py-3.5 text-sm leading-6 text-mist sm:flex-row sm:gap-3"
             >
-              <span className="shrink-0 pt-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal">
+              <span className="shrink-0 pt-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal">
                 2D view
               </span>
               <p>
@@ -334,9 +334,9 @@ export function ExploreExperience() {
           ) : (
             <div
               role="status"
-              className="mt-4 flex flex-col gap-1 rounded-xl border border-solar/25 bg-solar/[0.045] px-4 py-3.5 text-sm leading-6 text-mist sm:flex-row sm:gap-3"
+              className="mt-4 flex flex-col gap-1 rounded-xl border border-warning/25 bg-warning/[0.045] px-4 py-3.5 text-sm leading-6 text-mist sm:flex-row sm:gap-3"
             >
-              <span className="shrink-0 pt-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-solar">
+              <span className="shrink-0 pt-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-warning">
                 2D fallback
               </span>
               <p>

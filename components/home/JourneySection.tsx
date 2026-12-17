@@ -23,9 +23,9 @@ export function JourneySection() {
     <section
       id="platform"
       aria-labelledby="journey-heading"
-      className="scroll-mt-20 border-b border-line/60 bg-[#050a12]/60"
+      className="scroll-mt-20 border-b border-line/60 bg-navy/60"
     >
-      <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 sm:py-16">
+      <div className="section-shell">
         <div className="max-w-2xl">
           <SectionLabel>Three places to start</SectionLabel>
           <h2
@@ -40,14 +40,14 @@ export function JourneySection() {
           </p>
         </div>
 
-        <ol className="mt-8 grid gap-4 lg:grid-cols-3">
+        <ol className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {PRIMARY_SECTIONS.map((section) => {
             const Icon = PRIMARY_ICONS[section.id];
             const secondaryTools = getSecondaryTools(section);
 
             return (
               <li key={section.id} className="min-w-0">
-                <article className="flex h-full flex-col rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6">
+                <article className="flex h-full flex-col surface-card p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-mono text-[11px] tabular-nums text-signal">
                       {section.index}

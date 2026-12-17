@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function AerospaceSatellitesPage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-dim">
           <Link href="/aerospace" className="transition-colors hover:text-signal">
             Aerospace
@@ -34,10 +34,10 @@ export default function AerospaceSatellitesPage() {
         <header className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <Badge tone="signal">Existing orbital profiles preserved</Badge>
-            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl">
+            <h1 className="mt-3 page-title">
               Satellite profiles
             </h1>
-            <p className="mt-4 text-base leading-7 text-mist">
+            <p className="page-lede">
               The eight curated orbital profiles from ASTRION&apos;s Discover explorer remain
               available in their original interface. Five satellite-only profiles are also included
               in unified search; ISS, Hubble and Landsat 9 additionally have full aerospace object
@@ -61,20 +61,20 @@ export default function AerospaceSatellitesPage() {
           Lab links copy only the displayed published values; lab outputs are recalculated by the model.
         </div>
 
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {MISSION_PROFILES.map((profile) => {
             const object = OBJECT_BY_ID.get(profile.id);
             const labTransfer = getLabMissionTransfer(profile.id);
             return (
               <li key={profile.id}>
-                <article className="flex h-full flex-col rounded-xl border border-line/80 bg-panel/70 p-5">
+                <article className="flex h-full flex-col surface-card p-5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-start gap-2.5">
                       <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line-strong text-signal">
                         <CategoryGlyph kind="satellite" className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                           {ORBIT_REGIME_LABELS[profile.regime]} · {profile.purpose}
                         </p>
                         <h2 className="mt-1 text-base font-medium leading-5 text-frost">
@@ -108,28 +108,28 @@ export default function AerospaceSatellitesPage() {
                   <div className="mt-auto flex flex-wrap gap-2 pt-4">
                     <Link
                       href={missionCircularLabHref(profile.id)}
-                      className="inline-flex h-8 items-center rounded-md border border-signal/35 bg-signal/[0.08] px-2.5 text-[11px] font-medium text-signal transition-colors hover:border-signal/60 hover:bg-signal/[0.14] hover:text-signal-strong"
+                      className="inline-flex h-8 items-center rounded-lg border border-signal/35 bg-signal/[0.08] px-2.5 text-[11px] font-medium text-signal transition-colors hover:border-signal/60 hover:bg-signal/[0.14] hover:text-signal-strong"
                     >
                       Try in circular lab →
                     </Link>
                     {labTransfer ? (
                       <Link
                         href={missionOrbitalLabHref(profile.id)}
-                        className="inline-flex h-8 items-center rounded-md border border-line-strong bg-white/[0.03] px-2.5 text-[11px] font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+                        className="inline-flex h-8 items-center rounded-lg border border-line-strong bg-white/[0.03] px-2.5 text-[11px] font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
                       >
                         Orbital lab →
                       </Link>
                     ) : null}
                     <Link
                       href={`/discover#mission-${profile.id}`}
-                      className="inline-flex h-8 items-center rounded-md border border-line-strong bg-white/[0.03] px-2.5 text-[11px] font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+                      className="inline-flex h-8 items-center rounded-lg border border-line-strong bg-white/[0.03] px-2.5 text-[11px] font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
                     >
                       Open in Discover
                     </Link>
                     {object ? (
                       <Link
                         href={`/aerospace/objects/${object.slug}`}
-                        className="inline-flex h-8 items-center rounded-md border border-signal/30 bg-signal/[0.08] px-2.5 text-[11px] font-medium text-signal-strong transition-colors hover:border-signal/60"
+                        className="inline-flex h-8 items-center rounded-lg border border-signal/30 bg-signal/[0.08] px-2.5 text-[11px] font-medium text-signal-strong transition-colors hover:border-signal/60"
                       >
                         Full object profile
                       </Link>

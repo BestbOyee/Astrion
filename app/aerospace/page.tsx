@@ -72,20 +72,20 @@ export default function AerospaceHubPage() {
 
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-16">
-        <header className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-12">
+      <div className="page-shell">
+        <header className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-12">
           <div>
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
               Explore
               <span aria-hidden="true" className="px-2 text-dim">
                 /
               </span>
               <span className="text-mist">Aerospace</span>
             </p>
-            <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-frost sm:text-4xl lg:text-[3rem]">
+            <h1 className="mt-4 page-title max-w-3xl">
               One connected aerospace knowledge system.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-mist">
+            <p className="page-lede mt-5">
               Explore spacecraft, launch vehicles, aircraft, stations and planetary systems together
               with their missions, engineering components and organizations. Every profile separates
               sourced facts from gaps, and every record links back to the missions and systems that
@@ -105,8 +105,8 @@ export default function AerospaceHubPage() {
                 id="hub-aerospace-search"
                 name="q"
                 type="search"
-                placeholder="Search spacecraft, rockets, aircraft, missions, components…"
-                className="h-11 min-w-0 flex-1 rounded-md border border-line-strong bg-[#070d18] px-3.5 text-sm text-frost placeholder:text-dim/80 outline-none transition-colors focus:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                placeholder="Search spacecraft, missions, components…"
+                className="field-control h-11 min-w-0 w-full px-3.5 sm:w-auto sm:flex-1"
               />
               <button type="submit" className={buttonClasses({ size: "md", className: "h-11" })}>
                 Search database
@@ -120,13 +120,13 @@ export default function AerospaceHubPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-line/80 bg-panel/70 p-5">
+          <div className="surface-card p-5">
             <div className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-signal/30 bg-signal/[0.08] text-signal">
                 <RocketIcon className="h-5 w-5" />
               </span>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   Database snapshot
                 </p>
                 <p className="text-sm font-medium text-frost">Curated Phase 3 release</p>
@@ -169,7 +169,7 @@ export default function AerospaceHubPage() {
         <section aria-labelledby="browse-objects-heading" className="mt-14">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 Object catalogs
               </p>
               <h2
@@ -185,7 +185,7 @@ export default function AerospaceHubPage() {
             </p>
           </div>
 
-          <ul className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {AEROSPACE_CATEGORIES.map((category) => {
               const meta = CATEGORY_META[category];
               const count = AEROSPACE_OBJECTS.filter((object) => object.category === category).length;
@@ -193,13 +193,13 @@ export default function AerospaceHubPage() {
                 <li key={category}>
                   <Link
                     href={`/aerospace/category/${category}`}
-                    className="group flex h-full flex-col rounded-xl border border-line/80 bg-panel/70 p-5 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
+                    className="group flex h-full flex-col surface-card p-5 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-line-strong bg-white/[0.02] text-signal">
                         <CategoryGlyph kind={category} className="h-6 w-6" />
                       </span>
-                      <span className="rounded-full border border-line-strong bg-white/[0.02] px-2.5 py-1 font-mono text-[10px] text-mist">
+                      <span className="rounded-full border border-line-strong bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-mist">
                         {count} {count === 1 ? "object" : "objects"}
                       </span>
                     </div>
@@ -220,7 +220,7 @@ export default function AerospaceHubPage() {
 
         <section aria-labelledby="databases-heading" className="mt-12">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
               Connected records
             </p>
             <h2
@@ -230,18 +230,18 @@ export default function AerospaceHubPage() {
               Missions, components, satellites and organizations
             </h2>
           </div>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {DATABASE_LINKS.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="group flex h-full flex-col rounded-xl border border-line/80 bg-panel/60 p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
+                  className="group flex h-full flex-col surface-card p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong text-signal">
                       <CategoryGlyph kind={item.glyph} className="h-5 w-5" />
                     </span>
-                    <span className="font-mono text-[10px] text-dim">
+                    <span className="font-mono text-[11px] text-dim">
                       {item.count} {item.unit}
                     </span>
                   </div>
@@ -258,7 +258,7 @@ export default function AerospaceHubPage() {
         <section aria-labelledby="featured-heading" className="mt-12">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 Featured profiles
               </p>
               <h2
@@ -275,12 +275,12 @@ export default function AerospaceHubPage() {
               Open unified search
             </Link>
           </div>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((object) => (
               <li key={object.id}>
                 <Link
                   href={`/aerospace/objects/${object.slug}`}
-                  className="group flex h-full flex-col rounded-xl border border-line/80 bg-panel/70 p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
+                  className="group flex h-full flex-col surface-card p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
@@ -288,7 +288,7 @@ export default function AerospaceHubPage() {
                         <CategoryGlyph kind={object.category} className="h-5 w-5" />
                       </span>
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                           {CATEGORY_META[object.category].label}
                         </p>
                         <h3 className="mt-0.5 text-sm font-medium text-frost group-hover:text-signal-strong">
@@ -310,9 +310,9 @@ export default function AerospaceHubPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="explorer-heading" className="mt-12 grid gap-4 lg:grid-cols-2">
+        <section aria-labelledby="explorer-heading" className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="rounded-xl border border-signal/25 bg-signal/[0.045] p-5 sm:p-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
               Interactive exploration
             </p>
             <h2 id="explorer-heading" className="mt-2 text-xl font-semibold tracking-[-0.02em] text-frost">
@@ -329,8 +329,8 @@ export default function AerospaceHubPage() {
             </Link>
           </div>
 
-          <div className="rounded-xl border border-line/80 bg-panel/70 p-5 sm:p-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+          <div className="surface-card p-5 sm:p-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
               Data standards
             </p>
             <h2 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-frost">

@@ -65,7 +65,7 @@ export default async function AerospaceCategoryPage({
 
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-dim">
           <Link href="/aerospace" className="transition-colors hover:text-signal">
             Aerospace
@@ -76,11 +76,11 @@ export default async function AerospaceCategoryPage({
           </span>
         </nav>
 
-        <header className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <header className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="signal">Object catalog</Badge>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                 {objects.length} objects · {verifiedCount} verified records
               </span>
             </div>
@@ -89,7 +89,7 @@ export default async function AerospaceCategoryPage({
                 <CategoryGlyph kind={category} className="h-6 w-6" />
               </span>
               <div>
-                <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl">
+                <h1 className="page-title">
                   {meta.label}
                 </h1>
                 <p className="mt-3 text-base leading-7 text-mist">{meta.description}</p>
@@ -129,7 +129,7 @@ export default async function AerospaceCategoryPage({
               <Link
                 key={status}
                 href={`/aerospace/search?kind=object&category=${category}&status=${status}`}
-                className="rounded-full border border-line px-2 py-0.5 text-[10px] text-mist transition-colors hover:border-signal/45 hover:text-signal-strong"
+                className="rounded-full border border-line px-2 py-0.5 text-[11px] text-mist transition-colors hover:border-signal/45 hover:text-signal-strong"
               >
                 {STATUS_META[status].label}
               </Link>
@@ -137,16 +137,16 @@ export default async function AerospaceCategoryPage({
           </span>
         </div>
 
-        <ul className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {objects.map((object) => (
             <li key={object.id}>
               <Link
                 href={`/aerospace/objects/${object.slug}`}
-                className="group flex h-full flex-col rounded-xl border border-line/80 bg-panel/70 p-5 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
+                className="group flex h-full flex-col surface-card p-5 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                       {object.subtype}
                     </p>
                     <h2 className="mt-1 text-lg font-medium leading-6 tracking-[-0.01em] text-frost group-hover:text-signal-strong">

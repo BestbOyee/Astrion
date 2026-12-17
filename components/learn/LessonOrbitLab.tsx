@@ -71,12 +71,12 @@ export function LessonOrbitLab() {
   return (
     <section
       aria-labelledby={`${uid}-title`}
-      className="rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6"
+      className="surface-card p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3
           id={`${uid}-title`}
-          className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim"
+          className="font-mono text-[11px] font-medium tracking-[0.02em] text-dim"
         >
           Try it: change altitude
         </h3>
@@ -103,11 +103,11 @@ export function LessonOrbitLab() {
           onChange={(event) =>
             setAltitudeKm(Number(event.currentTarget.value))
           }
-          className="mt-3 h-1.5 w-full cursor-pointer accent-[#63d2ee]"
+          className="range-control mt-3 w-full"
         />
         <div
           aria-hidden="true"
-          className="mt-1.5 flex justify-between font-mono text-[10px] text-dim"
+          className="mt-1.5 flex justify-between font-mono text-[11px] text-dim"
         >
           <span>160 km</span>
           <span>2,000 km</span>
@@ -115,7 +115,7 @@ export function LessonOrbitLab() {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+        <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
           Presets
         </span>
         {ALTITUDE_PRESETS.map((preset) => {
@@ -157,7 +157,7 @@ export function LessonOrbitLab() {
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="inline-block h-2 w-2 rounded-full bg-[#7fe0f5]"
+              className="inline-block h-2 w-2 rounded-full bg-signal-strong"
             />
             Circular orbit · satellite marker
           </span>
@@ -166,8 +166,8 @@ export function LessonOrbitLab() {
         fallbackNote="3D view unavailable on this device. The 2D schematic below shows the same orbit and satellite position."
       />
 
-      <div className="mt-4 rounded-xl border border-line/80 bg-abyss/60 px-2 py-3">
-        <p className="px-2 font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+      <div className="mt-4 surface-inset px-2 py-3">
+        <p className="px-2 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
           2D schematic · same model
         </p>
         <div className="mx-auto mt-1 w-full max-w-[420px]">
@@ -179,9 +179,9 @@ export function LessonOrbitLab() {
         </div>
       </div>
 
-      <dl className="mt-5 grid gap-px overflow-hidden rounded-xl border border-line/70 bg-line/60 sm:grid-cols-3">
+      <dl className="mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line/70 bg-line/60 sm:grid-cols-3">
         <div className="bg-abyss/70 px-4 py-3.5">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Orbit radius
           </dt>
           <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -189,7 +189,7 @@ export function LessonOrbitLab() {
           </dd>
         </div>
         <div className="bg-abyss/70 px-4 py-3.5">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Orbital period
           </dt>
           <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -197,7 +197,7 @@ export function LessonOrbitLab() {
           </dd>
         </div>
         <div className="bg-abyss/70 px-4 py-3.5">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Orbital speed
           </dt>
           <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -207,10 +207,10 @@ export function LessonOrbitLab() {
       </dl>
 
       <div className="mt-5">
-        <h4 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
+        <h4 className="font-mono text-[11px] font-medium tracking-[0.02em] text-dim">
           Calculated equations · updated by the sliders
         </h4>
-        <div className="mt-2.5 grid gap-2.5 lg:grid-cols-3">
+        <div className="mt-2.5 grid grid-cols-1 gap-2.5 lg:grid-cols-3">
           <LiveEquation
             label="Orbit radius"
             formula="r = R⊕ + h"

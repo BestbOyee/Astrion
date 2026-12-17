@@ -56,7 +56,7 @@ export default async function AerospaceComponentPage({
 
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-10 lg:py-12">
+      <div className="page-shell">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-dim">
           <Link href="/aerospace" className="transition-colors hover:text-signal">
             Aerospace
@@ -85,7 +85,7 @@ export default async function AerospaceComponentPage({
                   <CategoryGlyph kind="component" className="h-6 w-6" />
                 </span>
                 <div>
-                  <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl">
+                  <h1 className="page-title">
                     {component.name}
                   </h1>
                   {component.specs.length > 0 ? (
@@ -93,7 +93,7 @@ export default async function AerospaceComponentPage({
                   ) : null}
                 </div>
               </div>
-              <p className="mt-4 text-base leading-7 text-mist">{component.function}</p>
+              <p className="page-lede">{component.function}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Link
@@ -108,16 +108,16 @@ export default async function AerospaceComponentPage({
             </div>
           </div>
 
-          <dl className="mt-6 grid gap-4 rounded-xl border border-line/80 bg-panel/70 p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-1 gap-4 surface-card p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Component type
               </dt>
               <dd className="mt-1.5 text-sm text-frost">{typeMeta.label}</dd>
               <dd className="mt-0.5 text-[11px] leading-5 text-dim">{typeMeta.description}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Manufacturer
               </dt>
               <dd className="mt-1.5 space-y-0.5 text-sm text-frost">
@@ -135,7 +135,7 @@ export default async function AerospaceComponentPage({
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Used on
               </dt>
               <dd className="mt-1.5 text-sm text-frost">
@@ -143,7 +143,7 @@ export default async function AerospaceComponentPage({
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Record updated
               </dt>
               <dd className="mt-1.5 text-sm text-frost">{component.lastUpdated}</dd>
@@ -160,11 +160,11 @@ export default async function AerospaceComponentPage({
               <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                 Function &amp; Operating Principle
               </h2>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                 01 / How it works
               </span>
             </div>
-            <div className="mt-4 rounded-xl border border-line/80 bg-panel/70 p-4 sm:p-5">
+            <div className="mt-4 surface-card p-4 sm:p-5">
               <p className="text-sm leading-7 text-mist">{component.operatingPrinciple}</p>
             </div>
           </section>
@@ -172,7 +172,7 @@ export default async function AerospaceComponentPage({
           <section id="component-specs" className="scroll-mt-24">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">Specifications</h2>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                 02 / Specifications
               </span>
             </div>
@@ -181,9 +181,7 @@ export default async function AerospaceComponentPage({
                 {component.specs.map((spec, index) => (
                   <div
                     key={spec.label}
-                    className={`grid gap-1 px-4 py-3 text-sm sm:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] sm:gap-4 ${
-                      index % 2 === 0 ? "bg-panel/70" : "bg-[#07101d]/80"
-                    }`}
+                    className={`grid grid-cols-1 gap-1 px-4 py-3 text-sm sm:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] sm:gap-4 ${ index % 2 === 0 ? "bg-panel/70" : "bg-navy/80" }`}
                   >
                     <dt className="font-medium text-mist">{spec.label}</dt>
                     <dd className="text-frost">
@@ -221,24 +219,24 @@ export default async function AerospaceComponentPage({
               <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                 Used On Aerospace Objects
               </h2>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                 03 / Linked objects
               </span>
             </div>
             {objects.length > 0 ? (
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {objects.map((object) => (
                   <li key={object.id}>
                     <Link
                       href={`/aerospace/objects/${object.slug}`}
-                      className="group flex h-full flex-col rounded-xl border border-line/80 bg-panel/70 p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
+                      className="group flex h-full flex-col surface-card p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
                     >
                       <div className="flex items-start gap-2.5">
                         <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line-strong text-signal">
                           <CategoryGlyph kind={object.category} className="h-5 w-5" />
                         </span>
                         <div className="min-w-0">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                             {CATEGORY_META[object.category].label}
                           </p>
                           <h3 className="mt-1 text-base font-medium leading-5 text-frost group-hover:text-signal-strong">
@@ -270,7 +268,7 @@ export default async function AerospaceComponentPage({
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                   Related {typeMeta.label}
                 </h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   04 / Related
                 </span>
               </div>
@@ -292,13 +290,13 @@ export default async function AerospaceComponentPage({
           <section id="component-references" className="scroll-mt-24">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">References</h2>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                 05 / Sources
               </span>
             </div>
             <ul className="mt-4 space-y-2.5">
               {sources.map((source) => (
-                <li key={source.id} className="rounded-lg border border-line/70 bg-panel/60 px-3.5 py-3">
+                <li key={source.id} className="surface-inset px-3.5 py-3">
                   <a
                     href={source.url}
                     target="_blank"

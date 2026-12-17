@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import type { DiagramKind, EngineeringSystem } from "@/content/aerospace";
 import { Badge } from "@/components/ui/Badge";
 
+import { DESIGN_TOKENS } from "@/lib/designTokens";
 interface Hotspot {
   readonly x: number;
   readonly y: number;
@@ -96,10 +97,10 @@ const POSITIONS: Record<DiagramKind, readonly Hotspot[]> = {
   ],
 };
 
-const STROKE = "#63d2ee";
+const STROKE = DESIGN_TOKENS.accent;
 const FILL = "rgba(99, 210, 238, 0.12)";
-const ACCENT = "#dfb264";
-const MUTED = "#2b425d";
+const ACCENT = DESIGN_TOKENS.warning;
+const MUTED = DESIGN_TOKENS.borderStrong;
 
 function Shape({ kind }: { kind: DiagramKind }): ReactNode {
   switch (kind) {
@@ -265,9 +266,9 @@ export function SchematicDiagram({
   const active = shown[selected] ?? shown[0];
 
   return (
-    <div className="rounded-xl border border-line/80 bg-[#050a12]/80 p-4 sm:p-5">
+    <div className="rounded-xl border border-line/80 bg-navy/70 p-4 sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-mist">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mist">
           {categoryLabel} · 2D schematic
         </p>
         <Badge tone="neutral">No verified 3D model</Badge>
@@ -314,7 +315,7 @@ export function SchematicDiagram({
       </div>
 
       {shown.length > 0 ? (
-        <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Select a subsystem">
             {shown.map((system, index) => (
               <button
@@ -322,13 +323,13 @@ export function SchematicDiagram({
                 type="button"
                 onClick={() => setSelected(index)}
                 aria-pressed={index === selected}
-                className={`rounded-md border px-2.5 py-1.5 text-left text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
+                className={`rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
                   index === selected
                     ? "border-signal/60 bg-signal/[0.1] text-signal-strong"
                     : "border-line bg-white/[0.02] text-mist hover:border-line-strong hover:text-frost"
                 }`}
               >
-                <span className="mr-1.5 font-mono text-[10px] text-dim">{index + 1}</span>
+                <span className="mr-1.5 font-mono text-[11px] text-dim">{index + 1}</span>
                 {system.label}
               </button>
             ))}
@@ -337,7 +338,7 @@ export function SchematicDiagram({
             className="rounded-lg border border-line/70 bg-white/[0.02] px-3.5 py-3"
             aria-live="polite"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
               Subsystem {selected + 1}
             </p>
             <p className="mt-1 text-sm font-medium text-frost">{active?.label}</p>

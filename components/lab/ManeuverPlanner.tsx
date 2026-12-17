@@ -72,7 +72,7 @@ function PlannerField({
         <label htmlFor={id} className="text-sm font-medium text-frost">
           {label}
         </label>
-        <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+        <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
           {unit}
         </span>
       </div>
@@ -118,14 +118,14 @@ function PlannerField({
           }}
           onBlur={() => setDraft(null)}
           className={cn(
-            "h-9 w-[6.5rem] rounded-md border bg-abyss px-2 text-right font-mono text-[13px] tabular-nums text-frost transition-colors hover:border-signal/45",
-            error ? "border-solar/70" : "border-line-strong",
+            "field-control h-9 w-[6.5rem] px-2 text-right font-mono text-[13px] tabular-nums",
+            error ? "border-danger" : "",
           )}
         />
       </div>
 
       {error ? (
-        <p id={errorId} className="mt-1.5 text-xs leading-5 text-solar">
+        <p id={errorId} className="mt-1.5 text-xs leading-5 text-danger">
           {error}
         </p>
       ) : null}
@@ -232,10 +232,10 @@ export function ManeuverPlanner({
   );
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
-      <div className="rounded-2xl border border-line/80 bg-panel/70">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
+      <div className="surface-card">
         <div className="border-b border-line/60 px-5 py-4 sm:px-6">
-          <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim">
+          <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
             Transfer controls
           </h3>
           <p className="mt-2 text-sm leading-6 text-mist">
@@ -258,7 +258,7 @@ export function ManeuverPlanner({
 
         <div className="space-y-5 px-5 py-5 sm:px-6">
           <fieldset>
-            <legend className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+            <legend className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
               Transfer type
             </legend>
             <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -350,7 +350,7 @@ export function ManeuverPlanner({
                     event.currentTarget.checked,
                   )
                 }
-                className="mt-0.5 h-4 w-4 shrink-0 accent-[#63d2ee]"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-signal"
               />
               <span>
                 <span className="block text-[13px] leading-5 text-frost">
@@ -375,13 +375,13 @@ export function ManeuverPlanner({
       <div className="space-y-5">
         <section
           aria-labelledby={`${uid}-plan-heading`}
-          className="overflow-hidden rounded-2xl border border-line/80 bg-panel/70"
+          className="overflow-hidden surface-card"
         >
           <div className="flex flex-col gap-3 border-b border-line/60 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div>
               <h3
                 id={`${uid}-plan-heading`}
-                className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim"
+                className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim"
               >
                 Selected plan
               </h3>
@@ -396,8 +396,8 @@ export function ManeuverPlanner({
           </div>
 
           <dl className="grid grid-cols-2 gap-px bg-line/60 sm:grid-cols-4">
-            <div className="bg-[#060d18]/90 px-4 py-4 sm:px-5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <div className="bg-navy/90 px-4 py-4 sm:px-5">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Total Δv
               </dt>
               <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -407,8 +407,8 @@ export function ManeuverPlanner({
                 {formatNumber(plan.totalDeltaVMps, 1)} m/s
               </dd>
             </div>
-            <div className="bg-[#060d18]/90 px-4 py-4 sm:px-5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <div className="bg-navy/90 px-4 py-4 sm:px-5">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Transfer time
               </dt>
               <dd className="mt-1.5 font-mono text-[13px] tabular-nums text-frost">
@@ -418,8 +418,8 @@ export function ManeuverPlanner({
                 Half-ellipse coasts between burns
               </dd>
             </div>
-            <div className="bg-[#060d18]/90 px-4 py-4 sm:px-5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <div className="bg-navy/90 px-4 py-4 sm:px-5">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Parking orbit
               </dt>
               <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -429,8 +429,8 @@ export function ManeuverPlanner({
                 r = {formatNumber(startRadiusKm, 1)} km
               </dd>
             </div>
-            <div className="bg-[#060d18]/90 px-4 py-4 sm:px-5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <div className="bg-navy/90 px-4 py-4 sm:px-5">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Target orbit
               </dt>
               <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -443,17 +443,17 @@ export function ManeuverPlanner({
           </dl>
 
           <div className="border-t border-line/60 px-4 py-5 sm:px-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
               Burn sequence
             </p>
             <ol className="mt-3 space-y-3">
               {plan.burns.map((burn) => (
                 <li
                   key={burn.order}
-                  className="rounded-xl border border-line/70 bg-abyss/60 p-3.5 sm:p-4"
+                  className="surface-inset p-3.5 sm:p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                       Burn {burn.order} · {burn.direction}
                     </span>
                     <span className="font-mono text-[13px] tabular-nums text-frost">
@@ -477,14 +477,14 @@ export function ManeuverPlanner({
           </div>
         </section>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <section
             aria-labelledby={`${uid}-comparison-heading`}
-            className="rounded-2xl border border-line/80 bg-panel/60 p-5"
+            className="surface-card p-5"
           >
             <h3
               id={`${uid}-comparison-heading`}
-              className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim"
+              className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim"
             >
               Compare the two transfers
             </h3>
@@ -527,11 +527,11 @@ export function ManeuverPlanner({
 
           <section
             aria-labelledby={`${uid}-plane-heading`}
-            className="rounded-2xl border border-line/80 bg-panel/60 p-5"
+            className="surface-card p-5"
           >
             <h3
               id={`${uid}-plane-heading`}
-              className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim"
+              className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim"
             >
               Plane change estimate · {formatFixed(planeChangeDeg, 1)}°
             </h3>

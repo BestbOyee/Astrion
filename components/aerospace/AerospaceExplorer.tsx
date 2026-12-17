@@ -70,7 +70,7 @@ export function AerospaceExplorer({ initialObjectId = "orion" }: AerospaceExplor
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-line/80 bg-panel/70 p-4 sm:p-5">
+      <div className="surface-card p-4 sm:p-5">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter explorer by object category">
           {CATEGORY_TABS.map((tab) => (
             <button
@@ -78,11 +78,7 @@ export function AerospaceExplorer({ initialObjectId = "orion" }: AerospaceExplor
               type="button"
               onClick={() => chooseCategory(tab.value)}
               aria-pressed={category === tab.value}
-              className={`rounded-md border px-3 py-1.5 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
-                category === tab.value
-                  ? "border-signal/60 bg-signal/[0.12] text-signal-strong"
-                  : "border-line bg-white/[0.02] text-mist hover:border-line-strong hover:text-frost"
-              }`}
+              className="filter-chip"
             >
               {tab.label}
             </button>
@@ -95,7 +91,7 @@ export function AerospaceExplorer({ initialObjectId = "orion" }: AerospaceExplor
             <select
               value={selected.id}
               onChange={(event) => setSelectedId(event.target.value)}
-              className="h-10 w-full rounded-md border border-line-strong bg-[#070d18] px-2.5 text-sm text-frost outline-none transition-colors focus:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              className="field-control h-10 px-2.5"
             >
               {filteredObjects.map((object) => (
                 <option key={object.id} value={object.id}>
@@ -119,7 +115,7 @@ export function AerospaceExplorer({ initialObjectId = "orion" }: AerospaceExplor
         </p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <SchematicDiagram
           key={selected.id}
           title={selected.name}
@@ -128,7 +124,7 @@ export function AerospaceExplorer({ initialObjectId = "orion" }: AerospaceExplor
           systems={selected.engineeringSystems}
         />
 
-        <div className="rounded-xl border border-line/80 bg-panel/70 p-4 sm:p-5">
+        <div className="surface-card p-4 sm:p-5">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="signal">{CATEGORY_META[selected.category].label}</Badge>
             <Badge tone={selected.status === "operational" ? "signal" : selected.status === "historical" ? "neutral" : "warn"}>
@@ -150,7 +146,7 @@ export function AerospaceExplorer({ initialObjectId = "orion" }: AerospaceExplor
 
           <p className="mt-3 text-sm leading-6 text-mist">{selected.description}</p>
 
-          <dl className="mt-4 grid gap-x-4 gap-y-2 border-t border-line/60 pt-3 text-xs sm:grid-cols-2">
+          <dl className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2 border-t border-line/60 pt-3 text-xs sm:grid-cols-2">
             <div>
               <dt className="text-dim">Manufacturer</dt>
               <dd className="mt-0.5 text-frost">
@@ -171,7 +167,7 @@ export function AerospaceExplorer({ initialObjectId = "orion" }: AerospaceExplor
 
           {specs.length > 0 ? (
             <div className="mt-4 border-t border-line/60 pt-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
                 Key specifications
               </p>
               <dl className="mt-2 space-y-1.5 text-xs">
@@ -186,7 +182,7 @@ export function AerospaceExplorer({ initialObjectId = "orion" }: AerospaceExplor
           ) : null}
 
           <div className="mt-4 border-t border-line/60 pt-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
               Linked components
             </p>
             {components.length > 0 ? (
@@ -212,13 +208,13 @@ export function AerospaceExplorer({ initialObjectId = "orion" }: AerospaceExplor
           <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line/60 pt-4">
             <Link
               href={`/aerospace/objects/${selected.slug}`}
-              className="inline-flex h-9 items-center rounded-md bg-signal px-3.5 text-[12.5px] font-medium text-abyss transition-colors hover:bg-signal-strong"
+              className="inline-flex h-9 items-center rounded-lg bg-signal px-3.5 text-[12.5px] font-medium text-abyss transition-colors hover:bg-signal-strong"
             >
               Open full profile
             </Link>
             <Link
               href={`/aerospace/category/${selected.category}`}
-              className="inline-flex h-9 items-center rounded-md border border-line-strong px-3.5 text-[12.5px] text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+              className="inline-flex h-9 items-center rounded-lg border border-line-strong px-3.5 text-[12.5px] text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
             >
               Browse {CATEGORY_META[selected.category].label}
             </Link>

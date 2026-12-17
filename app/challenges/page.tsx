@@ -21,10 +21,10 @@ const MODEL_POINTS = [
 export default function ChallengesPage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
               Learn
               <span className="px-2 text-dim" aria-hidden="true">
                 /
@@ -34,7 +34,7 @@ export default function ChallengesPage() {
               </span>
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
+              <h1 className="page-title">
                 {POLAR_OBSERVER_CHALLENGE.title}
               </h1>
               <Badge tone="signal">
@@ -45,7 +45,7 @@ export default function ChallengesPage() {
                 Interactive brief
               </Badge>
             </div>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
+            <p className="page-lede">
               {POLAR_OBSERVER_CHALLENGE.summary}
             </p>
           </div>
@@ -59,12 +59,12 @@ export default function ChallengesPage() {
           </div>
         </header>
 
-        <div className="mb-6 grid gap-5 lg:grid-cols-2">
+        <div className="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <section
             aria-labelledby="brief-heading"
-            className="rounded-2xl border border-line/80 bg-panel/60 p-5 sm:p-6"
+            className="surface-card p-5 sm:p-6"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
               Mission brief
             </p>
             <h2
@@ -81,9 +81,9 @@ export default function ChallengesPage() {
 
           <section
             aria-labelledby="model-heading"
-            className="rounded-2xl border border-line/80 bg-panel/60 p-5 sm:p-6"
+            className="surface-card p-5 sm:p-6"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
               Model and limits
             </p>
             <h2
@@ -104,9 +104,9 @@ export default function ChallengesPage() {
 
         <section
           aria-labelledby="approach-heading"
-          className="mt-8 rounded-2xl border border-line/80 bg-panel/60 p-5 sm:p-6"
+          className="mt-8 surface-card p-5 sm:p-6"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
             Design notes
           </p>
           <h2
@@ -115,9 +115,9 @@ export default function ChallengesPage() {
           >
             How to approach it
           </h2>
-          <ol className="mt-4 grid gap-3 text-sm leading-6 text-mist lg:grid-cols-2">
-            <li className="rounded-xl border border-line/70 bg-abyss/50 px-4 py-3.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+          <ol className="mt-4 grid grid-cols-1 gap-3 text-sm leading-6 text-mist lg:grid-cols-2">
+            <li className="surface-inset px-4 py-3.5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 01
               </span>
               <p className="mt-1.5">
@@ -126,8 +126,8 @@ export default function ChallengesPage() {
                 inclination. Inclination does not change the period.
               </p>
             </li>
-            <li className="rounded-xl border border-line/70 bg-abyss/50 px-4 py-3.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+            <li className="surface-inset px-4 py-3.5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 02
               </span>
               <p className="mt-1.5">
@@ -136,8 +136,8 @@ export default function ChallengesPage() {
                 period and more passes.
               </p>
             </li>
-            <li className="rounded-xl border border-line/70 bg-abyss/50 px-4 py-3.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+            <li className="surface-inset px-4 py-3.5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 03
               </span>
               <p className="mt-1.5">
@@ -146,8 +146,8 @@ export default function ChallengesPage() {
                 margins on every requirement.
               </p>
             </li>
-            <li className="rounded-xl border border-line/70 bg-abyss/50 px-4 py-3.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+            <li className="surface-inset px-4 py-3.5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 04
               </span>
               <p className="mt-1.5">

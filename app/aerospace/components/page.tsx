@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function AerospaceComponentsPage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-dim">
           <Link href="/aerospace" className="transition-colors hover:text-signal">
             Aerospace
@@ -35,10 +35,10 @@ export default function AerospaceComponentsPage() {
         <header className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <Badge tone="signal">Component database</Badge>
-            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl">
+            <h1 className="mt-3 page-title">
               Engineering components behind real systems
             </h1>
-            <p className="mt-4 text-base leading-7 text-mist">
+            <p className="page-lede">
               {AEROSPACE_COMPONENTS.length} educational component records across{" "}
               {COMPONENT_TYPES.length} types. Each component explains its function and operating
               principle, lists verified specifications where available, and links to the objects
@@ -80,7 +80,7 @@ export default function AerospaceComponentsPage() {
               >
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                       {COMPONENT_TYPE_META[type].label}
                     </p>
                     <h2
@@ -90,19 +90,19 @@ export default function AerospaceComponentsPage() {
                       {COMPONENT_TYPE_META[type].description}
                     </h2>
                   </div>
-                  <span className="font-mono text-[10px] text-dim">
+                  <span className="font-mono text-[11px] text-dim">
                     {components.length} {components.length === 1 ? "record" : "records"}
                   </span>
                 </div>
 
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                   {components.map((component) => {
                     const objects = getObjectsForComponent(component);
                     return (
                       <li key={component.id}>
                         <Link
                           href={`/aerospace/components/${component.slug}`}
-                          className="group flex h-full flex-col rounded-xl border border-line/80 bg-panel/70 p-5 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
+                          className="group flex h-full flex-col surface-card p-5 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex min-w-0 items-start gap-2.5">
@@ -110,7 +110,7 @@ export default function AerospaceComponentsPage() {
                                 <CategoryGlyph kind="component" className="h-5 w-5" />
                               </span>
                               <div className="min-w-0">
-                                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                                   {COMPONENT_TYPE_META[component.type].label}
                                 </p>
                                 <h3 className="mt-1 text-base font-medium leading-5 text-frost group-hover:text-signal-strong">

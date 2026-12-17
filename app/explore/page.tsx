@@ -12,20 +12,20 @@ export const metadata: Metadata = {
 export default function ExplorePage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
               Explore
               <span className="px-2 text-dim" aria-hidden="true">
                 /
               </span>
               <span className="text-mist">Earth orbit</span>
             </p>
-            <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
+            <h1 className="mt-4 page-title">
               Earth orbit viewport
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
+            <p className="page-lede">
               Compare the ASTRION-1 reference satellite with four real
               spacecraft on model orbits built from published data. Select any
               satellite, rotate or zoom the Earth, and read model-calculated

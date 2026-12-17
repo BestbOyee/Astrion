@@ -17,8 +17,8 @@ interface LabResultsPanelProps {
 
 function ResultCard({ metric }: { metric: LabResultMetric }) {
   return (
-    <div className="min-w-0 bg-[#060d18]/90 px-4 py-4 sm:px-5">
-      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+    <div className="min-w-0 bg-navy/90 px-4 py-4 sm:px-5">
+      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
         {metric.label}
       </dt>
       <dd className="mt-1.5 break-words font-mono text-[15px] tabular-nums leading-6 text-frost sm:text-base">
@@ -64,13 +64,13 @@ export function LabResultsPanel({ orbit, params }: LabResultsPanelProps) {
   return (
     <section
       aria-labelledby="lab-results-heading"
-      className="overflow-hidden rounded-2xl border border-line/80 bg-panel/70"
+      className="overflow-hidden surface-card"
     >
       <div className="flex flex-col gap-3 border-b border-line/60 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
         <div className="min-w-0">
           <h2
             id="lab-results-heading"
-            className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim"
+            className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim"
           >
             Calculated results
           </h2>
@@ -96,7 +96,7 @@ export function LabResultsPanel({ orbit, params }: LabResultsPanelProps) {
         ))}
       </dl>
 
-      <details className="group border-t border-line/60 bg-[#060d18]/70">
+      <details className="group border-t border-line/60 bg-navy/70">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-xs font-medium text-mist transition-colors hover:bg-white/[0.025] hover:text-frost sm:px-5">
           <span>
             More calculated values
@@ -107,13 +107,13 @@ export function LabResultsPanel({ orbit, params }: LabResultsPanelProps) {
           <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
         </summary>
         <div className="border-t border-line/60 px-4 py-4 sm:px-5 sm:py-5">
-          <dl className="grid gap-3 sm:grid-cols-3">
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {results.extra.map((metric) => (
               <div
                 key={metric.id}
-                className="min-w-0 rounded-xl border border-line/70 bg-abyss/45 px-3.5 py-3.5"
+                className="min-w-0 surface-inset px-3.5 py-3.5"
               >
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                   {metric.label}
                 </dt>
                 <dd className="mt-1.5 break-words font-mono text-sm tabular-nums leading-6 text-frost">
@@ -125,7 +125,7 @@ export function LabResultsPanel({ orbit, params }: LabResultsPanelProps) {
                 <dd className="mt-2 text-[11px] leading-5 text-mist">
                   {metric.meaning}
                 </dd>
-                <dd className="mt-1.5 font-mono text-[10px] leading-5 text-dim">
+                <dd className="mt-1.5 font-mono text-[11px] leading-5 text-dim">
                   {metric.equation} · {metric.units}
                 </dd>
               </div>

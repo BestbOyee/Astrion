@@ -125,12 +125,12 @@ export function LessonEllipseLab() {
   return (
     <section
       aria-labelledby={`${uid}-title`}
-      className="rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6"
+      className="surface-card p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3
           id={`${uid}-title`}
-          className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim"
+          className="font-mono text-[11px] font-medium tracking-[0.02em] text-dim"
         >
           Try it: shape an ellipse
         </h3>
@@ -139,7 +139,7 @@ export function LessonEllipseLab() {
         </span>
       </div>
 
-      <div className="mt-4 grid gap-5 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <div className="flex items-baseline justify-between gap-3">
             <label
@@ -163,11 +163,11 @@ export function LessonEllipseLab() {
             onChange={(event) =>
               setPerigee(Number(event.currentTarget.value))
             }
-            className="mt-3 h-1.5 w-full cursor-pointer accent-[#63d2ee]"
+            className="range-control mt-3 w-full"
           />
           <div
             aria-hidden="true"
-            className="mt-1.5 flex justify-between font-mono text-[10px] text-dim"
+            className="mt-1.5 flex justify-between font-mono text-[11px] text-dim"
           >
             <span>{formatNumber(MIN_PERIGEE_KM, 0)} km</span>
             <span>{formatNumber(MAX_PERIGEE_KM, 0)} km</span>
@@ -195,11 +195,11 @@ export function LessonEllipseLab() {
             value={design.apogeeAltitudeKm}
             aria-valuetext={`${formatNumber(design.apogeeAltitudeKm, 0)} kilometres`}
             onChange={(event) => setApogee(Number(event.currentTarget.value))}
-            className="mt-3 h-1.5 w-full cursor-pointer accent-[#63d2ee]"
+            className="range-control mt-3 w-full"
           />
           <div
             aria-hidden="true"
-            className="mt-1.5 flex justify-between font-mono text-[10px] text-dim"
+            className="mt-1.5 flex justify-between font-mono text-[11px] text-dim"
           >
             <span>{formatNumber(design.perigeeAltitudeKm, 0)} km</span>
             <span>{formatNumber(MAX_APOGEE_KM, 0)} km</span>
@@ -214,7 +214,7 @@ export function LessonEllipseLab() {
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+        <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
           Presets
         </span>
         {ELLIPSE_PRESETS.map((preset) => {
@@ -263,7 +263,7 @@ export function LessonEllipseLab() {
             <span className="inline-flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className="inline-block h-2 w-2 rounded-full bg-[#7fe0f5]"
+                className="inline-block h-2 w-2 rounded-full bg-signal-strong"
               />
               Ellipse path and perigee
             </span>
@@ -287,7 +287,7 @@ export function LessonEllipseLab() {
         fallbackNote="3D view unavailable on this device. The 2D ellipse schematic below shows the same orbit."
       />
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-xl border border-line/70 bg-abyss/60 px-4 py-3 font-mono text-[11px] tabular-nums text-mist">
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 surface-inset px-4 py-3 font-mono text-[11px] tabular-nums text-mist">
         <span className="font-medium uppercase tracking-[0.14em] text-dim">
           Simulated satellite state
         </span>
@@ -303,13 +303,13 @@ export function LessonEllipseLab() {
             {formatFixed(satelliteSpeed, 2)} km/s
           </span>
         </span>
-        <span className="text-[10px] uppercase tracking-[0.12em] text-dim">
+        <span className="text-[11px] uppercase tracking-[0.12em] text-dim">
           {playing ? "updating with the 3D view" : "press Play to update"}
         </span>
       </div>
 
-      <div className="mt-4 rounded-xl border border-line/80 bg-abyss/60 px-2 py-3">
-        <p className="px-2 font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+      <div className="mt-4 surface-inset px-2 py-3">
+        <p className="px-2 font-mono text-[11px] tracking-[0.02em] text-dim">
           2D view · orbit plane, not to scale
         </p>
         <EllipticalOrbitSchematic orbit={orbit} title={schematicTitle} />
@@ -340,7 +340,7 @@ export function LessonEllipseLab() {
 
       <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line/70 bg-line/60 sm:grid-cols-3">
         <div className="bg-abyss/70 px-4 py-3.5">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Eccentricity
           </dt>
           <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -348,7 +348,7 @@ export function LessonEllipseLab() {
           </dd>
         </div>
         <div className="bg-abyss/70 px-4 py-3.5">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Semi-major axis
           </dt>
           <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -356,7 +356,7 @@ export function LessonEllipseLab() {
           </dd>
         </div>
         <div className="bg-abyss/70 px-4 py-3.5">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Orbital period
           </dt>
           <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -364,7 +364,7 @@ export function LessonEllipseLab() {
           </dd>
         </div>
         <div className="bg-abyss/70 px-4 py-3.5">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Specific energy
           </dt>
           <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -372,7 +372,7 @@ export function LessonEllipseLab() {
           </dd>
         </div>
         <div className="bg-abyss/70 px-4 py-3.5">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Perigee speed
           </dt>
           <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -380,7 +380,7 @@ export function LessonEllipseLab() {
           </dd>
         </div>
         <div className="bg-abyss/70 px-4 py-3.5">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Apogee speed
           </dt>
           <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -390,10 +390,10 @@ export function LessonEllipseLab() {
       </dl>
 
       <div className="mt-5">
-        <h4 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
+        <h4 className="font-mono text-[11px] font-medium tracking-[0.02em] text-dim">
           Calculated equations · updated by the sliders
         </h4>
-        <div className="mt-2.5 grid gap-2.5 md:grid-cols-2">
+        <div className="mt-2.5 grid grid-cols-1 gap-2.5 md:grid-cols-2">
           <LiveEquation
             label="Perigee radius"
             formula="r_p = R⊕ + h_p"

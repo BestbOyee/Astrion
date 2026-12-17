@@ -18,7 +18,7 @@ export function HomeHero() {
       />
 
       <div className="relative mx-auto max-w-[1280px] px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14">
           <div className="min-w-0">
             <SectionLabel>{BRAND.name} · Free aerospace learning</SectionLabel>
 
@@ -56,7 +56,7 @@ export function HomeHero() {
               </Link>
             </div>
 
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+            <p className="mt-4 font-mono text-[11px] tracking-[0.02em] text-dim">
               No account needed · Works on any device
             </p>
           </div>

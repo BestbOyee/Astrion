@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 export default function AerospaceExplorerPage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <header className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
               <Link href="/aerospace" className="transition-colors hover:text-signal-strong">
                 Explore / Aerospace
               </Link>
@@ -24,10 +24,10 @@ export default function AerospaceExplorerPage() {
               </span>
               <span className="text-mist">Object explorer</span>
             </p>
-            <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl">
+            <h1 className="mt-4 page-title">
               Aerospace object explorer
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
+            <p className="page-lede">
               Switch between spacecraft, launch vehicles, aircraft, stations and planetary systems.
               Select numbered subsystem markers to read how each part works, check key sourced
               specifications and follow links to component records. The explorer is a lightweight

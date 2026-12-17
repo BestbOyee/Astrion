@@ -332,7 +332,7 @@ function ApsidesMarkers({
         style={{ pointerEvents: "none" }}
       >
         <span
-          className="pointer-events-none whitespace-nowrap rounded border bg-abyss/80 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]"
+          className="pointer-events-none whitespace-nowrap rounded border bg-abyss/80 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.12em]"
           style={{ borderColor: "rgba(101, 211, 166, 0.35)", color: "#8fe3c1" }}
         >
           Periapsis
@@ -355,7 +355,7 @@ function ApsidesMarkers({
         style={{ pointerEvents: "none" }}
       >
         <span
-          className="pointer-events-none whitespace-nowrap rounded border bg-abyss/80 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]"
+          className="pointer-events-none whitespace-nowrap rounded border bg-abyss/80 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.12em]"
           style={{ borderColor: "rgba(223, 178, 100, 0.35)", color: "#ecc98b" }}
         >
           Apoapsis

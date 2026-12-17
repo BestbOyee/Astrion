@@ -18,18 +18,18 @@ const LINK_CLASS =
 /** Equations, constants, and limitations shown below the orbital laboratory. */
 export function ModelNotes() {
   return (
-    <details className="group rounded-2xl border border-line/80 bg-panel/60">
+    <details className="group surface-card">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-frost transition-colors hover:bg-white/[0.025] sm:px-6">
         Model, equations, units, and assumptions
         <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
       </summary>
 
       <div className="space-y-5 border-t border-line/60 px-5 py-5 text-sm leading-6 text-mist sm:px-6">
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {EQUATIONS.map((equation) => (
             <p
               key={equation}
-              className="rounded-lg border border-line/70 bg-abyss/60 px-3 py-2.5 font-mono text-[12px] text-frost"
+              className="surface-inset px-3 py-2.5 font-mono text-[12px] text-frost"
             >
               {equation}
             </p>

@@ -67,11 +67,11 @@ function LabDisclosure({
     <section aria-labelledby={`${id}-heading`}>
       <details
         id={id}
-        className="group scroll-mt-24 rounded-2xl border border-line/80 bg-panel/60"
+        className="group scroll-mt-24 surface-card"
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/[0.025] sm:px-6">
           <span className="min-w-0">
-            <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+            <span className="block font-mono text-[11px] font-medium tracking-[0.06em] text-signal">
               {eyebrow}
             </span>
             <h2
@@ -97,13 +97,13 @@ function LabDisclosure({
 function NextStepLinks({ orbit }: { orbit: BoundOrbit }) {
   const isCircular = orbit.classification === "circular";
   return (
-    <details className="group rounded-2xl border border-line/80 bg-panel/60">
+    <details className="group surface-card">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-xs font-medium text-mist transition-colors hover:bg-white/[0.025] hover:text-frost sm:px-5">
         Continue learning
         <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
       </summary>
       <div className="border-t border-line/60 px-4 py-4 sm:px-5">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
           Why these next steps
         </p>
         <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-sm leading-6 text-mist marker:text-dim">
@@ -246,7 +246,7 @@ export function OrbitalLab({
           aria-labelledby="lab-transfer-heading"
           className="rounded-2xl border border-signal/25 bg-signal/[0.055] p-4 sm:p-5"
         >
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+          <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-signal">
             Starting from a published mission profile
           </p>
           <h2
@@ -302,12 +302,12 @@ export function OrbitalLab({
         </section>
       ) : null}
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
         <div className="contents xl:col-start-1 xl:row-start-1 xl:block xl:min-w-0 xl:space-y-5">
           <div className="order-1 min-w-0">
             <section
             aria-label="Orbit visualization and simulation controls"
-            className="overflow-hidden rounded-2xl border border-line/80 bg-panel/70"
+            className="overflow-hidden surface-card"
           >
             <div className="space-backdrop relative h-[340px] overflow-hidden sm:h-[440px] xl:h-[560px]">
               <OrbitLabViewport
@@ -323,14 +323,14 @@ export function OrbitalLab({
               />
             </div>
 
-            <div className="border-t border-line/70 bg-[#060d18]/90">
+            <div className="border-t border-line/70 bg-navy/90">
               <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={togglePlaying}
                     aria-pressed={playing}
-                    className="inline-flex h-10 items-center gap-2 rounded-md border border-signal/40 bg-signal/[0.10] px-3.5 text-xs font-medium text-signal transition-colors hover:border-signal/70 hover:bg-signal/[0.16] hover:text-signal-strong sm:h-9"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-signal/40 bg-signal/[0.10] px-3.5 text-xs font-medium text-signal transition-colors hover:border-signal/70 hover:bg-signal/[0.16] hover:text-signal-strong sm:h-9"
                   >
                     {playing ? (
                       <PauseIcon className="h-4 w-4" />
@@ -342,7 +342,7 @@ export function OrbitalLab({
                   <button
                     type="button"
                     onClick={resetClock}
-                    className="inline-flex h-10 items-center gap-2 rounded-md border border-line-strong bg-white/[0.025] px-3.5 text-xs font-medium text-mist transition-colors hover:border-signal/40 hover:text-frost sm:h-9"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-line-strong bg-white/[0.025] px-3.5 text-xs font-medium text-mist transition-colors hover:border-signal/40 hover:text-frost sm:h-9"
                   >
                     <RotateCcwIcon className="h-4 w-4" />
                     Reset clock
@@ -351,7 +351,7 @@ export function OrbitalLab({
 
                 <dl className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[11px]">
                   <div className="flex items-center gap-2">
-                    <dt className="text-[10px] uppercase tracking-[0.12em] text-dim">
+                    <dt className="text-[11px] uppercase tracking-[0.12em] text-dim">
                       Sim time
                     </dt>
                     <dd className="tabular-nums text-frost">
@@ -359,7 +359,7 @@ export function OrbitalLab({
                     </dd>
                   </div>
                   <div className="flex items-center gap-2">
-                    <dt className="text-[10px] uppercase tracking-[0.12em] text-dim">
+                    <dt className="text-[11px] uppercase tracking-[0.12em] text-dim">
                       Orbit phase
                     </dt>
                     <dd className="tabular-nums text-frost">
@@ -367,7 +367,7 @@ export function OrbitalLab({
                     </dd>
                   </div>
                   <div className="flex items-center gap-2">
-                    <dt className="text-[10px] uppercase tracking-[0.12em] text-dim">
+                    <dt className="text-[11px] uppercase tracking-[0.12em] text-dim">
                       Speed
                     </dt>
                     <dd className="tabular-nums text-frost">

@@ -71,9 +71,9 @@ const META_PILLS = [
 export default function OrbitPlanesLessonPage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <header className="max-w-3xl">
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
             Learn
             <span className="px-2 text-dim" aria-hidden="true">
               /
@@ -83,7 +83,7 @@ export default function OrbitPlanesLessonPage() {
             </span>
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
+            <h1 className="page-title">
               {ORBIT_PLANES_LESSON.title}
             </h1>
             <Badge tone="signal">
@@ -94,14 +94,14 @@ export default function OrbitPlanesLessonPage() {
               Interactive lesson
             </Badge>
           </div>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
+          <p className="page-lede">
             {ORBIT_PLANES_LESSON.summary}
           </p>
           <ul aria-label="Lesson details" className="mt-5 flex flex-wrap gap-2">
             {META_PILLS.map((pill) => (
               <li
                 key={pill}
-                className="rounded-full border border-line-strong px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim"
+                className="rounded-full border border-line-strong px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-dim"
               >
                 {pill}
               </li>
@@ -109,10 +109,10 @@ export default function OrbitPlanesLessonPage() {
           </ul>
         </header>
 
-        <div className="mt-9 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-10 xl:gap-14">
+        <div className="mt-9 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-10 xl:gap-14">
           <article className="min-w-0 space-y-10">
             <section aria-labelledby="plane-heading" className="scroll-mt-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 01 / The plane
               </p>
               <h2
@@ -144,7 +144,7 @@ export default function OrbitPlanesLessonPage() {
                 </p>
               </div>
 
-              <div className="mt-5 space-y-2 rounded-xl border border-line/80 bg-panel/70 p-4 font-mono text-[13px] leading-6 text-frost sm:p-5">
+              <div className="mt-5 space-y-2 surface-card p-4 font-mono text-[13px] leading-6 text-frost sm:p-5">
                 <p>sin(latitude) = sin(u) · sin(i)</p>
                 <p>
                   longitude = RAAN + atan2(cos i · sin u, cos u) − ω⊕ · t
@@ -169,7 +169,7 @@ export default function OrbitPlanesLessonPage() {
                 period or speed in this model.
               </p>
 
-              <div className="mt-5 overflow-x-auto rounded-2xl border border-line/80 bg-panel/60">
+              <div className="mt-5 overflow-x-auto surface-card">
                 <table className="w-full border-collapse text-left text-[13px] sm:text-sm">
                   <caption className="sr-only">
                     Example inclinations at the ASTRION-1 altitude of 420
@@ -180,19 +180,19 @@ export default function OrbitPlanesLessonPage() {
                     <tr>
                       <th
                         scope="col"
-                        className="px-3 py-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
+                        className="px-3 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
                       >
                         Inclination
                       </th>
                       <th
                         scope="col"
-                        className="px-3 py-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
+                        className="px-3 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
                       >
                         Orbit type
                       </th>
                       <th
                         scope="col"
-                        className="px-3 py-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
+                        className="px-3 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
                       >
                         Peak latitude
                       </th>
@@ -223,7 +223,7 @@ export default function OrbitPlanesLessonPage() {
             </section>
 
             <section aria-labelledby="tilt-heading" className="scroll-mt-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 02 / Explore the model
               </p>
               <h2
@@ -249,7 +249,7 @@ export default function OrbitPlanesLessonPage() {
               aria-labelledby="tracks-heading"
               className="scroll-mt-24"
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 03 / Ground tracks
               </p>
               <h2
@@ -287,7 +287,7 @@ export default function OrbitPlanesLessonPage() {
                 </p>
               </div>
 
-              <div className="mt-5 space-y-2 rounded-xl border border-line/80 bg-panel/70 p-4 font-mono text-[13px] leading-6 text-frost sm:p-5">
+              <div className="mt-5 space-y-2 surface-card p-4 font-mono text-[13px] leading-6 text-frost sm:p-5">
                 <p>peak latitude = min(i, 180° − i)</p>
                 <p>westward shift per orbit = ω⊕ · T</p>
                 <p>T_geostationary = 2π / ω⊕ ≈ 86,164 s</p>
@@ -301,7 +301,7 @@ export default function OrbitPlanesLessonPage() {
             </section>
 
             <section aria-labelledby="check-heading" className="scroll-mt-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 04 / Knowledge check
               </p>
               <h2
@@ -324,7 +324,7 @@ export default function OrbitPlanesLessonPage() {
             </section>
 
             <section aria-labelledby="next-heading" className="scroll-mt-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 05 / Continue
               </p>
               <h2

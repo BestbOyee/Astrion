@@ -14,6 +14,7 @@ import {
 } from "@/modules/orbital-mechanics";
 import type { OrbitViewSettings } from "./viewTypes";
 
+import { DESIGN_TOKENS } from "@/lib/designTokens";
 interface OrbitalLabFallbackProps {
   orbit: BoundOrbit;
   telemetry: KeplerState;
@@ -108,7 +109,7 @@ export function OrbitalLabFallback({
     >
       <defs>
         <radialGradient id={gradientId} cx="38%" cy="32%" r="78%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.38" />
+          <stop offset="0%" stopColor={DESIGN_TOKENS.white} stopOpacity="0.38" />
           <stop offset="36%" stopColor={visual.color} stopOpacity="1" />
           <stop offset="100%" stopColor="#020509" stopOpacity="0.72" />
         </radialGradient>
@@ -123,7 +124,7 @@ export function OrbitalLabFallback({
           key={planned.id}
           d={planned.d}
           fill="none"
-          stroke={planned.role === "target" ? "#65d3a6" : "#dfb264"}
+          stroke={planned.role === "target" ? DESIGN_TOKENS.success : DESIGN_TOKENS.warning}
           strokeWidth={1.8}
           strokeDasharray="7 5"
           strokeLinejoin="round"
@@ -149,15 +150,15 @@ export function OrbitalLabFallback({
             cx={periapsisUnits}
             cy={0}
             r={markerRadius}
-            fill="#65d3a6"
-            stroke="#04070d"
+            fill={DESIGN_TOKENS.success}
+            stroke={DESIGN_TOKENS.background}
             strokeWidth={halfSpan * 0.003}
           />
           <text
             x={periapsisUnits + markerRadius * 1.8}
             y={-markerRadius * 1.5}
             textAnchor="start"
-            fill="#a8b8cb"
+            fill={DESIGN_TOKENS.textMuted}
             fontSize={fontSize}
             fontFamily="var(--font-geist-mono), monospace"
           >
@@ -167,15 +168,15 @@ export function OrbitalLabFallback({
             cx={-apoapsisUnits}
             cy={0}
             r={markerRadius}
-            fill="#dfb264"
-            stroke="#04070d"
+            fill={DESIGN_TOKENS.warning}
+            stroke={DESIGN_TOKENS.background}
             strokeWidth={halfSpan * 0.003}
           />
           <text
             x={-apoapsisUnits - markerRadius * 1.8}
             y={-markerRadius * 1.5}
             textAnchor="end"
-            fill="#a8b8cb"
+            fill={DESIGN_TOKENS.textMuted}
             fontSize={fontSize}
             fontFamily="var(--font-geist-mono), monospace"
           >
@@ -205,7 +206,7 @@ export function OrbitalLabFallback({
           cy={spacecraftY}
           r={spacecraftRadius * 1.9}
           fill="none"
-          stroke="#63d2ee"
+          stroke={DESIGN_TOKENS.accent}
           strokeOpacity={0.45}
           strokeWidth={1.2}
           vectorEffect="non-scaling-stroke"
@@ -214,8 +215,8 @@ export function OrbitalLabFallback({
           cx={spacecraftX}
           cy={spacecraftY}
           r={spacecraftRadius}
-          fill="#e9f1fa"
-          stroke="#63d2ee"
+          fill={DESIGN_TOKENS.text}
+          stroke={DESIGN_TOKENS.accent}
           strokeWidth={2}
           vectorEffect="non-scaling-stroke"
         />

@@ -33,10 +33,10 @@ const CURATION_NOTES = [
 export default function ResourcesPage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
               Explore
               <span className="px-2 text-dim" aria-hidden="true">
                 /
@@ -44,7 +44,7 @@ export default function ResourcesPage() {
               <span className="text-mist">Resources</span>
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
+              <h1 className="page-title">
                 Free aerospace learning resources
               </h1>
               <Badge tone="signal">
@@ -55,7 +55,7 @@ export default function ResourcesPage() {
                 Curated and sourced
               </Badge>
             </div>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
+            <p className="page-lede">
               A short, checked index of free books, lecture notes, courses,
               NASA and JPL reference data, and technical reports. Every entry
               says how to access it and links to the ASTRION lesson, lab, or
@@ -75,15 +75,15 @@ export default function ResourcesPage() {
           </div>
         </header>
 
-        <details className="group mb-8 rounded-2xl border border-line/80 bg-panel/60">
+        <details className="group mb-8 surface-card">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-frost transition-colors hover:bg-white/[0.025] sm:px-6">
             How this index is curated
             <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
           </summary>
-          <div className="grid gap-4 border-t border-line/60 p-4 sm:grid-cols-3 sm:p-5">
+          <div className="grid grid-cols-1 gap-4 border-t border-line/60 p-4 sm:grid-cols-3 sm:p-5">
             {CURATION_NOTES.map((note) => (
               <section key={note.label} aria-label={note.label}>
-                <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal">
+                <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal">
                   {note.label}
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-mist">{note.body}</p>
@@ -100,7 +100,7 @@ export default function ResourcesPage() {
               aria-labelledby={`${category.id}-heading`}
               className="scroll-mt-24"
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 {category.index} / Free collection
               </p>
               <h2
@@ -113,15 +113,15 @@ export default function ResourcesPage() {
                 {category.description}
               </p>
 
-              <ul className="mt-5 grid gap-5 md:grid-cols-2">
+              <ul className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
                 {category.items.map((item) => (
                   <li key={item.id} className="min-w-0">
                     <article
                       aria-labelledby={`resource-${item.id}`}
-                      className="flex h-full flex-col rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6"
+                      className="flex h-full flex-col surface-card p-5 sm:p-6"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <p className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-dim">
+                        <p className="font-mono text-[11px] uppercase leading-5 tracking-[0.14em] text-dim">
                           {item.source}
                         </p>
                         <Badge
@@ -149,7 +149,7 @@ export default function ResourcesPage() {
                         {item.topics.map((topic) => (
                           <li
                             key={topic}
-                            className="rounded border border-line/70 bg-white/[0.02] px-2 py-0.5 font-mono text-[10px] leading-4 text-dim"
+                            className="rounded border border-line/70 bg-white/[0.02] px-2 py-0.5 font-mono text-[11px] leading-4 text-dim"
                           >
                             {topic}
                           </li>
@@ -173,7 +173,7 @@ export default function ResourcesPage() {
                       </div>
 
                       <div className="mt-4 border-t border-line/60 pt-3.5">
-                        <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                           Related in ASTRION
                         </p>
                         <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
@@ -201,9 +201,9 @@ export default function ResourcesPage() {
           aria-labelledby="resources-notes-heading"
           className="mt-12 scroll-mt-24 border-t border-line/60 pt-10 sm:mt-14"
         >
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 Using this index
               </p>
               <h2
@@ -251,9 +251,9 @@ export default function ResourcesPage() {
 
             <aside
               aria-label="Apply the resources in ASTRION"
-              className="rounded-2xl border border-line/80 bg-panel/70 p-5 lg:h-fit"
+              className="surface-card p-5 lg:h-fit"
             >
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
                 Put the resources to work
               </p>
               <div className="mt-4 flex flex-col gap-2.5">

@@ -175,11 +175,11 @@ export function ChallengeDesigner() {
   return (
     <section
       aria-label="Challenge design workspace"
-      className="grid gap-5 xl:grid-cols-[minmax(0,390px)_minmax(0,1fr)] xl:gap-6"
+      className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,390px)_minmax(0,1fr)] xl:gap-6"
     >
-      <div className="min-w-0 rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6">
+      <div className="min-w-0 surface-card p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim">
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
             Your design
           </h2>
           <span className="font-mono text-[11px] tabular-nums text-signal">
@@ -212,11 +212,11 @@ export function ChallengeDesigner() {
               onChange={(event) =>
                 updateField("altitudeKm", Number(event.currentTarget.value))
               }
-              className="mt-3 h-1.5 w-full cursor-pointer accent-[#63d2ee]"
+              className="range-control mt-3 w-full"
             />
             <div
               aria-hidden="true"
-              className="mt-1.5 flex justify-between font-mono text-[10px] text-dim"
+              className="mt-1.5 flex justify-between font-mono text-[11px] text-dim"
             >
               <span>{challenge.limits.altitudeKm.minLabel}</span>
               <span>{challenge.limits.altitudeKm.maxLabel}</span>
@@ -251,11 +251,11 @@ export function ChallengeDesigner() {
               onChange={(event) =>
                 updateField("inclinationDeg", Number(event.currentTarget.value))
               }
-              className="mt-3 h-1.5 w-full cursor-pointer accent-[#63d2ee]"
+              className="range-control mt-3 w-full"
             />
             <div
               aria-hidden="true"
-              className="mt-1.5 flex justify-between font-mono text-[10px] text-dim"
+              className="mt-1.5 flex justify-between font-mono text-[11px] text-dim"
             >
               <span>{challenge.limits.inclinationDeg.minLabel} equatorial</span>
               <span>90° polar</span>
@@ -269,7 +269,7 @@ export function ChallengeDesigner() {
         </div>
 
         <div className="mt-6">
-          <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-dim">
+          <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim">
             Requirements
           </h3>
           <ul className="mt-3 space-y-2">
@@ -280,14 +280,14 @@ export function ChallengeDesigner() {
                   "rounded-lg border px-3.5 py-3",
                   check.met
                     ? "border-ok/25 bg-ok/[0.04]"
-                    : "border-solar/25 bg-solar/[0.04]",
+                    : "border-warning/25 bg-warning/[0.04]",
                 )}
               >
                 <div className="flex items-start gap-2.5">
                   {check.met ? (
                     <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
                   ) : (
-                    <CloseIcon className="mt-0.5 h-4 w-4 shrink-0 text-solar" />
+                    <CloseIcon className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] font-medium leading-5 text-frost">
@@ -316,14 +316,14 @@ export function ChallengeDesigner() {
             "mt-5 rounded-xl border px-4 py-4",
             allMet
               ? "border-ok/35 bg-ok/[0.06]"
-              : "border-solar/30 bg-solar/[0.05]",
+              : "border-warning/30 bg-warning/[0.05]",
           )}
         >
           <p className="flex items-center gap-2 text-sm font-medium text-frost">
             {allMet ? (
               <CheckIcon className="h-4 w-4 text-ok" />
             ) : (
-              <CloseIcon className="h-4 w-4 text-solar" />
+              <CloseIcon className="h-4 w-4 text-warning" />
             )}
             {allMet
               ? "All four requirements are met."
@@ -347,7 +347,7 @@ export function ChallengeDesigner() {
         </div>
 
         <details className="group mt-5 border-t border-line/60 pt-3">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md font-mono text-[10px] uppercase tracking-[0.14em] text-mist transition-colors hover:text-frost">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-mono text-[11px] uppercase tracking-[0.14em] text-mist transition-colors hover:text-frost">
             Hint
             <ChevronDownIcon className="h-3.5 w-3.5 shrink-0 text-dim transition-transform group-open:rotate-180" />
           </summary>
@@ -366,9 +366,9 @@ export function ChallengeDesigner() {
       </div>
 
       <div className="min-w-0 space-y-5">
-        <div className="rounded-2xl border border-line/80 bg-panel/60 p-4 sm:p-5">
+        <div className="surface-card p-4 sm:p-5">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim">
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
               Ground track of your design
             </h2>
             <span className="font-mono text-[11px] tabular-nums text-dim">
@@ -405,9 +405,9 @@ export function ChallengeDesigner() {
           </p>
         </div>
 
-        <dl className="grid gap-px overflow-hidden rounded-2xl border border-line/70 bg-line/60 sm:grid-cols-2 xl:grid-cols-4">
+        <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line/70 bg-line/60 sm:grid-cols-2 xl:grid-cols-4">
           <div className="bg-abyss/70 px-4 py-4">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               Orbital period
             </dt>
             <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -415,7 +415,7 @@ export function ChallengeDesigner() {
             </dd>
           </div>
           <div className="bg-abyss/70 px-4 py-4">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               Orbits per day
             </dt>
             <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -423,7 +423,7 @@ export function ChallengeDesigner() {
             </dd>
           </div>
           <div className="bg-abyss/70 px-4 py-4">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               Orbital speed
             </dt>
             <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -431,7 +431,7 @@ export function ChallengeDesigner() {
             </dd>
           </div>
           <div className="bg-abyss/70 px-4 py-4">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               Track shift per orbit
             </dt>
             <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -440,7 +440,7 @@ export function ChallengeDesigner() {
           </div>
         </dl>
 
-        <p className="rounded-xl border border-line/70 bg-abyss/50 px-4 py-3.5 text-xs leading-5 text-dim">
+        <p className="surface-inset px-4 py-3.5 text-xs leading-5 text-dim">
           The check uses a circular orbit around a spherical Earth of mean
           radius 6,371.0 km. It ignores drag, Earth&apos;s oblateness (J2),
           third-body gravity, and all spacecraft subsystem limits beyond the

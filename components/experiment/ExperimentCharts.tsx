@@ -23,19 +23,21 @@ import {
 } from "@/lib/format";
 import { ChartCard } from "./ChartCard";
 
-const AXIS_TICK = { fill: "#a8b8cb", fontSize: 11 } as const;
-const AXIS_LINE = { stroke: "#2b425d" } as const;
-const GRID_STROKE = "#1a2a3f";
+import { DESIGN_TOKENS } from "@/lib/designTokens";
+const AXIS_FONT = "var(--font-geist-mono), ui-monospace, monospace";
+const AXIS_TICK = { fill: DESIGN_TOKENS.textMuted, fontSize: 11, fontFamily: AXIS_FONT } as const;
+const AXIS_LINE = { stroke: DESIGN_TOKENS.borderStrong } as const;
+const GRID_STROKE = DESIGN_TOKENS.border;
 const TOOLTIP_PROPS = {
   contentStyle: {
-    backgroundColor: "#0a1422",
-    border: "1px solid #2b425d",
+    backgroundColor: DESIGN_TOKENS.panel,
+    border: `1px solid ${DESIGN_TOKENS.borderStrong}`,
     borderRadius: 8,
     fontSize: 12,
-    color: "#e9f1fa",
+    color: DESIGN_TOKENS.text,
   },
-  labelStyle: { color: "#a8b8cb", fontSize: 11 },
-  itemStyle: { color: "#e9f1fa", fontSize: 12 },
+  labelStyle: { color: DESIGN_TOKENS.textMuted, fontSize: 11 },
+  itemStyle: { color: DESIGN_TOKENS.text, fontSize: 12 },
 } as const;
 
 function formatAltitudeTick(value: number): string {
@@ -182,24 +184,24 @@ export function AltitudeSweepChart({
             type="monotone"
             dataKey={dataKey}
             name={valueLabel}
-            stroke="#63d2ee"
+            stroke={DESIGN_TOKENS.accent}
             strokeWidth={2}
             dot={false}
-            activeDot={{ r: 4, fill: "#e9f1fa", stroke: "#63d2ee", strokeWidth: 2 }}
+            activeDot={{ r: 4, fill: DESIGN_TOKENS.text, stroke: DESIGN_TOKENS.accent, strokeWidth: 2 }}
             isAnimationActive={false}
           />
           <ReferenceDot
             x={currentAltitudeKm}
             y={currentValue}
             r={5}
-            fill="#e9f1fa"
-            stroke="#63d2ee"
+            fill={DESIGN_TOKENS.text}
+            stroke={DESIGN_TOKENS.accent}
             strokeWidth={2}
             ifOverflow="extendDomain"
           />
         </LineChart>
       </ResponsiveContainer>
-      <p className="mt-1 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+      <p className="mt-1 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
         Altitude (km)
       </p>
     </ChartCard>
@@ -284,20 +286,20 @@ export function LatitudeProfileChart({
             }
             formatter={(value) => `${formatFixed(Number(value), 1)}°`}
           />
-          <ReferenceLine y={0} stroke="#2b425d" strokeDasharray="3 3" />
+          <ReferenceLine y={0} stroke={DESIGN_TOKENS.borderStrong} strokeDasharray="3 3" />
           <Line
             type="monotone"
             dataKey="latitudeDeg"
             name="Latitude"
-            stroke="#63d2ee"
+            stroke={DESIGN_TOKENS.accent}
             strokeWidth={2}
             dot={false}
-            activeDot={{ r: 4, fill: "#e9f1fa", stroke: "#63d2ee", strokeWidth: 2 }}
+            activeDot={{ r: 4, fill: DESIGN_TOKENS.text, stroke: DESIGN_TOKENS.accent, strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </LineChart>
       </ResponsiveContainer>
-      <p className="mt-1 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+      <p className="mt-1 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
         Time into orbit (min)
       </p>
     </ChartCard>

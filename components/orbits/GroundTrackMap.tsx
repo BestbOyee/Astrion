@@ -1,6 +1,7 @@
 import type { MultiOrbitGroundTrackPoint } from "@/modules/orbits";
 import { cn } from "@/lib/cn";
 
+import { DESIGN_TOKENS } from "@/lib/designTokens";
 export interface GroundTrackOverlay {
   id: string;
   label: string;
@@ -101,7 +102,7 @@ export function GroundTrackMap({
     >
       <title>{title}</title>
 
-      <rect x={MAP_X} y={MAP_Y} width={MAP_WIDTH} height={MAP_HEIGHT} fill="#04070d" />
+      <rect x={MAP_X} y={MAP_Y} width={MAP_WIDTH} height={MAP_HEIGHT} fill={DESIGN_TOKENS.background} />
       <image
         href="/textures/earth-blue-marble.jpg"
         x={MAP_X}
@@ -116,7 +117,7 @@ export function GroundTrackMap({
         y={MAP_Y}
         width={MAP_WIDTH}
         height={MAP_HEIGHT}
-        fill="#04070d"
+        fill={DESIGN_TOKENS.background}
         opacity={0.22}
       />
 
@@ -130,7 +131,7 @@ export function GroundTrackMap({
               y1={MAP_Y}
               x2={x}
               y2={MAP_Y + MAP_HEIGHT}
-              stroke={longitude === 0 ? "#63d2ee" : "#9cc7e8"}
+              stroke={longitude === 0 ? DESIGN_TOKENS.accent : "#9cc7e8"}
               strokeOpacity={longitude === 0 ? 0.24 : 0.11}
               strokeWidth={longitude === 0 ? 1.1 : 0.8}
             />
@@ -145,7 +146,7 @@ export function GroundTrackMap({
               y1={y}
               x2={MAP_X + MAP_WIDTH}
               y2={y}
-              stroke={latitude === 0 ? "#63d2ee" : "#9cc7e8"}
+              stroke={latitude === 0 ? DESIGN_TOKENS.accent : "#9cc7e8"}
               strokeOpacity={latitude === 0 ? 0.28 : 0.12}
               strokeWidth={latitude === 0 ? 1.2 : 0.8}
             />
@@ -159,7 +160,7 @@ export function GroundTrackMap({
         width={MAP_WIDTH}
         height={MAP_HEIGHT}
         fill="none"
-        stroke="#2b425d"
+        stroke={DESIGN_TOKENS.borderStrong}
         strokeWidth={1}
       />
 
@@ -191,7 +192,7 @@ export function GroundTrackMap({
               cy={start.y}
               r={3.4}
               fill={track.color}
-              stroke="#04070d"
+              stroke={DESIGN_TOKENS.background}
               strokeWidth={1.2}
             />
             <circle
@@ -230,7 +231,7 @@ export function GroundTrackMap({
           x={MAP_X - 10}
           y={project(0, 0).y + 5}
           textAnchor="end"
-          fill="#63d2ee"
+          fill={DESIGN_TOKENS.accent}
         >
           0°
         </text>
@@ -253,7 +254,7 @@ export function GroundTrackMap({
           x={project(0, 0).x}
           y={MAP_Y + MAP_HEIGHT + 22}
           textAnchor="middle"
-          fill="#63d2ee"
+          fill={DESIGN_TOKENS.accent}
         >
           0°
         </text>

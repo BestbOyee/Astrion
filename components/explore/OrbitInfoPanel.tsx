@@ -76,7 +76,7 @@ export function OrbitInfoPanel({
     >
       <div className="px-5 pb-4 pt-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
             Satellite
           </p>
           <Badge tone={selected ? "signal" : "neutral"}>
@@ -133,7 +133,7 @@ export function OrbitInfoPanel({
       <dl className="grid grid-cols-2 gap-x-5 gap-y-4 border-y border-line/70 px-5 py-4">
         {orbitParameters.map((parameter) => (
           <div key={parameter.label}>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               {parameter.label}
             </dt>
             <dd className="mt-1 font-mono text-[13px] text-frost sm:text-sm">
@@ -144,12 +144,12 @@ export function OrbitInfoPanel({
       </dl>
 
       <div className="px-5 py-4">
-        <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim">
+        <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
           Simulated state
         </h3>
         <dl className="mt-3 grid grid-cols-2 gap-x-5 gap-y-3.5">
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               Sim elapsed
             </dt>
             <dd className="mt-1 font-mono text-[13px] tabular-nums text-frost">
@@ -157,7 +157,7 @@ export function OrbitInfoPanel({
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               Completed orbits
             </dt>
             <dd className="mt-1 font-mono text-[13px] tabular-nums text-frost">
@@ -165,7 +165,7 @@ export function OrbitInfoPanel({
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               Sub-satellite latitude
             </dt>
             <dd className="mt-1 font-mono text-[13px] tabular-nums text-frost">
@@ -173,7 +173,7 @@ export function OrbitInfoPanel({
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               Sub-satellite longitude
             </dt>
             <dd className="mt-1 font-mono text-[13px] tabular-nums text-frost">
@@ -199,7 +199,7 @@ export function OrbitInfoPanel({
             the 3D view, the 2D fallback, and every readout.
           </p>
 
-          <div className="space-y-1 rounded-lg border border-line/70 bg-abyss/60 p-3 font-mono text-[11px] leading-5 text-mist">
+          <div className="space-y-1 surface-inset p-3 font-mono text-[11px] leading-5 text-mist">
             <p>r = R⊕ + h</p>
             <p>T = 2π √(r³ / μ)</p>
             <p>v = √(μ / r)</p>

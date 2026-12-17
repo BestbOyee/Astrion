@@ -57,7 +57,7 @@ export function KnowledgeCheck({
           <fieldset
             key={question.id}
             disabled={submitted}
-            className="rounded-xl border border-line/70 bg-panel/60 p-4 sm:p-5"
+            className="surface-card p-4 sm:p-5"
           >
             <legend className="sr-only">
               Question {questionIndex + 1} of {questions.length}
@@ -85,7 +85,7 @@ export function KnowledgeCheck({
                       isCorrectOption
                         ? "border-ok/45 bg-ok/[0.07]"
                         : isWrongSelection
-                          ? "border-solar/50 bg-solar/[0.06]"
+                          ? "border-danger/50 bg-danger/[0.06]"
                           : selected
                             ? "border-signal/50 bg-signal/[0.07]"
                             : "border-line/80 bg-white/[0.02] hover:border-line-strong",
@@ -104,7 +104,7 @@ export function KnowledgeCheck({
                           [question.id]: optionIndex,
                         }))
                       }
-                      className="mt-1 h-4 w-4 shrink-0 accent-[#63d2ee]"
+                      className="mt-1 h-4 w-4 shrink-0 accent-signal"
                     />
                     <span
                       className={cn(
@@ -117,12 +117,12 @@ export function KnowledgeCheck({
                       {option}
                     </span>
                     {isCorrectOption ? (
-                      <span className="flex shrink-0 items-center gap-1 self-center font-mono text-[10px] uppercase tracking-[0.1em] text-ok">
+                      <span className="flex shrink-0 items-center gap-1 self-center font-mono text-[11px] uppercase tracking-[0.1em] text-ok">
                         <CheckIcon className="h-3.5 w-3.5" />
                         Correct
                       </span>
                     ) : isWrongSelection ? (
-                      <span className="flex shrink-0 items-center gap-1 self-center font-mono text-[10px] uppercase tracking-[0.1em] text-solar">
+                      <span className="flex shrink-0 items-center gap-1 self-center font-mono text-[11px] uppercase tracking-[0.1em] text-danger">
                         <CloseIcon className="h-3.5 w-3.5" />
                         Your answer
                       </span>
@@ -138,14 +138,14 @@ export function KnowledgeCheck({
                   "mt-3 rounded-lg border px-3.5 py-3 text-xs leading-5",
                   questionCorrect
                     ? "border-ok/25 bg-ok/[0.05]"
-                    : "border-solar/25 bg-solar/[0.05]",
+                    : "border-danger/25 bg-danger/[0.05]",
                 )}
               >
                 <p className="flex items-center gap-2 font-medium text-frost">
                   {questionCorrect ? (
                     <CheckIcon className="h-4 w-4 text-ok" />
                   ) : (
-                    <CloseIcon className="h-4 w-4 text-solar" />
+                    <CloseIcon className="h-4 w-4 text-danger" />
                   )}
                   {questionCorrect ? "Correct" : "Not quite"}
                 </p>
@@ -156,7 +156,7 @@ export function KnowledgeCheck({
         );
       })}
 
-      <div className="rounded-xl border border-line/70 bg-abyss/50 px-4 py-4 sm:px-5">
+      <div className="surface-inset px-4 py-4 sm:px-5">
         {submitted ? (
           <div role="status" aria-live="polite">
             <p className="text-sm font-medium text-frost">

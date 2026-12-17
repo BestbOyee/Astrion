@@ -70,7 +70,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
 
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-10 lg:py-12">
+      <div className="page-shell">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-dim">
           <Link href="/aerospace" className="transition-colors hover:text-signal">
             Aerospace
@@ -97,7 +97,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                 {object.verification === "verified" ? "Verified record" : "Partial verification"}
               </Badge>
             </div>
-            <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.6rem]">
+            <h1 className="mt-4 page-title">
               {object.name}
             </h1>
             {object.alternateNames.length > 0 ? (
@@ -105,33 +105,33 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                 Also known as: {object.alternateNames.join(", ")}
               </p>
             ) : null}
-            <p className="mt-4 text-base leading-7 text-mist">{object.purpose}</p>
+            <p className="page-lede">{object.purpose}</p>
           </div>
 
           <div className="flex flex-wrap gap-2">
             <Link
               href={`/aerospace/search?kind=object&category=${object.category}`}
-              className="inline-flex h-9 items-center rounded-md border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+              className="inline-flex h-9 items-center rounded-lg border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
             >
               More in {category.label}
             </Link>
             <Link
               href="/aerospace/explorer"
-              className="inline-flex h-9 items-center rounded-md border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+              className="inline-flex h-9 items-center rounded-lg border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
             >
               Open object explorer
             </Link>
           </div>
         </header>
 
-        <div className="mt-7 grid gap-8 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-10">
+        <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-10">
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <nav aria-label="Profile sections" className="flex flex-wrap gap-2 lg:flex-col">
               {SECTION_LINKS.map((link) => (
                 <a
                   key={link.id}
                   href={`#${link.id}`}
-                  className="rounded-md border border-line/70 bg-white/[0.015] px-3 py-1.5 text-xs text-mist transition-colors hover:border-signal/40 hover:text-signal-strong lg:border-transparent lg:bg-transparent lg:px-0 lg:py-0.5 lg:hover:border-transparent"
+                  className="rounded-lg border border-line/70 bg-white/[0.015] px-3 py-1.5 text-xs text-mist transition-colors hover:border-signal/40 hover:text-signal-strong lg:border-transparent lg:bg-transparent lg:px-0 lg:py-0.5 lg:hover:border-transparent"
                 >
                   {link.label}
                 </a>
@@ -155,12 +155,12 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
             <section id="profile-overview" className="scroll-mt-24">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">Overview</h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   01 / Overview
                 </span>
               </div>
 
-              <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+              <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
                 <SchematicDiagram
                   title={object.name}
                   categoryLabel={category.label}
@@ -170,7 +170,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                 />
 
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-line/80 bg-panel/70 p-4 sm:p-5">
+                  <div className="surface-card p-4 sm:p-5">
                     <p className="text-sm leading-6 text-mist">{object.description}</p>
                     <p className="mt-3 border-t border-line/60 pt-3 text-sm leading-6 text-mist">
                       <span className="font-medium text-frost">Current status: </span>
@@ -178,22 +178,22 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                     </p>
                   </div>
 
-                  <dl className="grid gap-x-5 gap-y-3 rounded-xl border border-line/80 bg-panel/70 p-4 text-xs sm:grid-cols-2 sm:p-5">
+                  <dl className="grid grid-cols-1 gap-x-5 gap-y-3 surface-card p-4 text-xs sm:grid-cols-2 sm:p-5">
                     <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                         Category
                       </dt>
                       <dd className="mt-1 text-frost">{category.label}</dd>
                       <dd className="text-dim">{object.subtype}</dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                         First flight / launch
                       </dt>
                       <dd className="mt-1 text-frost">{object.firstFlightOrLaunch}</dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                         Manufacturer
                       </dt>
                       <dd className="mt-1 space-y-0.5 text-frost">
@@ -211,7 +211,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                         Operator
                       </dt>
                       <dd className="mt-1 space-y-0.5 text-frost">
@@ -229,13 +229,13 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                         Country / organization
                       </dt>
                       <dd className="mt-1 text-frost">{countries.join(" · ")}</dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                         Operating environment
                       </dt>
                       <dd className="mt-1 text-frost">{object.operatingEnvironment}</dd>
@@ -249,7 +249,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                   aria-labelledby="profile-experiment-heading"
                   className="mt-4 rounded-xl border border-signal/25 bg-signal/[0.045] p-4 sm:p-5"
                 >
-                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal">
                     Take this further
                   </p>
                   <h3
@@ -276,21 +276,21 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Link
                       href={missionCircularLabHref(missionProfile.id)}
-                      className="inline-flex h-9 items-center rounded-md border border-signal/40 bg-signal/[0.10] px-3.5 text-xs font-medium text-signal transition-colors hover:border-signal/65 hover:bg-signal/[0.16] hover:text-signal-strong"
+                      className="inline-flex h-9 items-center rounded-lg border border-signal/40 bg-signal/[0.10] px-3.5 text-xs font-medium text-signal transition-colors hover:border-signal/65 hover:bg-signal/[0.16] hover:text-signal-strong"
                     >
                       Try in circular lab →
                     </Link>
                     {labTransfer ? (
                       <Link
                         href={missionOrbitalLabHref(missionProfile.id)}
-                        className="inline-flex h-9 items-center rounded-md border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+                        className="inline-flex h-9 items-center rounded-lg border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
                       >
                         Try in orbital mechanics lab →
                       </Link>
                     ) : null}
                     <Link
                       href={missionDiscoverHref(missionProfile.id)}
-                      className="inline-flex h-9 items-center rounded-md border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+                      className="inline-flex h-9 items-center rounded-lg border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
                     >
                       Read the Discover profile
                     </Link>
@@ -304,7 +304,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                   Technical Specifications
                 </h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   02 / Specifications
                 </span>
               </div>
@@ -314,9 +314,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                   {specs.map((spec, index) => (
                     <div
                       key={spec.label}
-                      className={`grid gap-1 px-4 py-3 text-sm sm:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] sm:gap-4 ${
-                        index % 2 === 0 ? "bg-panel/70" : "bg-[#07101d]/80"
-                      }`}
+                      className={`grid grid-cols-1 gap-1 px-4 py-3 text-sm sm:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] sm:gap-4 ${ index % 2 === 0 ? "bg-panel/70" : "bg-navy/80" }`}
                     >
                       <dt className="font-medium text-mist">{spec.label}</dt>
                       <dd className="text-frost">
@@ -329,14 +327,14 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                   ))}
                 </dl>
               ) : (
-                <p className="mt-4 rounded-xl border border-line/80 bg-panel/70 p-4 text-sm text-mist">
+                <p className="mt-4 surface-card p-4 text-sm text-mist">
                   No verified technical specifications are available for this record.
                 </p>
               )}
 
               {unavailable.length > 0 ? (
-                <div className="mt-4 rounded-xl border border-solar/25 bg-solar/[0.05] p-4">
-                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-solar">
+                <div className="mt-4 rounded-xl border border-warning/25 bg-warning/[0.05] p-4">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-warning">
                     Not verified in cited sources
                   </p>
                   <p className="mt-1.5 text-sm leading-6 text-mist">
@@ -363,18 +361,18 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                   Engineering Systems
                 </h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   03 / Systems
                 </span>
               </div>
 
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {object.engineeringSystems.map((system, index) => (
                   <div
                     key={system.label}
-                    className="rounded-xl border border-line/80 bg-panel/70 p-4"
+                    className="surface-card p-4"
                   >
-                    <p className="font-mono text-[10px] text-dim">{String(index + 1).padStart(2, "0")}</p>
+                    <p className="font-mono text-[11px] text-dim">{String(index + 1).padStart(2, "0")}</p>
                     <h3 className="mt-1 text-sm font-medium text-frost">{system.label}</h3>
                     <p className="mt-1.5 text-sm leading-6 text-mist">{system.summary}</p>
                   </div>
@@ -382,11 +380,11 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
               </div>
 
               <div className="mt-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
                   Linked component records
                 </p>
                 {components.length > 0 ? (
-                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {components.map((component) => (
                       <li key={component.id}>
                         <Link
@@ -418,7 +416,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                   Mission History
                 </h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   04 / Missions
                 </span>
               </div>
@@ -428,11 +426,11 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                   <Link
                     key={mission.id}
                     href={`/aerospace/missions/${mission.slug}`}
-                    className="group block rounded-xl border border-line/80 bg-panel/70 p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
+                    className="group block surface-card p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                           {MISSION_CATEGORY_META[mission.category].label}
                         </p>
                         <h3 className="mt-1 text-base font-medium text-frost group-hover:text-signal-strong">
@@ -463,17 +461,17 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
 
               {related.length > 0 ? (
                 <div className="mt-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
                     Related objects
                   </p>
-                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {related.map((other) => (
                       <li key={other.id}>
                         <Link
                           href={`/aerospace/objects/${other.slug}`}
                           className="group flex items-center gap-3 rounded-lg border border-line/80 bg-white/[0.02] p-3 transition-colors hover:border-signal/45 hover:bg-signal/[0.04]"
                         >
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line-strong text-signal">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line-strong text-signal">
                             <CategoryGlyph kind={other.category} />
                           </span>
                           <span className="min-w-0">
@@ -495,7 +493,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
             <section id="profile-references" className="scroll-mt-24">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">References</h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   05 / Sources
                 </span>
               </div>
@@ -504,7 +502,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                 {sources.map((source) => (
                   <li
                     key={source.id}
-                    className="rounded-lg border border-line/70 bg-panel/60 px-3.5 py-3"
+                    className="surface-inset px-3.5 py-3"
                   >
                     <a
                       href={source.url}
@@ -526,7 +524,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
 
               {datasets.length > 0 ? (
                 <div className="mt-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
                     Related datasets
                   </p>
                   <ul className="mt-2 space-y-1.5">

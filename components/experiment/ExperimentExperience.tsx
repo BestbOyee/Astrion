@@ -39,6 +39,7 @@ import {
   type MissionCircularTransfer,
 } from "@/lib/missionTransfer";
 
+import { DESIGN_TOKENS } from "@/lib/designTokens";
 const TEXT_LINK =
   "rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal";
 
@@ -146,7 +147,7 @@ export function ExperimentExperience({
     {
       id: "current",
       label: "Current orbit",
-      color: "#63d2ee",
+      color: DESIGN_TOKENS.accent,
       points: mapTrackPoints,
     },
     ...(comparePreset && compareOrbit
@@ -154,7 +155,7 @@ export function ExperimentExperience({
           {
             id: `compare-${comparePreset.id}`,
             label: comparePreset.label,
-            color: "#dfb264",
+            color: DESIGN_TOKENS.warning,
             points: compareMapTrackPoints,
           },
         ]
@@ -233,7 +234,7 @@ export function ExperimentExperience({
           aria-labelledby="experiment-transfer-heading"
           className="rounded-2xl border border-signal/25 bg-signal/[0.055] p-4 sm:p-5"
         >
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+          <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-signal">
             Starting from a published mission profile
           </p>
           <h2
@@ -285,7 +286,7 @@ export function ExperimentExperience({
         </section>
       ) : null}
 
-      <div className="grid gap-5 xl:grid-cols-[350px_minmax(0,1fr)] xl:gap-6">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[350px_minmax(0,1fr)] xl:gap-6">
         <OrbitParameterPanel
           params={params}
           drafts={drafts}
@@ -300,7 +301,7 @@ export function ExperimentExperience({
         <div className="min-w-0">
           <section
             aria-label="Orbit preview and calculated results"
-            className="overflow-hidden rounded-2xl border border-line/80 bg-panel/70"
+            className="overflow-hidden surface-card"
           >
             <div className="space-backdrop relative h-[340px] overflow-hidden sm:h-[380px] xl:h-[420px]">
               <div className="absolute inset-0 flex items-center justify-center p-3 pt-12 sm:p-5 sm:pt-14">
@@ -313,13 +314,13 @@ export function ExperimentExperience({
               </div>
 
               <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3 sm:p-4">
-                <span className="whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mist backdrop-blur-sm">
+                <span className="whitespace-nowrap rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm">
                   <span className="sm:hidden">Not to scale</span>
                   <span className="hidden sm:inline">
                     Schematic · not to scale
                   </span>
                 </span>
-                <span className="whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
+                <span className="whitespace-nowrap rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
                   r = {formatNumber(orbit.radiusKm, 1)} km
                 </span>
               </div>
@@ -329,9 +330,9 @@ export function ExperimentExperience({
               {metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="bg-[#060d18]/90 px-4 py-4 sm:px-5"
+                  className="bg-navy/90 px-4 py-4 sm:px-5"
                 >
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                     {metric.label}
                   </dt>
                   <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -373,7 +374,7 @@ export function ExperimentExperience({
           <div className="flex w-full shrink-0 flex-col gap-1.5 sm:w-auto sm:items-end">
             <label
               htmlFor={compareSelectId}
-              className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim"
+              className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim"
             >
               Compare with
             </label>
@@ -381,7 +382,7 @@ export function ExperimentExperience({
               id={compareSelectId}
               value={comparePresetId}
               onChange={(event) => setComparePresetId(event.currentTarget.value)}
-              className="h-10 w-full rounded-md border border-line-strong bg-panel px-3 font-mono text-[12px] text-frost outline-none transition-colors focus-visible:border-signal focus-visible:ring-2 focus-visible:ring-signal/30 sm:w-auto sm:max-w-[360px]"
+              className="field-control h-10 px-3 font-mono text-[12px] sm:w-auto sm:max-w-[360px]"
             >
               <option value="none">No comparison</option>
               {EXPERIMENT_PRESETS.map((preset) => (
@@ -394,8 +395,8 @@ export function ExperimentExperience({
           </div>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-          <div className="min-w-0 rounded-2xl border border-line/80 bg-panel/60 p-4 sm:p-5">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <div className="min-w-0 surface-card p-4 sm:p-5">
             <GroundTrackMap tracks={mapTracks} title={mapTitle} />
 
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-mist">
@@ -421,7 +422,7 @@ export function ExperimentExperience({
             </p>
 
             <details className="group mt-4 border-t border-line/60 pt-3">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md font-mono text-[10px] uppercase tracking-[0.14em] text-mist transition-colors hover:text-frost">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-mono text-[11px] uppercase tracking-[0.14em] text-mist transition-colors hover:text-frost">
                 View ground-track samples
                 <ChevronDownIcon className="h-3.5 w-3.5 shrink-0 text-dim transition-transform group-open:rotate-180" />
               </summary>
@@ -431,7 +432,7 @@ export function ExperimentExperience({
                     Sampled points for the current ground track over two
                     orbits, every quarter orbit.
                   </caption>
-                  <thead className="font-mono text-[10px] uppercase tracking-[0.1em] text-dim">
+                  <thead className="font-mono text-[11px] uppercase tracking-[0.1em] text-dim">
                     <tr>
                       <th scope="col" className="px-2 py-2 font-medium">Orbit</th>
                       <th scope="col" className="px-2 py-2 font-medium">Time (min)</th>
@@ -459,7 +460,7 @@ export function ExperimentExperience({
 
           <div className="min-w-0">
             {compareOrbit && comparePreset ? (
-              <div className="overflow-hidden rounded-2xl border border-line/80 bg-panel/60">
+              <div className="overflow-hidden surface-card">
                 <div className="border-b border-line/60 px-4 py-4 sm:px-5">
                   <h3 className="text-sm font-semibold text-frost">
                     Current orbit vs {comparePreset.shortLabel} example
@@ -475,7 +476,7 @@ export function ExperimentExperience({
                       Comparison of the current orbit with the{" "}
                       {comparePreset.label} example.
                     </caption>
-                    <thead className="bg-white/[0.02] font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                    <thead className="bg-white/[0.02] font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                       <tr>
                         <th scope="col" className="px-4 py-3 font-medium">Value</th>
                         <th scope="col" className="px-4 py-3 font-medium">Current</th>
@@ -524,11 +525,11 @@ export function ExperimentExperience({
 
       <details
         id="experiment-graphs"
-        className="group scroll-mt-24 rounded-2xl border border-line/80 bg-panel/60"
+        className="group scroll-mt-24 surface-card"
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/[0.025] sm:px-6">
           <span className="min-w-0">
-            <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+            <span className="block font-mono text-[11px] font-medium tracking-[0.06em] text-signal">
               Calculated graphs
             </span>
             <h2
@@ -552,7 +553,7 @@ export function ExperimentExperience({
             readers.
           </p>
 
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <AltitudeSweepChart
               kind="period"
               data={sweepPoints}
@@ -579,20 +580,20 @@ export function ExperimentExperience({
 
       <EllipseExperiment />
 
-      <details className="group rounded-2xl border border-line/80 bg-panel/60">
+      <details className="group surface-card">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-frost transition-colors hover:bg-white/[0.025] sm:px-6">
           Model, units, and assumptions
           <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
         </summary>
         <div className="space-y-4 border-t border-line/60 px-5 py-5 text-sm leading-6 text-mist sm:px-6">
-          <div className="grid gap-2 sm:grid-cols-3">
-            <p className="rounded-lg border border-line/70 bg-abyss/60 px-3 py-2.5 font-mono text-[12px] text-frost">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <p className="surface-inset px-3 py-2.5 font-mono text-[12px] text-frost">
               r = R⊕ + h
             </p>
-            <p className="rounded-lg border border-line/70 bg-abyss/60 px-3 py-2.5 font-mono text-[12px] text-frost">
+            <p className="surface-inset px-3 py-2.5 font-mono text-[12px] text-frost">
               T = 2π √(r³ / μ)
             </p>
-            <p className="rounded-lg border border-line/70 bg-abyss/60 px-3 py-2.5 font-mono text-[12px] text-frost">
+            <p className="surface-inset px-3 py-2.5 font-mono text-[12px] text-frost">
               v = √(μ / r)
             </p>
           </div>

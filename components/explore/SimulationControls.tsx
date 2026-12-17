@@ -41,7 +41,7 @@ export function SimulationControls({
   const speedId = useId();
 
   return (
-    <div className="flex flex-col gap-3 border-t border-line/70 bg-[#060d18]/90 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+    <div className="flex flex-col gap-3 border-t border-line/70 bg-navy/90 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
       <div className="flex flex-wrap items-center gap-2">
         <Button
           size="sm"
@@ -60,7 +60,7 @@ export function SimulationControls({
         <div className="flex items-center gap-2 sm:pl-1">
           <label
             htmlFor={speedId}
-            className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-dim sm:inline"
+            className="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-dim sm:inline"
           >
             Speed
           </label>
@@ -70,7 +70,7 @@ export function SimulationControls({
             value={timeScale}
             disabled={disabled}
             onChange={(event) => onTimeScaleChange(Number(event.currentTarget.value))}
-            className="h-9 rounded-md border border-line-strong bg-panel px-2 font-mono text-[12px] text-frost transition-colors hover:border-signal/50 disabled:cursor-not-allowed disabled:opacity-45"
+            className="field-control h-9 px-2 font-mono text-[12px]"
           >
             {SPEED_OPTIONS.map((option) => (
               <option key={option.value} value={option.value} className="bg-panel text-frost">
@@ -94,7 +94,7 @@ export function SimulationControls({
 
       <dl className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[11px]">
         <div className="flex items-baseline gap-2">
-          <dt className="text-[10px] uppercase tracking-[0.16em] text-dim">
+          <dt className="text-[11px] uppercase tracking-[0.12em] text-dim">
             Sim time
           </dt>
           <dd className="tabular-nums text-frost">
@@ -102,7 +102,7 @@ export function SimulationControls({
           </dd>
         </div>
         <div className="flex items-baseline gap-2">
-          <dt className="text-[10px] uppercase tracking-[0.16em] text-dim">
+          <dt className="text-[11px] uppercase tracking-[0.12em] text-dim">
             Orbits
           </dt>
           <dd className="tabular-nums text-frost">{orbitCount}</dd>

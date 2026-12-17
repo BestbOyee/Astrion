@@ -19,10 +19,10 @@ export function JourneyNav({ current }: JourneyNavProps) {
   return (
     <nav
       aria-label="Guided journey"
-      className="mt-12 rounded-2xl border border-line/80 bg-panel/60 p-5 sm:mt-14 sm:p-6"
+      className="mt-12 surface-card p-5 sm:mt-14 sm:p-6"
     >
       <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-signal">
           Explore → Experiment → Learn
         </p>
         <p className="text-xs text-dim">
@@ -50,7 +50,7 @@ export function JourneyNav({ current }: JourneyNavProps) {
         </p>
       </div>
 
-      <ol className="mt-4 grid gap-2 sm:grid-cols-3">
+      <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
         {JOURNEY_STEPS.map((step) => {
           const active = step.id === current;
           return (
@@ -67,7 +67,7 @@ export function JourneyNav({ current }: JourneyNavProps) {
               >
                 <span
                   className={cn(
-                    "font-mono text-[10px] tabular-nums",
+                    "font-mono text-[11px] tabular-nums",
                     active ? "text-signal" : "text-dim",
                   )}
                 >
@@ -82,7 +82,7 @@ export function JourneyNav({ current }: JourneyNavProps) {
                   >
                     {step.verb}
                     {active ? (
-                      <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.14em] text-signal">
+                      <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                         You are here
                       </span>
                     ) : null}

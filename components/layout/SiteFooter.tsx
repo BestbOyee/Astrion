@@ -9,8 +9,8 @@ import { Logo } from "@/components/ui/Logo";
 export function SiteFooter() {
   return (
     <footer className="border-t border-line/70 bg-abyss">
-      <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.05fr_1.4fr] md:gap-16">
+      <div className="page-shell">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.05fr_1.4fr] md:gap-16">
           <div className="max-w-md">
             <Logo />
             <p className="mt-5 text-sm leading-6 text-mist">{BRAND.mission}</p>
@@ -22,7 +22,7 @@ export function SiteFooter() {
                 <div key={section.id}>
                   <Link
                     href={section.href}
-                    className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim transition-colors hover:text-frost"
+                    className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim transition-colors hover:text-frost"
                   >
                     {section.name}
                   </Link>
@@ -31,7 +31,7 @@ export function SiteFooter() {
                       <li key={tool.href}>
                         <Link
                           href={tool.href}
-                          className="text-sm text-mist transition-colors hover:text-frost"
+                          className="text-sm text-mist transition-colors duration-150 hover:text-frost"
                         >
                           {tool.label}
                         </Link>

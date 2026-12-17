@@ -75,7 +75,7 @@ export default async function AerospaceMissionPage({
 
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-10 lg:py-12">
+      <div className="page-shell">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-dim">
           <Link href="/aerospace" className="transition-colors hover:text-signal">
             Aerospace
@@ -100,7 +100,7 @@ export default async function AerospaceMissionPage({
                   {mission.verification === "verified" ? "Verified record" : "Partial verification"}
                 </Badge>
               </div>
-              <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.6rem]">
+              <h1 className="mt-4 page-title">
                 {mission.name}
               </h1>
               {mission.alternateNames && mission.alternateNames.length > 0 ? (
@@ -108,7 +108,7 @@ export default async function AerospaceMissionPage({
                   Also known as: {mission.alternateNames.join(", ")}
                 </p>
               ) : null}
-              <p className="mt-4 text-base leading-7 text-mist">{mission.statusDetail}</p>
+              <p className="page-lede">{mission.statusDetail}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Link
@@ -123,9 +123,9 @@ export default async function AerospaceMissionPage({
             </div>
           </div>
 
-          <dl className="mt-6 grid gap-4 rounded-xl border border-line/80 bg-panel/70 p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-1 gap-4 surface-card p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Responsible organizations
               </dt>
               <dd className="mt-1.5 space-y-0.5 text-sm text-frost">
@@ -141,23 +141,23 @@ export default async function AerospaceMissionPage({
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Launch / first flight
               </dt>
               <dd className="mt-1.5 text-sm text-frost">{mission.launchDate}</dd>
-              <dt className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Duration
               </dt>
               <dd className="mt-1 text-sm text-frost">{mission.duration}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Destination
               </dt>
               <dd className="mt-1.5 text-sm text-frost">{mission.destination}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Record updated
               </dt>
               <dd className="mt-1.5 text-sm text-frost">{mission.lastUpdated}</dd>
@@ -168,14 +168,14 @@ export default async function AerospaceMissionPage({
           </dl>
         </header>
 
-        <div className="mt-7 grid gap-8 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-10">
+        <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-10">
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <nav aria-label="Mission profile sections" className="flex flex-wrap gap-2 lg:flex-col">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="rounded-md border border-line/70 bg-white/[0.015] px-3 py-1.5 text-xs text-mist transition-colors hover:border-signal/40 hover:text-signal-strong lg:border-transparent lg:bg-transparent lg:px-0 lg:py-0.5 lg:hover:border-transparent"
+                  className="rounded-lg border border-line/70 bg-white/[0.015] px-3 py-1.5 text-xs text-mist transition-colors hover:border-signal/40 hover:text-signal-strong lg:border-transparent lg:bg-transparent lg:px-0 lg:py-0.5 lg:hover:border-transparent"
                 >
                   {item.label}
                 </a>
@@ -187,12 +187,12 @@ export default async function AerospaceMissionPage({
             <section id="mission-overview" className="scroll-mt-24">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">Overview</h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   01 / Overview
                 </span>
               </div>
-              <div className="mt-4 rounded-xl border border-line/80 bg-panel/70 p-4 sm:p-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+              <div className="mt-4 surface-card p-4 sm:p-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
                   Mission objectives
                 </p>
                 <ul className="mt-3 space-y-2.5">
@@ -211,16 +211,16 @@ export default async function AerospaceMissionPage({
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                   Spacecraft &amp; Vehicles
                 </h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   02 / Linked objects
                 </span>
               </div>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {objects.map((object) => (
                   <li key={object.id}>
                     <Link
                       href={`/aerospace/objects/${object.slug}`}
-                      className="group flex h-full flex-col rounded-xl border border-line/80 bg-panel/70 p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
+                      className="group flex h-full flex-col surface-card p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex min-w-0 items-start gap-2.5">
@@ -228,7 +228,7 @@ export default async function AerospaceMissionPage({
                             <CategoryGlyph kind={object.category} className="h-5 w-5" />
                           </span>
                           <div className="min-w-0">
-                            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                               {CATEGORY_META[object.category].label}
                             </p>
                             <h3 className="mt-1 text-base font-medium leading-5 text-frost group-hover:text-signal-strong">
@@ -255,7 +255,7 @@ export default async function AerospaceMissionPage({
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                   Scientific Instruments
                 </h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   03 / Instruments
                 </span>
               </div>
@@ -282,7 +282,7 @@ export default async function AerospaceMissionPage({
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                   Major Milestones
                 </h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   04 / Timeline
                 </span>
               </div>
@@ -293,7 +293,7 @@ export default async function AerospaceMissionPage({
                       aria-hidden="true"
                       className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full border border-signal bg-abyss"
                     />
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                       {String(index + 1).padStart(2, "0")} · {milestone.date}
                     </p>
                     <h3 className="mt-1 text-sm font-medium text-frost">{milestone.title}</h3>
@@ -308,11 +308,11 @@ export default async function AerospaceMissionPage({
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">
                   Mission Results &amp; Datasets
                 </h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   05 / Results
                 </span>
               </div>
-              <div className="mt-4 rounded-xl border border-line/80 bg-panel/70 p-4 sm:p-5">
+              <div className="mt-4 surface-card p-4 sm:p-5">
                 <p className="text-sm leading-6 text-mist">{mission.results}</p>
                 {mission.dataGaps && mission.dataGaps.length > 0 ? (
                   <div className="mt-4 border-t border-line/60 pt-3">
@@ -328,7 +328,7 @@ export default async function AerospaceMissionPage({
 
               {mission.datasets && mission.datasets.length > 0 ? (
                 <div className="mt-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
                     Associated datasets
                   </p>
                   <ul className="mt-2 space-y-2">
@@ -359,7 +359,7 @@ export default async function AerospaceMissionPage({
 
               {relatedMissions.length > 0 ? (
                 <div className="mt-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
                     Related missions
                   </p>
                   <ul className="mt-2 flex flex-wrap gap-2">
@@ -381,7 +381,7 @@ export default async function AerospaceMissionPage({
             <section id="mission-references" className="scroll-mt-24">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-xl font-semibold tracking-[-0.02em] text-frost">References</h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                   06 / Sources
                 </span>
               </div>
@@ -389,7 +389,7 @@ export default async function AerospaceMissionPage({
                 {sources.map((source) => (
                   <li
                     key={source.id}
-                    className="rounded-lg border border-line/70 bg-panel/60 px-3.5 py-3"
+                    className="surface-inset px-3.5 py-3"
                   >
                     <a
                       href={source.url}

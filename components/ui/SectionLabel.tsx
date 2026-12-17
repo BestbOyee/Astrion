@@ -19,7 +19,7 @@ export function SectionLabel({
   return (
     <p
       className={cn(
-        "flex items-center gap-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.22em]",
+        "eyebrow flex items-center gap-2.5",
         tone === "signal" ? "text-signal" : "text-mist",
         className,
       )}

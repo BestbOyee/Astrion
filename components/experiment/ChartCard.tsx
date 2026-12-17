@@ -23,7 +23,7 @@ export function ChartCard({
   children,
 }: ChartCardProps) {
   return (
-    <figure className="flex min-w-0 flex-col rounded-2xl border border-line/80 bg-panel/60 p-4 sm:p-5">
+    <figure className="flex min-w-0 flex-col surface-card p-4 sm:p-5">
       <figcaption>
         <h3 className="text-base font-medium tracking-[-0.01em] text-frost">
           {title}

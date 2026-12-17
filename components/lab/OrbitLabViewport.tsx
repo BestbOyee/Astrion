@@ -24,7 +24,7 @@ const OrbitalLabScene = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-full w-full items-center justify-center">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
           Loading 3D view…
         </span>
       </div>
@@ -105,7 +105,7 @@ export function OrbitLabViewport({
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 p-3 sm:p-4">
         <div className="flex min-w-0 flex-1 flex-wrap gap-2">
-          <span className="whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
+          <span className="whitespace-nowrap rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
             <span className="sm:hidden">
               {use3d ? "3D" : "2D"} · {body.name}
             </span>
@@ -114,7 +114,7 @@ export function OrbitLabViewport({
               {shapeLabel}
             </span>
           </span>
-          <span className="hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm sm:inline-flex">
+          <span className="hidden items-center gap-1.5 whitespace-nowrap rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm sm:inline-flex">
             <span
               aria-hidden="true"
               className="h-2 w-2 shrink-0 rounded-full border border-signal bg-signal/15"
@@ -123,17 +123,17 @@ export function OrbitLabViewport({
           </span>
           {maneuverPlan ? (
             <>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
                 <span
                   aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full border border-[#dfb264] bg-[#dfb264]/20"
+                  className="h-2 w-2 shrink-0 rounded-full border border-solar bg-solar/20"
                 />
                 Transfer
               </span>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
                 <span
                   aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full border border-[#65d3a6] bg-[#65d3a6]/20"
+                  className="h-2 w-2 shrink-0 rounded-full border border-ok bg-ok/20"
                 />
                 Target orbit
               </span>
@@ -152,7 +152,7 @@ export function OrbitLabViewport({
                   : "Switch back to 3D view"
               }
               aria-pressed={!use3d}
-              className="inline-flex min-h-9 items-center whitespace-nowrap rounded-md border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-signal backdrop-blur-sm transition-colors hover:border-signal/55 hover:bg-signal/[0.08]"
+              className="inline-flex min-h-9 items-center whitespace-nowrap rounded-lg border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-signal backdrop-blur-sm transition-colors hover:border-signal/55 hover:bg-signal/[0.08]"
             >
               {use3d ? "2D view" : "3D view"}
             </button>
@@ -161,7 +161,7 @@ export function OrbitLabViewport({
                 type="button"
                 onClick={() => setResetViewSignal((value) => value + 1)}
                 aria-label="Reset camera view"
-                className="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm transition-colors hover:border-signal/50 hover:text-frost"
+                className="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm transition-colors hover:border-signal/50 hover:text-frost"
               >
                 <RotateCcwIcon className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Reset view</span>
@@ -173,7 +173,7 @@ export function OrbitLabViewport({
 
       <p
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 left-3 z-10 max-w-[calc(100%-1.5rem)] whitespace-normal rounded-md border border-line/60 bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] tabular-nums tracking-[0.02em] text-mist backdrop-blur-sm sm:truncate"
+        className="pointer-events-none absolute bottom-3 left-3 z-10 max-w-[calc(100%-1.5rem)] whitespace-normal rounded-lg border border-line/60 bg-abyss/80 px-2.5 py-1.5 font-mono text-[11px] tabular-nums tracking-[0.02em] text-mist backdrop-blur-sm sm:truncate"
       >
         t {formatElapsed(telemetry.elapsedSeconds)} · r {formatNumber(currentRadiusKm, 0)} km ·
         v {formatFixed(currentSpeedKms, 3)} km/s · ν {formatNumber(trueAnomalyDeg, 0)}°
@@ -181,7 +181,7 @@ export function OrbitLabViewport({
       {use3d ? (
         <p
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 right-3 z-10 hidden rounded-md border border-line/60 bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] text-dim backdrop-blur-sm xl:block"
+          className="pointer-events-none absolute bottom-3 right-3 z-10 hidden rounded-lg border border-line/60 bg-abyss/80 px-2.5 py-1.5 font-mono text-[11px] text-dim backdrop-blur-sm xl:block"
         >
           Orbit to scale · drag or arrow keys rotate · scroll or +/- zoom
         </p>

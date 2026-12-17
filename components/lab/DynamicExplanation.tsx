@@ -9,11 +9,11 @@ export function DynamicExplanation({
   return (
     <section
       aria-labelledby="lab-explanation-heading"
-      className="rounded-2xl border border-line/80 bg-panel/60 px-4 py-4 sm:px-5 sm:py-5"
+      className="surface-card px-4 py-4 sm:px-5 sm:py-5"
     >
       <p
         id="lab-explanation-heading"
-        className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim"
+        className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim"
       >
         What changed and why
       </p>
@@ -23,7 +23,7 @@ export function DynamicExplanation({
       <div className="mt-2.5 space-y-3 text-sm leading-6 text-mist">
         {explanation.paragraphs[0] ? (
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
               Current calculated values
             </p>
             <p className="mt-1">{explanation.paragraphs[0]}</p>
@@ -31,7 +31,7 @@ export function DynamicExplanation({
         ) : null}
         {explanation.paragraphs.length > 1 ? (
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
               Physical relationship
             </p>
             <div className="mt-1 space-y-2">

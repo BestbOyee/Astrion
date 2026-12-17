@@ -247,7 +247,7 @@ function ExperimentControl({
         <label htmlFor={sliderId} className="text-sm font-medium text-frost">
           {label}
         </label>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
           {unit}
         </span>
       </div>
@@ -267,7 +267,7 @@ function ExperimentControl({
         />
         <output
           htmlFor={sliderId}
-          className="w-[6.5rem] shrink-0 rounded-md border border-line-strong bg-abyss px-2 py-2 text-right font-mono text-[12px] tabular-nums text-frost"
+          className="field-control w-[6.5rem] shrink-0 px-2 py-2 text-right font-mono text-[12px] tabular-nums"
         >
           {valueText}
         </output>
@@ -288,10 +288,10 @@ function GuidedExperimentCard({
   const liveItems = buildLiveItems(experiment, lab);
 
   return (
-    <article className="min-w-0 scroll-mt-24 rounded-2xl border border-line/80 bg-panel/60 p-4 sm:p-6">
+    <article className="min-w-0 scroll-mt-24 surface-card p-4 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
             Guided experiment {experiment.index}
           </p>
           <h3 className="mt-2 text-xl font-semibold tracking-[-0.015em] text-frost">
@@ -320,10 +320,10 @@ function GuidedExperimentCard({
         {experiment.question}
       </p>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,390px)] lg:items-start">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,390px)] lg:items-start">
         <div className="min-w-0 space-y-4">
           <div>
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
               Initial conditions
             </h4>
             <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-5 text-mist marker:text-dim">
@@ -334,7 +334,7 @@ function GuidedExperimentCard({
           </div>
 
           <div>
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
               Steps
             </h4>
             <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-xs leading-6 text-mist marker:text-dim">
@@ -346,7 +346,7 @@ function GuidedExperimentCard({
         </div>
 
         <div className="min-w-0 space-y-4">
-          <div className="rounded-xl border border-line/70 bg-abyss/45 p-4">
+          <div className="surface-inset p-4">
             <ExperimentControl experiment={experiment} lab={lab} />
             <p className="mt-2 text-[11px] leading-5 text-dim">
               Synchronized with the main Parameters panel. Use “Restart
@@ -355,13 +355,13 @@ function GuidedExperimentCard({
           </div>
 
           <div>
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
               Live results from the current lab state
             </h4>
             <dl className="mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line/70 bg-line/60">
               {liveItems.map((item) => (
-                <div key={item.label} className="min-w-0 bg-[#060d18]/90 px-3 py-2.5">
-                  <dt className="font-mono text-[9px] uppercase leading-4 tracking-[0.12em] text-dim">
+                <div key={item.label} className="min-w-0 bg-navy/90 px-3 py-2.5">
+                  <dt className="font-mono text-[11px] uppercase leading-4 tracking-[0.12em] text-dim">
                     {item.label}
                   </dt>
                   <dd className="mt-1 break-words font-mono text-[12px] leading-5 tabular-nums text-frost">
@@ -374,9 +374,9 @@ function GuidedExperimentCard({
         </div>
       </div>
 
-      <div className="mt-5 grid gap-3 border-t border-line/60 pt-4 lg:grid-cols-2">
-        <details className="group rounded-xl border border-line/70 bg-abyss/30 px-4 py-3">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md text-xs font-medium text-mist transition-colors hover:text-frost">
+      <div className="mt-5 grid grid-cols-1 gap-3 border-t border-line/60 pt-4 lg:grid-cols-2">
+        <details className="group surface-inset px-4 py-3">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-xs font-medium text-mist transition-colors hover:text-frost">
             Reveal expected observations and physics
             <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
           </summary>
@@ -391,8 +391,8 @@ function GuidedExperimentCard({
           </p>
         </details>
 
-        <details className="group rounded-xl border border-line/70 bg-abyss/30 px-4 py-3">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md text-xs font-medium text-mist transition-colors hover:text-frost">
+        <details className="group surface-inset px-4 py-3">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-xs font-medium text-mist transition-colors hover:text-frost">
             Check your results and interpretation
             <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
           </summary>
@@ -433,9 +433,9 @@ export function GuidedExperiments({
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-line/80 bg-panel/60 p-4 sm:p-5">
+      <div className="surface-card p-4 sm:p-5">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-signal">
             Choose an experiment
           </p>
           <p className="text-[11px] leading-5 text-dim">
@@ -465,7 +465,7 @@ export function GuidedExperiments({
               >
                 <span
                   className={cn(
-                    "font-mono text-[10px] leading-5",
+                    "font-mono text-[11px] leading-5",
                     selected ? "text-signal" : "text-dim",
                   )}
                 >

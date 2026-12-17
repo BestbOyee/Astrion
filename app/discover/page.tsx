@@ -31,10 +31,10 @@ const READING_NOTES = [
 export default function DiscoverPage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
               Explore
               <span className="px-2 text-dim" aria-hidden="true">
                 /
@@ -42,7 +42,7 @@ export default function DiscoverPage() {
               <span className="text-mist">Mission profiles</span>
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
+              <h1 className="page-title">
                 Real missions and public datasets
               </h1>
               <Badge tone="signal">
@@ -53,7 +53,7 @@ export default function DiscoverPage() {
                 Curated and sourced
               </Badge>
             </div>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
+            <p className="page-lede">
               Compare published orbital parameters for eight real missions with
               values from the ASTRION circular model. Then follow curated links
               to public NASA datasets and archives for deeper study.
@@ -71,15 +71,15 @@ export default function DiscoverPage() {
           </div>
         </header>
 
-        <details className="group mb-8 rounded-2xl border border-line/80 bg-panel/60">
+        <details className="group mb-8 surface-card">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-frost transition-colors hover:bg-white/[0.025] sm:px-6">
             How to read these profiles
             <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
           </summary>
-          <div className="grid gap-4 border-t border-line/60 p-4 sm:grid-cols-3 sm:p-5">
+          <div className="grid grid-cols-1 gap-4 border-t border-line/60 p-4 sm:grid-cols-3 sm:p-5">
             {READING_NOTES.map((note) => (
               <section key={note.label} aria-label={note.label}>
-                <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal">
+                <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal">
                   {note.label}
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-mist">{note.body}</p>
@@ -92,7 +92,7 @@ export default function DiscoverPage() {
           aria-labelledby="missions-heading"
           className="scroll-mt-24"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
             01 / Mission profiles
           </p>
           <h2
@@ -115,7 +115,7 @@ export default function DiscoverPage() {
           aria-labelledby="datasets-heading"
           className="mt-12 scroll-mt-24 border-t border-line/60 pt-10 sm:mt-14"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
             02 / Public datasets
           </p>
           <h2
@@ -131,14 +131,14 @@ export default function DiscoverPage() {
             and current availability.
           </p>
 
-          <ul className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {PUBLIC_DATASETS.map((dataset) => (
               <li key={dataset.id} className="min-w-0">
                 <article
                   aria-labelledby={`dataset-${dataset.id}`}
-                  className="flex h-full flex-col rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6"
+                  className="flex h-full flex-col surface-card p-5 sm:p-6"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                     {dataset.provider}
                   </p>
                   <h3
@@ -153,13 +153,13 @@ export default function DiscoverPage() {
 
                   <dl className="mt-4 space-y-3 border-t border-line/60 pt-4 text-xs leading-5">
                     <div>
-                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                         Where to start
                       </dt>
                       <dd className="mt-1 text-mist">{dataset.entryPoint}</dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                         Access
                       </dt>
                       <dd className="mt-1 text-dim">{dataset.accessNote}</dd>
@@ -188,9 +188,9 @@ export default function DiscoverPage() {
           aria-labelledby="limits-heading"
           className="mt-12 scroll-mt-24 border-t border-line/60 pt-10 sm:mt-14"
         >
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 03 / Limits and next steps
               </p>
               <h2
@@ -230,9 +230,9 @@ export default function DiscoverPage() {
 
             <aside
               aria-label="Related tools"
-              className="rounded-2xl border border-line/80 bg-panel/70 p-5 lg:h-fit"
+              className="surface-card p-5 lg:h-fit"
             >
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
                 Use the model yourself
               </p>
               <div className="mt-4 flex flex-col gap-2.5">

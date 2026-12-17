@@ -42,19 +42,19 @@ export function LessonSceneShell({
   const canUse3D = webglSupported === true && !failed;
 
   return (
-    <div className="mt-5 overflow-hidden rounded-xl border border-line/80 bg-abyss/60">
+    <div className="mt-5 overflow-hidden surface-inset">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 px-3.5 py-2.5 sm:px-4">
         <div className="flex items-center gap-2.5">
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 rounded-full bg-signal"
           />
-          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-mist">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-mist">
             3D view · {playing ? "running" : "paused"}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="mr-1 font-mono text-[10px] tabular-nums text-dim">
+          <span className="mr-1 font-mono text-[11px] tabular-nums text-dim">
             T+ {formatElapsed(elapsedSeconds)}
           </span>
           <Button
@@ -91,7 +91,7 @@ export function LessonSceneShell({
           <WebGLBoundary
             onError={() => setFailed(true)}
             fallback={
-              <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-mist">
+              <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[11px] uppercase tracking-[0.12em] text-mist">
                 Switching to the 2D view…
               </div>
             }
@@ -101,7 +101,7 @@ export function LessonSceneShell({
         ) : (
           <div className="absolute inset-0 flex items-center justify-center px-6 text-center">
             {webglSupported === null ? (
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mist">
                 Preparing 3D view…
               </p>
             ) : (
@@ -113,7 +113,7 @@ export function LessonSceneShell({
         )}
 
         {canUse3D ? (
-          <p className="pointer-events-none absolute inset-x-0 bottom-0 px-3 py-2.5 text-center font-mono text-[9px] uppercase tracking-[0.14em] text-dim sm:text-[10px]">
+          <p className="pointer-events-none absolute inset-x-0 bottom-0 px-3 py-2.5 text-center font-mono text-[11px] tracking-[0.02em] text-dim">
             <span className="hidden sm:inline">
               Drag or arrow keys rotate · Scroll, pinch, or +/− zoom
             </span>

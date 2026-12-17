@@ -93,15 +93,15 @@ export function SavedInvestigations({
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
       <section
         aria-labelledby={`${uid}-save-heading`}
-        className="rounded-2xl border border-line/80 bg-panel/70"
+        className="surface-card"
       >
         <div className="border-b border-line/60 px-5 py-4 sm:px-6">
           <h3
             id={`${uid}-save-heading`}
-            className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim"
+            className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim"
           >
             Save current setup
           </h3>
@@ -127,7 +127,7 @@ export function SavedInvestigations({
               maxLength={SAVED_INVESTIGATION_LIMITS.maxTitleLength}
               placeholder={defaultTitle}
               onChange={(event) => setTitle(event.currentTarget.value)}
-              className="mt-2 h-10 w-full rounded-md border border-line-strong bg-abyss px-3 text-sm text-frost placeholder:text-dim/80 transition-colors hover:border-signal/45"
+              className="field-control mt-2 h-10 px-3"
             />
           </div>
 
@@ -145,7 +145,7 @@ export function SavedInvestigations({
               maxLength={SAVED_INVESTIGATION_LIMITS.maxNoteLength}
               placeholder="What did you change, and what did you find?"
               onChange={(event) => setNote(event.currentTarget.value)}
-              className="mt-2 w-full resize-y rounded-md border border-line-strong bg-abyss px-3 py-2.5 text-sm leading-6 text-frost placeholder:text-dim/80 transition-colors hover:border-signal/45"
+              className="field-control mt-2 resize-y px-3 py-2.5 leading-6"
             />
             <p className="mt-1.5 text-[11px] leading-5 text-dim">
               {note.length} / {SAVED_INVESTIGATION_LIMITS.maxNoteLength}{" "}
@@ -157,7 +157,7 @@ export function SavedInvestigations({
             <Button type="submit" size="sm">
               Save current setup
             </Button>
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
               {investigations.length} / {SAVED_INVESTIGATION_LIMITS.maxEntries}{" "}
               saved
             </span>
@@ -173,12 +173,12 @@ export function SavedInvestigations({
 
       <section
         aria-labelledby={`${uid}-list-heading`}
-        className="overflow-hidden rounded-2xl border border-line/80 bg-panel/70"
+        className="overflow-hidden surface-card"
       >
         <div className="border-b border-line/60 px-5 py-4 sm:px-6">
           <h3
             id={`${uid}-list-heading`}
-            className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim"
+            className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim"
           >
             Saved in this browser
           </h3>
@@ -220,7 +220,7 @@ export function SavedInvestigations({
                   <p className="text-sm font-medium leading-6 text-frost">
                     {saved.title}
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-dim">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-dim">
                     {formatSavedDate(saved.savedAt)}
                   </p>
                   <SavedSummary saved={saved} />
@@ -246,7 +246,7 @@ export function SavedInvestigations({
                     size="sm"
                     onClick={() => handleDelete(saved)}
                     aria-label={`Delete saved investigation: ${saved.title}`}
-                    className="text-solar hover:bg-solar/[0.08] hover:text-solar"
+                    className="text-danger hover:bg-danger/[0.08] hover:text-danger"
                   >
                     Delete
                   </Button>

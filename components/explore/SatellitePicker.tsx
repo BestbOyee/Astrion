@@ -22,7 +22,7 @@ export function SatellitePicker({
 }: SatellitePickerProps) {
   return (
     <fieldset className="mt-4">
-      <legend className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
+      <legend className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
         Satellites in view · {satellites.length}
       </legend>
       <div className="mt-2.5 flex flex-wrap gap-2">
@@ -56,7 +56,7 @@ export function SatellitePicker({
                 >
                   {satellite.name}
                 </span>
-                <span className="font-mono text-[10px] tabular-nums text-dim">
+                <span className="font-mono text-[11px] tabular-nums text-dim">
                   {formatNumber(satellite.orbit.altitudeKm, 0)} km ·{" "}
                   {formatFixed(satellite.orbit.inclinationDeg, 1)}°
                 </span>

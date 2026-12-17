@@ -65,13 +65,13 @@ export function OrbitParameterPanel({
   return (
     <section
       aria-labelledby={`${uid}-parameters-title`}
-      className="h-fit rounded-2xl border border-line/80 bg-panel/70"
+      className="h-fit surface-card"
     >
       <div className="border-b border-line/60 px-5 py-4 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <h2
             id={`${uid}-parameters-title`}
-            className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim"
+            className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim"
           >
             Parameters
           </h2>
@@ -91,7 +91,7 @@ export function OrbitParameterPanel({
 
       <div className="space-y-5 px-5 py-5 sm:px-6">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
             Example scenarios
           </p>
           <div className="mt-2.5 grid grid-cols-3 gap-2">
@@ -106,10 +106,10 @@ export function OrbitParameterPanel({
                 <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-frost">
                   {preset.shortLabel}
                 </span>
-                <span className="mt-1 block font-mono text-[10px] leading-4 text-mist">
+                <span className="mt-1 block font-mono text-[11px] leading-4 text-mist">
                   {presetAltitude(preset)}
                 </span>
-                <span className="block font-mono text-[10px] leading-4 text-dim">
+                <span className="block font-mono text-[11px] leading-4 text-dim">
                   {presetInclination(preset)}
                 </span>
               </button>
@@ -149,7 +149,7 @@ export function OrbitParameterPanel({
                   >
                     {limit.label}
                   </label>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                     {limit.unit === "°" ? "deg" : limit.unit}
                   </span>
                 </div>
@@ -173,7 +173,7 @@ export function OrbitParameterPanel({
                         isAltitude ? sliderPositionToAltitude(raw) : raw,
                       );
                     }}
-                    className="h-1.5 min-w-0 flex-1 cursor-pointer accent-[#63d2ee]"
+                    className="range-control min-w-0 flex-1"
                   />
                   <input
                     id={inputId}
@@ -189,19 +189,14 @@ export function OrbitParameterPanel({
                     onChange={(event) =>
                       onFieldTextChange(field, event.currentTarget.value)
                     }
-                    className={cn(
-                      "h-9 w-[5.75rem] rounded-md border bg-abyss px-2 text-right font-mono text-[13px] tabular-nums text-frost transition-colors hover:border-signal/45",
-                      error
-                        ? "border-solar/70"
-                        : "border-line-strong",
-                    )}
+                    className="field-control h-9 w-[5.75rem] px-2 text-right font-mono text-[13px] tabular-nums"
                   />
                 </div>
 
                 {error ? (
                   <p
                     id={errorId}
-                    className="mt-1.5 text-xs leading-5 text-solar"
+                    className="mt-1.5 text-xs leading-5 text-danger"
                   >
                     {error}
                   </p>
@@ -212,7 +207,7 @@ export function OrbitParameterPanel({
         </div>
 
         {hasErrors ? (
-          <p className="rounded-lg border border-solar/25 bg-solar/[0.045] px-3 py-2.5 text-[11px] leading-5 text-mist">
+          <p className="rounded-lg border border-warning/25 bg-warning/[0.045] px-3 py-2.5 text-[11px] leading-5 text-mist">
             Some inputs are invalid. The preview, readouts, and graphs keep the
             last valid values until every field is valid again.
           </p>

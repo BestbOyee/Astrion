@@ -83,7 +83,7 @@ export const PRIMARY_SECTIONS: readonly PrimarySection[] = [
       {
         label: "Guided experiments",
         href: "/experiment/orbital-mechanics#lab-experiments-heading",
-        description: "Four short guided experiments",
+        description: "Five short guided experiments",
       },
     ],
   },

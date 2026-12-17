@@ -87,9 +87,9 @@ const META_PILLS = [
 export default function EllipticalOrbitsLessonPage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <header className="max-w-3xl">
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
             Learn
             <span className="px-2 text-dim" aria-hidden="true">
               /
@@ -99,7 +99,7 @@ export default function EllipticalOrbitsLessonPage() {
             </span>
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
+            <h1 className="page-title">
               {ELLIPTICAL_ORBIT_LESSON.title}
             </h1>
             <Badge tone="signal">
@@ -110,14 +110,14 @@ export default function EllipticalOrbitsLessonPage() {
               Interactive lesson
             </Badge>
           </div>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
+          <p className="page-lede">
             {ELLIPTICAL_ORBIT_LESSON.summary}
           </p>
           <ul aria-label="Lesson details" className="mt-5 flex flex-wrap gap-2">
             {META_PILLS.map((pill) => (
               <li
                 key={pill}
-                className="rounded-full border border-line-strong px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim"
+                className="rounded-full border border-line-strong px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-dim"
               >
                 {pill}
               </li>
@@ -125,10 +125,10 @@ export default function EllipticalOrbitsLessonPage() {
           </ul>
         </header>
 
-        <div className="mt-9 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-10 xl:gap-14">
+        <div className="mt-9 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-10 xl:gap-14">
           <article className="min-w-0 space-y-10">
             <section aria-labelledby="shape-heading" className="scroll-mt-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 01 / The shape
               </p>
               <h2
@@ -157,7 +157,7 @@ export default function EllipticalOrbitsLessonPage() {
                 </p>
               </div>
 
-              <div className="mt-5 space-y-2 rounded-xl border border-line/80 bg-panel/70 p-4 font-mono text-[13px] leading-6 text-frost sm:p-5">
+              <div className="mt-5 space-y-2 surface-card p-4 font-mono text-[13px] leading-6 text-frost sm:p-5">
                 <p>r_p = R⊕ + h_p,  r_a = R⊕ + h_a</p>
                 <p>a = (r_p + r_a) / 2,  e = (r_a − r_p) / (r_a + r_p)</p>
                 <p>r_p = a(1 − e),  r_a = a(1 + e)</p>
@@ -178,7 +178,7 @@ export default function EllipticalOrbitsLessonPage() {
             </section>
 
             <section aria-labelledby="try-heading" className="scroll-mt-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 02 / Explore the model
               </p>
               <h2
@@ -203,7 +203,7 @@ export default function EllipticalOrbitsLessonPage() {
               aria-labelledby="energy-heading"
               className="scroll-mt-24"
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 03 / Energy and speed
               </p>
               <h2
@@ -231,7 +231,7 @@ export default function EllipticalOrbitsLessonPage() {
                 </p>
               </div>
 
-              <div className="mt-5 space-y-2 rounded-xl border border-line/80 bg-panel/70 p-4 font-mono text-[13px] leading-6 text-frost sm:p-5">
+              <div className="mt-5 space-y-2 surface-card p-4 font-mono text-[13px] leading-6 text-frost sm:p-5">
                 <p>v = √(μ (2 / r − 1 / a))</p>
                 <p>ε = v² / 2 − μ / r = −μ / (2a)</p>
                 <p>T = 2π √(a³ / μ)</p>
@@ -256,7 +256,7 @@ export default function EllipticalOrbitsLessonPage() {
                 the same 420 km perigee.
               </p>
 
-              <div className="mt-5 overflow-x-auto rounded-2xl border border-line/80 bg-panel/60">
+              <div className="mt-5 overflow-x-auto surface-card">
                 <table className="w-full border-collapse text-left text-[13px] sm:text-sm">
                   <caption className="sr-only">
                     Calculated values for a circular orbit at 420 kilometres
@@ -267,13 +267,13 @@ export default function EllipticalOrbitsLessonPage() {
                     <tr>
                       <th
                         scope="col"
-                        className="w-[34%] px-3 py-3.5 align-bottom font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-dim sm:w-auto sm:px-5 sm:tracking-[0.14em]"
+                        className="w-[34%] px-3 py-3.5 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim sm:w-auto sm:px-5 sm:tracking-[0.14em]"
                       >
                         Quantity
                       </th>
                       <th
                         scope="col"
-                        className="px-3 py-3.5 align-bottom font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
+                        className="px-3 py-3.5 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
                       >
                         <span className="whitespace-nowrap">Circular</span>
                         <span className="mt-1 block font-sans text-[11px] normal-case tracking-normal text-mist">
@@ -282,7 +282,7 @@ export default function EllipticalOrbitsLessonPage() {
                       </th>
                       <th
                         scope="col"
-                        className="px-3 py-3.5 align-bottom font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
+                        className="px-3 py-3.5 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
                       >
                         <span className="whitespace-nowrap">Ellipse</span>
                         <span className="mt-1 block font-sans text-[11px] normal-case tracking-normal text-mist">
@@ -321,7 +321,7 @@ export default function EllipticalOrbitsLessonPage() {
             </section>
 
             <section aria-labelledby="check-heading" className="scroll-mt-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 04 / Knowledge check
               </p>
               <h2
@@ -344,7 +344,7 @@ export default function EllipticalOrbitsLessonPage() {
             </section>
 
             <section aria-labelledby="next-heading" className="scroll-mt-24">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 05 / Continue
               </p>
               <h2

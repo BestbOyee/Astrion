@@ -5,17 +5,14 @@ export function MissionSection() {
   return (
     <section
       aria-labelledby="mission-heading"
-      className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-14"
+      className="section-shell"
     >
       <div className="flex flex-col gap-4 border-t border-line/60 pt-8 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
         <div className="max-w-2xl">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
             Why {BRAND.name}
           </p>
-          <h2
-            id="mission-heading"
-            className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-frost"
-          >
+          <h2 id="mission-heading" className="section-title mt-3">
             Free, open, and honest about the model.
           </h2>
         </div>

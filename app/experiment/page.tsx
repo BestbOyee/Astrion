@@ -31,20 +31,20 @@ export default function ExperimentPage({
 }) {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
               Experiment
               <span className="px-2 text-dim" aria-hidden="true">
                 /
               </span>
               <span className="text-mist">Circular orbit lab</span>
             </p>
-            <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
+            <h1 className="mt-4 page-title">
               Circular orbit lab
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
+            <p className="page-lede">
               Change altitude, inclination, and RAAN. The model recalculates
               period, speed, and path from the same documented equations used
               in Explore.
@@ -70,7 +70,7 @@ export default function ExperimentPage({
           fallback={
             <p
               role="status"
-              className="rounded-2xl border border-line/80 bg-panel/60 p-5 text-sm text-mist"
+              className="surface-card p-5 text-sm text-mist"
             >
               Loading the lab parameters…
             </p>
@@ -79,7 +79,7 @@ export default function ExperimentPage({
           <ExperimentLabWithTransfer searchParams={searchParams} />
         </Suspense>
 
-        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-line/80 bg-panel/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+        <div className="mt-8 flex flex-col gap-4 surface-card p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
           <p className="max-w-2xl text-sm leading-6 text-mist">
             <span className="font-medium text-frost">Need elliptical orbits?</span>{" "}
             Change eccentricity, central body, and transfer plans in the full

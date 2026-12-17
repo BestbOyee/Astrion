@@ -35,21 +35,23 @@ import {
   type BoundOrbit,
 } from "@/modules/orbital-mechanics";
 
-const AXIS_TICK = { fill: "#a8b8cb", fontSize: 11 } as const;
-const AXIS_LABEL = { fill: "#a8b8cb", fontSize: 11 } as const;
-const AXIS_LINE = { stroke: "#2b425d" } as const;
-const GRID_STROKE = "#1a2a3f";
+import { DESIGN_TOKENS } from "@/lib/designTokens";
+const AXIS_FONT = "var(--font-geist-mono), ui-monospace, monospace";
+const AXIS_TICK = { fill: DESIGN_TOKENS.textMuted, fontSize: 11, fontFamily: AXIS_FONT } as const;
+const AXIS_LABEL = { fill: DESIGN_TOKENS.textMuted, fontSize: 11, fontFamily: AXIS_FONT } as const;
+const AXIS_LINE = { stroke: DESIGN_TOKENS.borderStrong } as const;
+const GRID_STROKE = DESIGN_TOKENS.border;
 const TOOLTIP_PROPS = {
-  cursor: { stroke: "#2b425d", strokeDasharray: "3 3" },
+  cursor: { stroke: DESIGN_TOKENS.borderStrong, strokeDasharray: "3 3" },
   contentStyle: {
-    backgroundColor: "#0a1422",
-    border: "1px solid #2b425d",
+    backgroundColor: DESIGN_TOKENS.panel,
+    border: `1px solid ${DESIGN_TOKENS.borderStrong}`,
     borderRadius: 8,
     fontSize: 12,
-    color: "#e9f1fa",
+    color: DESIGN_TOKENS.text,
   },
-  labelStyle: { color: "#a8b8cb", fontSize: 11 },
-  itemStyle: { color: "#e9f1fa", fontSize: 12 },
+  labelStyle: { color: DESIGN_TOKENS.textMuted, fontSize: 11 },
+  itemStyle: { color: DESIGN_TOKENS.text, fontSize: 12 },
 } as const;
 
 function paddedDomain(values: readonly number[]): [number, number] {
@@ -274,7 +276,7 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <ChartCard
           title="Orbital velocity through one orbit"
           description={`Instantaneous speed from Kepler propagation through one complete orbit around ${body.name}. Mean anomaly advances evenly with time from periapsis (0°/360°) to apoapsis (180°).`}
@@ -287,7 +289,7 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
             />
           }
         >
-          <ChartLegend color="#8ce2f7">
+          <ChartLegend color={DESIGN_TOKENS.accentStrong}>
             Current orbit speed; green dot = periapsis, gold dot = apoapsis
           </ChartLegend>
           <ResponsiveContainer width="100%" height={250}>
@@ -339,26 +341,26 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
                 type="monotone"
                 dataKey="speedKms"
                 name="Speed"
-                stroke="#8ce2f7"
+                stroke={DESIGN_TOKENS.accentStrong}
                 strokeWidth={2}
                 dot={false}
-                activeDot={{ r: 4, fill: "#e9f1fa", stroke: "#8ce2f7", strokeWidth: 2 }}
+                activeDot={{ r: 4, fill: DESIGN_TOKENS.text, stroke: DESIGN_TOKENS.accentStrong, strokeWidth: 2 }}
                 isAnimationActive={false}
               />
               <ReferenceDot
                 x={0}
                 y={periapsisSpeedKms}
                 r={4.5}
-                fill="#65d3a6"
-                stroke="#04070d"
+                fill={DESIGN_TOKENS.success}
+                stroke={DESIGN_TOKENS.background}
                 strokeWidth={1.5}
               />
               <ReferenceDot
                 x={180}
                 y={apoapsisSpeedKms}
                 r={4.5}
-                fill="#dfb264"
-                stroke="#04070d"
+                fill={DESIGN_TOKENS.warning}
+                stroke={DESIGN_TOKENS.background}
                 strokeWidth={1.5}
               />
             </LineChart>
@@ -377,7 +379,7 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
             />
           }
         >
-          <ChartLegend color="#63d2ee">
+          <ChartLegend color={DESIGN_TOKENS.accent}>
             Circular reference curve; dot = circular orbit at your periapsis altitude
           </ChartLegend>
           <ResponsiveContainer width="100%" height={250}>
@@ -428,18 +430,18 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
                 type="monotone"
                 dataKey="periodMinutes"
                 name="Circular period"
-                stroke="#63d2ee"
+                stroke={DESIGN_TOKENS.accent}
                 strokeWidth={2}
                 dot={false}
-                activeDot={{ r: 4, fill: "#e9f1fa", stroke: "#63d2ee", strokeWidth: 2 }}
+                activeDot={{ r: 4, fill: DESIGN_TOKENS.text, stroke: DESIGN_TOKENS.accent, strokeWidth: 2 }}
                 isAnimationActive={false}
               />
               <ReferenceDot
                 x={periapsisAltitudeKm}
                 y={circularPeriodMinutes}
                 r={5}
-                fill="#e9f1fa"
-                stroke="#63d2ee"
+                fill={DESIGN_TOKENS.text}
+                stroke={DESIGN_TOKENS.accent}
                 strokeWidth={2}
               />
             </LineChart>
@@ -447,7 +449,7 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
         </ChartCard>
       </div>
 
-      <details className="group rounded-2xl border border-line/80 bg-panel/45">
+      <details className="surface-inset">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-xs font-medium text-mist transition-colors hover:bg-white/[0.025] hover:text-frost sm:px-5">
           <span>
             More graphs
@@ -457,7 +459,7 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
           </span>
           <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
         </summary>
-        <div className="grid gap-5 border-t border-line/60 p-4 sm:p-5 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 border-t border-line/60 p-4 sm:p-5 xl:grid-cols-2">
           <ChartCard
             title="Circular velocity vs altitude"
             description={`Circular orbital speed v = √(μ/r) around ${body.name} at each altitude. The ring marks your current periapsis speed at ${formatNumber(periapsisAltitudeKm, 0)} km.`}
@@ -470,7 +472,7 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
               />
             }
           >
-            <ChartLegend color="#63d2ee">
+            <ChartLegend color={DESIGN_TOKENS.accent}>
               Circular reference curve; dot = your periapsis speed
             </ChartLegend>
             <ResponsiveContainer width="100%" height={250}>
@@ -521,18 +523,18 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
                   type="monotone"
                   dataKey="speedKms"
                   name="Circular speed"
-                  stroke="#63d2ee"
+                  stroke={DESIGN_TOKENS.accent}
                   strokeWidth={2}
                   dot={false}
-                  activeDot={{ r: 4, fill: "#e9f1fa", stroke: "#63d2ee", strokeWidth: 2 }}
+                  activeDot={{ r: 4, fill: DESIGN_TOKENS.text, stroke: DESIGN_TOKENS.accent, strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
                 <ReferenceDot
                   x={periapsisAltitudeKm}
                   y={periapsisSpeedKms}
                   r={5}
-                  fill="#e9f1fa"
-                  stroke="#63d2ee"
+                  fill={DESIGN_TOKENS.text}
+                  stroke={DESIGN_TOKENS.accent}
                   strokeWidth={2}
                 />
               </LineChart>
@@ -551,7 +553,7 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
               />
             }
           >
-            <ChartLegend color="#dfb264">
+            <ChartLegend color={DESIGN_TOKENS.warning}>
               Inverse-square gravity curve; dot = force at periapsis
             </ChartLegend>
             <ResponsiveContainer width="100%" height={250}>
@@ -608,18 +610,18 @@ export function LabCharts({ orbit, params }: LabChartsProps) {
                   type="monotone"
                   dataKey="forceKn"
                   name="Gravitational force"
-                  stroke="#dfb264"
+                  stroke={DESIGN_TOKENS.warning}
                   strokeWidth={2}
                   dot={false}
-                  activeDot={{ r: 4, fill: "#e9f1fa", stroke: "#dfb264", strokeWidth: 2 }}
+                  activeDot={{ r: 4, fill: DESIGN_TOKENS.text, stroke: DESIGN_TOKENS.warning, strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
                 <ReferenceDot
                   x={periapsisRadiusKm}
                   y={forceAtPeriapsisKn}
                   r={5}
-                  fill="#e9f1fa"
-                  stroke="#dfb264"
+                  fill={DESIGN_TOKENS.text}
+                  stroke={DESIGN_TOKENS.warning}
                   strokeWidth={2}
                 />
               </LineChart>

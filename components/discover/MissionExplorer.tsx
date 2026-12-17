@@ -83,7 +83,7 @@ function formatPeriodShort(periodSeconds: number): string {
 }
 
 const SELECT_CLASSES =
-  "h-10 w-full rounded-md border border-line-strong bg-abyss px-3 font-mono text-[12px] text-frost outline-none transition-colors focus-visible:border-signal focus-visible:ring-2 focus-visible:ring-signal/30";
+  "field-control h-10 px-3 font-mono text-[12px]";
 
 /**
  * Interactive filtered view of the curated mission profiles. Filters and sort
@@ -131,8 +131,8 @@ export function MissionExplorer() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-line/80 bg-panel/70 p-4 sm:p-5">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
+      <div className="surface-card p-4 sm:p-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
           <div>
             <label
               htmlFor={`${uid}-regime`}
@@ -233,7 +233,7 @@ export function MissionExplorer() {
 
       <div id={`${uid}-results`} className="space-y-5">
         {filteredRows.length === 0 ? (
-          <div className="rounded-2xl border border-line/80 bg-panel/60 p-6 text-center">
+          <div className="surface-card p-6 text-center">
             <p className="text-sm font-medium text-frost">
               No mission profiles match this combination.
             </p>
@@ -244,7 +244,7 @@ export function MissionExplorer() {
           </div>
         ) : (
           <>
-            <ul className="grid gap-5 lg:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               {filteredRows.map((row) => {
                 const { mission } = row;
                 const cardHeadingId = `${uid}-mission-${mission.id}`;
@@ -256,7 +256,7 @@ export function MissionExplorer() {
                     <article
                       id={`mission-${mission.id}`}
                       aria-labelledby={cardHeadingId}
-                      className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6"
+                      className="flex h-full scroll-mt-24 flex-col surface-card p-5 sm:p-6"
                     >
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
                         <Badge
@@ -294,7 +294,7 @@ export function MissionExplorer() {
 
                       <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line/70 bg-line/60 sm:grid-cols-3">
                         <div className="min-w-0 bg-abyss/70 px-3 py-2.5">
-                          <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-dim">
+                          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                             Published altitude
                           </dt>
                           <dd className="mt-1 font-mono text-[13px] tabular-nums text-frost">
@@ -302,7 +302,7 @@ export function MissionExplorer() {
                           </dd>
                         </div>
                         <div className="min-w-0 bg-abyss/70 px-3 py-2.5">
-                          <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-dim">
+                          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                             Published inclination
                           </dt>
                           <dd className="mt-1 font-mono text-[13px] tabular-nums text-frost">
@@ -310,7 +310,7 @@ export function MissionExplorer() {
                           </dd>
                         </div>
                         <div className="min-w-0 bg-abyss/70 px-3 py-2.5">
-                          <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-dim">
+                          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                             Calculated period
                           </dt>
                           <dd className="mt-1 font-mono text-[13px] leading-5 tabular-nums text-frost">
@@ -318,7 +318,7 @@ export function MissionExplorer() {
                           </dd>
                         </div>
                         <div className="min-w-0 bg-abyss/70 px-3 py-2.5">
-                          <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-dim">
+                          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                             Calculated speed
                           </dt>
                           <dd className="mt-1 font-mono text-[13px] tabular-nums text-frost">
@@ -326,7 +326,7 @@ export function MissionExplorer() {
                           </dd>
                         </div>
                         <div className="min-w-0 bg-abyss/70 px-3 py-2.5">
-                          <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-dim">
+                          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                             Orbits per day
                           </dt>
                           <dd className="mt-1 font-mono text-[13px] tabular-nums text-frost">
@@ -334,7 +334,7 @@ export function MissionExplorer() {
                           </dd>
                         </div>
                         <div className="min-w-0 bg-abyss/70 px-3 py-2.5">
-                          <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-dim">
+                          <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                             Peak latitude
                           </dt>
                           <dd className="mt-1 font-mono text-[13px] tabular-nums text-frost">
@@ -360,7 +360,7 @@ export function MissionExplorer() {
 
                       {circularTransfer ? (
                         <div className="mt-4 rounded-xl border border-signal/20 bg-signal/[0.04] p-3.5">
-                          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-signal">
+                          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                             Why experiment next
                           </p>
                           <p className="mt-1.5 text-xs leading-5 text-mist">
@@ -373,14 +373,14 @@ export function MissionExplorer() {
                           <div className="mt-2.5 flex flex-wrap gap-2">
                             <Link
                               href={missionCircularLabHref(mission.id)}
-                              className="inline-flex h-8 items-center rounded-md border border-signal/35 bg-signal/[0.08] px-2.5 text-[11px] font-medium text-signal transition-colors hover:border-signal/60 hover:bg-signal/[0.14] hover:text-signal-strong"
+                              className="inline-flex h-8 items-center rounded-lg border border-signal/35 bg-signal/[0.08] px-2.5 text-[11px] font-medium text-signal transition-colors hover:border-signal/60 hover:bg-signal/[0.14] hover:text-signal-strong"
                             >
                               Try in circular lab →
                             </Link>
                             {labTransfer ? (
                               <Link
                                 href={missionOrbitalLabHref(mission.id)}
-                                className="inline-flex h-8 items-center rounded-md border border-line-strong bg-white/[0.03] px-2.5 text-[11px] font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+                                className="inline-flex h-8 items-center rounded-lg border border-line-strong bg-white/[0.03] px-2.5 text-[11px] font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
                               >
                                 Try in orbital mechanics lab →
                               </Link>
@@ -397,7 +397,7 @@ export function MissionExplorer() {
                       ) : null}
 
                       <div className="mt-auto pt-4">
-                        <p className="border-t border-line/60 pt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
+                        <p className="border-t border-line/60 pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                           {mission.sources.length === 1 ? "Source" : "Sources"}
                         </p>
                         <ul className="mt-2 space-y-1.5">
@@ -428,7 +428,7 @@ export function MissionExplorer() {
               })}
             </ul>
 
-            <div className="overflow-hidden rounded-2xl border border-line/80 bg-panel/60">
+            <div className="overflow-hidden surface-card">
               <div className="border-b border-line/60 px-4 py-4 sm:px-5">
                 <h3 className="text-base font-semibold tracking-[-0.015em] text-frost">
                   Quick comparison
@@ -450,31 +450,31 @@ export function MissionExplorer() {
                     <tr>
                       <th
                         scope="col"
-                        className="px-1 py-3 align-bottom font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[10px] sm:tracking-[0.14em]"
+                        className="px-1 py-3 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
                       >
                         Mission
                       </th>
                       <th
                         scope="col"
-                        className="px-1 py-3 align-bottom font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[10px] sm:tracking-[0.14em]"
+                        className="px-1 py-3 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
                       >
                         Published orbit
                       </th>
                       <th
                         scope="col"
-                        className="px-1 py-3 align-bottom font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[10px] sm:tracking-[0.14em]"
+                        className="px-1 py-3 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
                       >
                         Period
                       </th>
                       <th
                         scope="col"
-                        className="px-1 py-3 align-bottom font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[10px] sm:tracking-[0.14em]"
+                        className="px-1 py-3 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
                       >
                         Speed
                       </th>
                       <th
                         scope="col"
-                        className="px-1 py-3 align-bottom font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[10px] sm:tracking-[0.14em]"
+                        className="px-1 py-3 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-dim sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
                       >
                         Peak latitude
                       </th>
@@ -492,7 +492,7 @@ export function MissionExplorer() {
                             <span className="block text-[12px] font-medium leading-5 text-frost sm:text-[13px]">
                               {mission.name}
                             </span>
-                            <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.08em] text-dim sm:text-[10px]">
+                            <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.08em] text-dim sm:text-[11px]">
                               {mission.regime} · {mission.purpose}
                             </span>
                           </th>

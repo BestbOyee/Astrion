@@ -110,10 +110,10 @@ export function EllipseExperiment() {
         </p>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[380px_minmax(0,1fr)] xl:gap-6">
-        <div className="min-w-0 rounded-2xl border border-line/80 bg-panel/70 p-5 sm:p-6">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[380px_minmax(0,1fr)] xl:gap-6">
+        <div className="min-w-0 surface-card p-5 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim">
+            <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
               Your ellipse
             </h3>
             <span className="font-mono text-[11px] tabular-nums text-signal">
@@ -144,11 +144,11 @@ export function EllipseExperiment() {
               onChange={(event) =>
                 setApogeeAltitudeKm(Number(event.currentTarget.value))
               }
-              className="mt-3 h-1.5 w-full cursor-pointer accent-[#63d2ee]"
+              className="range-control mt-3 w-full"
             />
             <div
               aria-hidden="true"
-              className="mt-1.5 flex justify-between font-mono text-[10px] text-dim"
+              className="mt-1.5 flex justify-between font-mono text-[11px] text-dim"
             >
               <span>{formatNumber(MIN_APOGEE_ALTITUDE_KM, 0)} km circular</span>
               <span>{formatNumber(MAX_APOGEE_ALTITUDE_KM, 0)} km</span>
@@ -163,7 +163,7 @@ export function EllipseExperiment() {
 
           <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line/70 bg-line/60">
             <div className="bg-abyss/70 px-4 py-3.5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Eccentricity
               </dt>
               <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -171,7 +171,7 @@ export function EllipseExperiment() {
               </dd>
             </div>
             <div className="bg-abyss/70 px-4 py-3.5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Semi-major axis
               </dt>
               <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -179,7 +179,7 @@ export function EllipseExperiment() {
               </dd>
             </div>
             <div className="bg-abyss/70 px-4 py-3.5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Orbital period
               </dt>
               <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -187,7 +187,7 @@ export function EllipseExperiment() {
               </dd>
             </div>
             <div className="bg-abyss/70 px-4 py-3.5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                 Specific energy
               </dt>
               <dd className="mt-1.5 font-mono text-[15px] tabular-nums text-frost">
@@ -197,7 +197,7 @@ export function EllipseExperiment() {
           </dl>
 
           <div className="mt-5 rounded-xl border border-signal/25 bg-signal/[0.04] px-4 py-4">
-            <h4 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-dim">
+            <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim">
               Ideal two-burn plan
             </h4>
             <dl className="mt-3 space-y-2 text-sm">
@@ -228,7 +228,7 @@ export function EllipseExperiment() {
           </div>
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-line/80 bg-panel/60 p-4 sm:p-5">
+        <div className="min-w-0 surface-card p-4 sm:p-5">
           <div className="overflow-hidden rounded-xl border border-line/70">
             <EllipticalOrbitSchematic orbit={orbit} title={schematicTitle} />
           </div>
@@ -257,7 +257,7 @@ export function EllipseExperiment() {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-line/80 bg-panel/60">
+      <div className="overflow-x-auto surface-card">
         <table className="w-full border-collapse text-left text-[13px] sm:text-sm">
           <caption className="sr-only">
             Comparison of the circular reference orbit at 420 kilometres with
@@ -267,13 +267,13 @@ export function EllipseExperiment() {
             <tr>
               <th
                 scope="col"
-                className="w-[34%] px-3 py-3.5 align-bottom font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
+                className="w-[34%] px-3 py-3.5 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
               >
                 Quantity
               </th>
               <th
                 scope="col"
-                className="px-3 py-3.5 align-bottom font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
+                className="px-3 py-3.5 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
               >
                 Circular reference
                 <span className="mt-1 block font-sans text-[11px] normal-case tracking-normal text-mist">
@@ -282,7 +282,7 @@ export function EllipseExperiment() {
               </th>
               <th
                 scope="col"
-                className="px-3 py-3.5 align-bottom font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
+                className="px-3 py-3.5 align-bottom font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim sm:px-5 sm:tracking-[0.14em]"
               >
                 Current orbit
                 <span className="mt-1 block font-sans text-[11px] normal-case tracking-normal text-mist">

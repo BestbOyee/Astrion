@@ -20,8 +20,8 @@ export function LearningPath({ currentLessonId }: LearningPathProps) {
       aria-label="Learning path"
       className="scroll-mt-24 lg:sticky lg:top-24 lg:h-fit"
     >
-      <div className="rounded-2xl border border-line/80 bg-panel/70 p-5">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim">
+      <div className="surface-card p-5">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
           Learning path
         </p>
         <h2 className="mt-2 text-base font-medium tracking-[-0.01em] text-frost">
@@ -46,7 +46,7 @@ export function LearningPath({ currentLessonId }: LearningPathProps) {
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] text-dim">
+                  <span className="font-mono text-[11px] text-dim">
                     {item.index}
                   </span>
                   {isCurrent ? (
@@ -92,8 +92,8 @@ export function LearningPath({ currentLessonId }: LearningPathProps) {
         </p>
       </div>
 
-      <div className="mt-4 rounded-xl border border-line/70 bg-abyss/50 p-4">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-dim">
+      <div className="mt-4 surface-inset p-4">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim">
           Try it next
         </p>
         <ul className="mt-2.5 space-y-2">

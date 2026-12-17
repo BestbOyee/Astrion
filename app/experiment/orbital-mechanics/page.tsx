@@ -30,10 +30,10 @@ export default function OrbitalMechanicsLabPage({
 }) {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-10 lg:py-12">
+      <div className="page-shell">
         <header className="mb-6 flex flex-col gap-5 lg:mb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
               <Link
                 href="/experiment"
                 className="transition-colors hover:text-signal-strong"
@@ -45,10 +45,10 @@ export default function OrbitalMechanicsLabPage({
               </span>
               <span className="text-mist">Orbital mechanics lab</span>
             </p>
-            <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl lg:text-[2.7rem]">
+            <h1 className="mt-4 page-title">
               Orbital mechanics lab
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
+            <p className="page-lede">
               Change altitude, velocity, eccentricity, or the central body.
               Watch the orbit, calculated results, and graphs update together.
               Each value comes from the same validated SI two-body engine.
@@ -80,7 +80,7 @@ export default function OrbitalMechanicsLabPage({
           fallback={
             <p
               role="status"
-              className="rounded-2xl border border-line/80 bg-panel/60 p-5 text-sm text-mist"
+              className="surface-card p-5 text-sm text-mist"
             >
               Loading the lab…
             </p>

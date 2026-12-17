@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 export default function AerospaceSearchPage() {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <div className="page-shell">
         <header className="mb-7 max-w-3xl">
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-signal">
             <Link href="/aerospace" className="transition-colors hover:text-signal-strong">
               Explore / Aerospace
             </Link>
@@ -25,12 +25,12 @@ export default function AerospaceSearchPage() {
             <span className="text-mist">Search</span>
           </p>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
-            <h1 className="text-3xl font-semibold tracking-[-0.035em] text-frost sm:text-4xl">
+            <h1 className="page-title">
               Unified aerospace search
             </h1>
             <Badge tone="neutral">All records cross-linked</Badge>
           </div>
-          <p className="mt-4 text-base leading-7 text-mist">
+          <p className="page-lede">
             Search objects, missions, engineering components, satellite profiles and organizations.
             Use suggestions, category tabs and filters to narrow results, then open a profile to
             follow its mission, component and organization links.
@@ -39,7 +39,7 @@ export default function AerospaceSearchPage() {
 
         <Suspense
           fallback={
-            <div className="rounded-xl border border-line/80 bg-panel/60 p-6 text-sm text-mist">
+            <div className="surface-card p-6 text-sm text-mist">
               Loading aerospace search…
             </div>
           }

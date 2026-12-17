@@ -27,7 +27,7 @@ export function HeroOrbitVisual() {
     });
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line/80 bg-[#050b14]/90 shadow-[0_32px_80px_-44px_rgba(0,12,28,0.95)]">
+    <div className="surface-card overflow-hidden bg-navy/90">
       <div className="flex items-center justify-between gap-3 border-b border-line/60 px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2.5">
           <span
@@ -37,17 +37,17 @@ export function HeroOrbitVisual() {
               playing ? "bg-signal" : "bg-dim",
             )}
           />
-          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-mist">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mist">
             {playing ? "Model running" : "Model paused"}
           </span>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
           LEO · 51.6°
         </span>
       </div>
 
       <div className="relative px-2 pb-1 pt-8 sm:px-4 sm:pb-2 sm:pt-7">
-        <p className="pointer-events-none absolute left-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[0.16em] text-dim sm:left-7 sm:top-5">
+        <p className="pointer-events-none absolute left-4 top-4 z-10 font-mono text-[11px] tracking-[0.02em] text-dim sm:left-7 sm:top-5">
           Schematic · orbit spacing enlarged
         </p>
         <OrbitalSchematic
@@ -60,7 +60,7 @@ export function HeroOrbitVisual() {
       <div className="flex flex-col gap-3 border-t border-line/60 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <dl className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[11px]">
           <div className="flex items-baseline gap-2">
-            <dt className="text-[10px] uppercase tracking-[0.16em] text-dim">
+            <dt className="text-[11px] uppercase tracking-[0.12em] text-dim">
               Sim time
             </dt>
             <dd className="tabular-nums text-frost">
@@ -68,7 +68,7 @@ export function HeroOrbitVisual() {
             </dd>
           </div>
           <div className="flex items-baseline gap-2">
-            <dt className="text-[10px] uppercase tracking-[0.16em] text-dim">
+            <dt className="text-[11px] uppercase tracking-[0.12em] text-dim">
               Orbit
             </dt>
             <dd className="tabular-nums text-frost">
@@ -76,7 +76,7 @@ export function HeroOrbitVisual() {
             </dd>
           </div>
           <div className="hidden items-baseline gap-2 min-[420px]:flex">
-            <dt className="text-[10px] uppercase tracking-[0.16em] text-dim">
+            <dt className="text-[11px] uppercase tracking-[0.12em] text-dim">
               Rate
             </dt>
             <dd className="tabular-nums text-frost">{timeScale}×</dd>

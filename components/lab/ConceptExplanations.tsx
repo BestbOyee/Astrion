@@ -4,11 +4,11 @@ import { ChevronDownIcon } from "@/components/ui/Icons";
 /** Collapsible physics background for the orbital lab. */
 export function ConceptExplanations() {
   return (
-    <div className="grid gap-3 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       {CONCEPT_EXPLANATIONS.map((concept) => (
         <details
           key={concept.id}
-          className="group h-fit rounded-2xl border border-line/80 bg-panel/60"
+          className="group h-fit surface-card"
         >
           <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/[0.025] sm:px-6">
             <span>

@@ -49,7 +49,7 @@ const SORT_OPTIONS: readonly { value: SearchSort; label: string }[] = [
 const QUICK_QUERIES = ["Perseverance", "Starship", "X-59", "International Space Station", "Falcon 9", "Saturn V"];
 
 const SELECT_CLASSES =
-  "h-10 w-full rounded-md border border-line-strong bg-[#070d18] px-2.5 text-xs text-frost outline-none transition-colors focus:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
+  "field-control h-10 px-2.5 text-xs";
 
 const PAGE_SIZE = 24;
 
@@ -203,7 +203,7 @@ export function AerospaceSearch({
 
   return (
     <div className="space-y-6">
-      <div ref={containerRef} className="rounded-xl border border-line/80 bg-panel/70 p-4 sm:p-5">
+      <div ref={containerRef} className="surface-card p-4 sm:p-5">
         <form
           role="search"
           onSubmit={(event) => {
@@ -216,7 +216,7 @@ export function AerospaceSearch({
             Search the aerospace database
           </label>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-            <div className="relative min-w-0 flex-1">
+            <div className="relative min-w-0 sm:flex-1">
               <input
                 id="aerospace-search-input"
                 type="search"
@@ -238,8 +238,8 @@ export function AerospaceSearch({
                   if (query.trim().length >= 2) setShowSuggestions(true);
                 }}
                 onKeyDown={handleKeyDown}
-                placeholder="Try Perseverance, Starship, JWST, Falcon 9, NASA…"
-                className="h-11 w-full rounded-md border border-line-strong bg-[#070d18] px-3.5 pr-10 text-sm text-frost placeholder:text-dim/80 outline-none transition-colors focus:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                placeholder="Try Perseverance, Starship, JWST…"
+                className="field-control h-11 w-full px-3.5 pr-10"
               />
               {query ? (
                 <button
@@ -260,7 +260,7 @@ export function AerospaceSearch({
                   id="aerospace-search-suggestions"
                   role="listbox"
                   aria-label="Search suggestions"
-                  className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-80 overflow-auto rounded-lg border border-line-strong bg-[#080f1c] p-1.5 shadow-2xl shadow-black/50"
+                  className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-80 overflow-auto rounded-lg border border-line-strong bg-navy p-1.5 shadow-2xl shadow-black/50"
                 >
                   {suggestions.map((suggestion, index) => (
                     <li
@@ -273,7 +273,7 @@ export function AerospaceSearch({
                         type="button"
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={() => chooseSuggestion(suggestion)}
-                        className={`flex w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left transition-colors ${
+                        className={`flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors ${
                           index === activeSuggestion
                             ? "bg-signal/[0.12] text-frost"
                             : "text-mist hover:bg-white/[0.04] hover:text-frost"
@@ -285,7 +285,7 @@ export function AerospaceSearch({
                             {suggestion.kindLabel} · {suggestion.categoryLabel}
                           </span>
                         </span>
-                        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
+                        <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                           {suggestion.kindLabel}
                         </span>
                       </button>
@@ -301,7 +301,7 @@ export function AerospaceSearch({
         </form>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">Try</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Try</span>
           {QUICK_QUERIES.map((item) => (
             <button
               key={item}
@@ -325,18 +325,14 @@ export function AerospaceSearch({
                 type="button"
                 onClick={() => chooseKind(option)}
                 aria-pressed={kind === option}
-                className={`rounded-md border px-3 py-1.5 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
-                  kind === option
-                    ? "border-signal/60 bg-signal/[0.12] text-signal-strong"
-                    : "border-line bg-white/[0.02] text-mist hover:border-line-strong hover:text-frost"
-                }`}
+                className="filter-chip"
               >
                 {getKindLabel(option)}
               </button>
             ))}
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <label className="block">
               <span className="mb-1 block text-[11px] font-medium text-mist">Category</span>
               <select
@@ -414,14 +410,14 @@ export function AerospaceSearch({
               <span>
                 Advanced filters
                 {advancedActiveCount > 0 ? (
-                  <span className="ml-2 rounded-full border border-signal/30 bg-signal/[0.08] px-2 py-0.5 font-mono text-[10px] text-signal">
+                  <span className="ml-2 rounded-full border border-signal/30 bg-signal/[0.08] px-2 py-0.5 font-mono text-[11px] text-signal">
                     {advancedActiveCount} active
                   </span>
                 ) : null}
               </span>
-              <span className="font-mono text-[10px] text-dim">manufacturer · operator · country</span>
+              <span className="font-mono text-[11px] text-dim">manufacturer · operator · country</span>
             </summary>
-            <div className="grid gap-3 border-t border-line/70 p-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 border-t border-line/70 p-3 sm:grid-cols-2 lg:grid-cols-4">
               <label className="block">
                 <span className="mb-1 block text-[11px] font-medium text-mist">Manufacturer</span>
                 <select
@@ -511,7 +507,7 @@ export function AerospaceSearch({
       </div>
 
       {results.length === 0 ? (
-        <div className="rounded-xl border border-line/80 bg-panel/60 px-5 py-10 text-center">
+        <div className="surface-card px-5 py-10 text-center">
           <p className="text-base font-medium text-frost">No matching records</p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-mist">
             Try a broader query, choose another content type, or reset the filters. Historical and
@@ -523,12 +519,12 @@ export function AerospaceSearch({
         </div>
       ) : (
         <>
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {visibleResults.map((entry) => (
               <li key={entry.id}>
                 <Link
                   href={entry.href}
-                  className="group flex h-full flex-col rounded-xl border border-line/80 bg-panel/70 p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
+                  className="group flex h-full flex-col surface-card p-4 transition-colors hover:border-signal/45 hover:bg-panel-raised/70"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-start gap-2.5">
@@ -536,7 +532,7 @@ export function AerospaceSearch({
                         <CategoryGlyph kind={glyphKind(entry)} />
                       </span>
                       <div className="min-w-0">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-dim">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.13em] text-dim">
                           {entry.kindLabel} · {entry.categoryLabel}
                         </p>
                         <h2 className="mt-1 text-[15px] font-medium leading-5 tracking-[-0.01em] text-frost transition-colors group-hover:text-signal-strong">

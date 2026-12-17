@@ -76,7 +76,7 @@ function ParameterField({
         <label htmlFor={id} className="text-sm font-medium text-frost">
           {label}
         </label>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
           {unit}
         </span>
       </div>
@@ -110,14 +110,14 @@ function ParameterField({
           onChange={(event) => onTextChange(event.currentTarget.value)}
           onBlur={onBlur}
           className={cn(
-            "h-10 w-[5.75rem] rounded-md border bg-abyss px-2 text-right font-mono text-[13px] tabular-nums text-frost transition-colors hover:border-signal/45 sm:h-9",
-            error ? "border-solar/70" : "border-line-strong",
+            "field-control h-10 w-[5.75rem] px-2 text-right font-mono text-[13px] tabular-nums sm:h-9",
+            error ? "border-danger" : "",
           )}
         />
       </div>
 
       {error ? (
-        <p id={errorId} className="mt-1.5 text-xs leading-5 text-solar">
+        <p id={errorId} className="mt-1.5 text-xs leading-5 text-danger">
           {error}
         </p>
       ) : null}
@@ -163,7 +163,7 @@ function SpeedControl({
         <label htmlFor={inputId} className="text-sm font-medium text-frost">
           Simulation speed
         </label>
-        <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+        <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
           sim s / real s
         </span>
       </div>
@@ -215,14 +215,14 @@ function SpeedControl({
           }}
           onBlur={() => setDraft(null)}
           className={cn(
-            "h-10 w-[5.75rem] rounded-md border bg-abyss px-2 text-right font-mono text-[13px] tabular-nums text-frost transition-colors hover:border-signal/45 sm:h-9",
-            error ? "border-solar/70" : "border-line-strong",
+            "field-control h-10 w-[5.75rem] px-2 text-right font-mono text-[13px] tabular-nums sm:h-9",
+            error ? "border-danger" : "",
           )}
         />
       </div>
 
       {error ? (
-        <p id={errorId} className="mt-1.5 text-xs leading-5 text-solar">
+        <p id={errorId} className="mt-1.5 text-xs leading-5 text-danger">
           {error}
         </p>
       ) : null}
@@ -320,13 +320,13 @@ export function LabControlPanel({
   return (
     <section
       aria-labelledby={`${uid}-controls-title`}
-      className="h-fit rounded-2xl border border-line/80 bg-panel/70"
+      className="h-fit surface-card"
     >
       <div className="border-b border-line/60 px-5 py-4 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <h2
             id={`${uid}-controls-title`}
-            className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim"
+            className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim"
           >
             Parameters
           </h2>
@@ -351,7 +351,7 @@ export function LabControlPanel({
 
       <div className="space-y-6 px-5 py-5 sm:px-6">
         <fieldset>
-          <legend className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+          <legend className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
             Central body
           </legend>
           <div className="mt-2.5 grid grid-cols-3 gap-2">
@@ -378,7 +378,7 @@ export function LabControlPanel({
                   <span className="block text-[13px] font-medium">
                     {body.name}
                   </span>
-                  <span className="mt-1 block font-mono text-[10px] leading-4 text-dim">
+                  <span className="mt-1 block font-mono text-[11px] leading-4 text-dim">
                     R = {radiusText} km
                   </span>
                 </button>
@@ -394,7 +394,7 @@ export function LabControlPanel({
         </fieldset>
 
         <div className="space-y-5 border-t border-line/60 pt-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
             Orbit
           </p>
 
@@ -478,7 +478,7 @@ export function LabControlPanel({
         </div>
 
         <details className="group border-t border-line/60 pt-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md text-sm font-medium text-mist transition-colors hover:text-frost">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-sm font-medium text-mist transition-colors hover:text-frost">
             Advanced: semi-major axis
             <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
           </summary>
@@ -512,13 +512,13 @@ export function LabControlPanel({
         </details>
 
         <details className="group border-t border-line/60 pt-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md text-sm font-medium text-mist transition-colors hover:text-frost">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-sm font-medium text-mist transition-colors hover:text-frost">
             Advanced: mass, simulation speed, and view options
             <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
           </summary>
           <div className="mt-4 space-y-5">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                 Spacecraft
               </p>
               <div className="mt-4">
@@ -547,7 +547,7 @@ export function LabControlPanel({
             </div>
 
             <div className="border-t border-line/60 pt-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                 Simulation
               </p>
               <div className="mt-4">
@@ -559,7 +559,7 @@ export function LabControlPanel({
             </div>
 
             <fieldset className="border-t border-line/60 pt-5">
-              <legend className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+              <legend className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
                 Visualization
               </legend>
               <div className="mt-2 space-y-2.5">
@@ -581,7 +581,7 @@ export function LabControlPanel({
                         onChange={(event) =>
                           onViewSettingChange(toggle.key, event.currentTarget.checked)
                         }
-                        className="mt-0.5 h-4 w-4 shrink-0 accent-[#63d2ee]"
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-signal"
                       />
                       <span>
                         <span
@@ -607,7 +607,7 @@ export function LabControlPanel({
         </details>
 
         {hasErrors ? (
-          <p className="rounded-lg border border-solar/25 bg-solar/[0.045] px-3 py-2.5 text-[11px] leading-5 text-mist">
+          <p className="rounded-lg border border-warning/25 bg-warning/[0.045] px-3 py-2.5 text-[11px] leading-5 text-mist">
             Some entries are invalid. The visualization and results keep the
             last valid orbit until every field is valid again.
           </p>

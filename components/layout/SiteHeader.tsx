@@ -58,7 +58,7 @@ export function SiteHeader() {
                 href={section.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-16 items-center text-sm transition-colors",
+                  "relative flex h-16 items-center text-sm font-medium transition-colors duration-150",
                   active ? "text-frost" : "text-mist hover:text-frost",
                 )}
               >
@@ -66,7 +66,7 @@ export function SiteHeader() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-x-0 bottom-0 h-px",
+                    "absolute inset-x-0 bottom-0 h-0.5 rounded-full transition-colors duration-150",
                     active ? "bg-signal" : "bg-transparent",
                   )}
                 />
@@ -75,15 +75,15 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <p className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-dim xl:flex">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ok" />
+        <p className="hidden items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-mist xl:flex">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-success" />
           No account needed
         </p>
 
         <button
           ref={menuButtonRef}
           type="button"
-          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-frost transition-colors hover:bg-white/[0.05] lg:hidden"
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-frost transition-colors hover:bg-white/[0.05] lg:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -96,7 +96,7 @@ export function SiteHeader() {
       {menuOpen ? (
         <div
           id="mobile-navigation"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-abyss shadow-[0_30px_60px_rgba(0,0,0,0.55)] lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-navy/95 shadow-[0_30px_60px_rgba(0,0,0,0.55)] backdrop-blur-md lg:hidden"
         >
           <nav
             aria-label="Mobile primary"
@@ -120,7 +120,7 @@ export function SiteHeader() {
                       )}
                     >
                       <span className="flex items-baseline gap-3">
-                        <span className="font-mono text-[10px] text-dim">
+                        <span className="font-mono text-[11px] text-dim">
                           {section.index}
                         </span>
                         <span className="text-base font-medium">
@@ -138,7 +138,7 @@ export function SiteHeader() {
                           <Link
                             href={tool.href}
                             onClick={closeMenu}
-                            className="flex min-h-10 items-center rounded-md px-3 py-2 text-[13px] text-mist transition-colors hover:bg-white/[0.04] hover:text-frost"
+                            className="flex min-h-10 items-center rounded-lg px-3 py-2 text-[13px] text-mist transition-colors hover:bg-white/[0.04] hover:text-frost"
                           >
                             {tool.label}
                           </Link>

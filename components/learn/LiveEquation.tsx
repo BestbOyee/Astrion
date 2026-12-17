@@ -27,12 +27,12 @@ export function LiveEquation({
   return (
     <div
       className={cn(
-        "rounded-xl border border-line/70 bg-abyss/60 px-3.5 py-3",
+        "surface-inset px-3.5 py-3",
         className,
       )}
     >
       {label ? (
-        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
           {label}
         </p>
       ) : null}

@@ -5,6 +5,7 @@ import {
 } from "@/modules/orbits";
 import { cn } from "@/lib/cn";
 
+import { DESIGN_TOKENS } from "@/lib/designTokens";
 /**
  * Presentational 2D schematic of a bound elliptical orbit in its own plane.
  * Earth sits at one focus, perigee lies on the right, and apogee on the left.
@@ -78,12 +79,12 @@ export function EllipticalOrbitSchematic({
         </clipPath>
       </defs>
 
-      <rect width={VIEW_WIDTH} height={VIEW_HEIGHT} fill="#04070d" />
+      <rect width={VIEW_WIDTH} height={VIEW_HEIGHT} fill={DESIGN_TOKENS.background} />
 
       <g
         aria-hidden="true"
         className="hidden sm:block"
-        fill="#8194ab"
+        fill={DESIGN_TOKENS.textSubtle}
         fontSize={10}
         letterSpacing="1.4"
         fontFamily="var(--font-geist-mono), ui-monospace, monospace"
@@ -109,7 +110,7 @@ export function EllipticalOrbitSchematic({
       <path
         d={pathData}
         fill="none"
-        stroke="#63d2ee"
+        stroke={DESIGN_TOKENS.accent}
         strokeOpacity={0.82}
         strokeWidth={2}
         strokeLinejoin="round"
@@ -165,16 +166,16 @@ export function EllipticalOrbitSchematic({
         cx={perigeeX}
         cy={centerY}
         r={4}
-        fill="#63d2ee"
-        stroke="#04070d"
+        fill={DESIGN_TOKENS.accent}
+        stroke={DESIGN_TOKENS.background}
         strokeWidth={1.4}
       />
       <circle
         cx={apogeeX}
         cy={centerY}
         r={4}
-        fill="#dfb264"
-        stroke="#04070d"
+        fill={DESIGN_TOKENS.warning}
+        stroke={DESIGN_TOKENS.background}
         strokeWidth={1.4}
       />
       <g
@@ -196,7 +197,7 @@ export function EllipticalOrbitSchematic({
       <g
         aria-hidden="true"
         className="hidden sm:block"
-        fill="#8194ab"
+        fill={DESIGN_TOKENS.textSubtle}
         fontSize={10}
         letterSpacing="1.2"
         textAnchor="middle"

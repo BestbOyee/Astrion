@@ -7,6 +7,7 @@ import {
 import { projectOrbitPosition } from "@/lib/orbitalProjection";
 import { cn } from "@/lib/cn";
 
+import { DESIGN_TOKENS } from "@/lib/designTokens";
 /**
  * Presentational 2D orbit schematic shared by the homepage preview and the
  * Explore fallback. The satellite position is supplied by the caller from the
@@ -68,8 +69,8 @@ export function OrbitalSchematic({
   satellites,
   className,
 }: OrbitalSchematicProps) {
-  const markerColor = color ?? "#8ce2f7";
-  const orbitColor = color ?? "#63d2ee";
+  const markerColor = color ?? DESIGN_TOKENS.accentStrong;
+  const orbitColor = color ?? DESIGN_TOKENS.accent;
   const companions = satellites ?? [];
   const rawId = useId();
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
@@ -121,8 +122,8 @@ export function OrbitalSchematic({
           <stop offset="100%" stopColor="#3898d4" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${uid}-marker`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#8ce2f7" stopOpacity="0.34" />
-          <stop offset="100%" stopColor="#63d2ee" stopOpacity="0" />
+          <stop offset="0%" stopColor={DESIGN_TOKENS.accentStrong} stopOpacity="0.34" />
+          <stop offset="100%" stopColor={DESIGN_TOKENS.accent} stopOpacity="0" />
         </radialGradient>
         <clipPath id={`${uid}-clip`}>
           <circle cx={CENTER_X} cy={CENTER_Y} r={EARTH_RADIUS_PX} />
