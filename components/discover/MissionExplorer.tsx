@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import {
   MISSION_PROFILES,
@@ -19,6 +20,12 @@ import { formatFixed, formatNumber } from "@/lib/format";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import {
+  getCircularMissionTransfer,
+  getLabMissionTransfer,
+  missionCircularLabHref,
+  missionOrbitalLabHref,
+} from "@/lib/missionTransfer";
 
 interface MissionRow {
   mission: MissionProfile;
@@ -241,6 +248,8 @@ export function MissionExplorer() {
               {filteredRows.map((row) => {
                 const { mission } = row;
                 const cardHeadingId = `${uid}-mission-${mission.id}`;
+                const circularTransfer = getCircularMissionTransfer(mission.id);
+                const labTransfer = getLabMissionTransfer(mission.id);
 
                 return (
                   <li key={mission.id} className="min-w-0">
@@ -348,6 +357,44 @@ export function MissionExplorer() {
                           <span className="text-dim">{mission.modelNote}</span>
                         </p>
                       </div>
+
+                      {circularTransfer ? (
+                        <div className="mt-4 rounded-xl border border-signal/20 bg-signal/[0.04] p-3.5">
+                          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-signal">
+                            Why experiment next
+                          </p>
+                          <p className="mt-1.5 text-xs leading-5 text-mist">
+                            Load this profile&apos;s published altitude
+                            {circularTransfer ? " and inclination" : ""} into a
+                            lab. The lab recalculates period, speed, and geometry,
+                            so you can test what the circular approximation
+                            changes.
+                          </p>
+                          <div className="mt-2.5 flex flex-wrap gap-2">
+                            <Link
+                              href={missionCircularLabHref(mission.id)}
+                              className="inline-flex h-8 items-center rounded-md border border-signal/35 bg-signal/[0.08] px-2.5 text-[11px] font-medium text-signal transition-colors hover:border-signal/60 hover:bg-signal/[0.14] hover:text-signal-strong"
+                            >
+                              Try in circular lab →
+                            </Link>
+                            {labTransfer ? (
+                              <Link
+                                href={missionOrbitalLabHref(mission.id)}
+                                className="inline-flex h-8 items-center rounded-md border border-line-strong bg-white/[0.03] px-2.5 text-[11px] font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+                              >
+                                Try in orbital mechanics lab →
+                              </Link>
+                            ) : null}
+                          </div>
+                          {!labTransfer ? (
+                            <p className="mt-2 text-[11px] leading-5 text-dim">
+                              This altitude is above the orbital mechanics
+                              lab&apos;s Earth range, so only the circular lab can
+                              load it without clamping.
+                            </p>
+                          ) : null}
+                        </div>
+                      ) : null}
 
                       <div className="mt-auto pt-4">
                         <p className="border-t border-line/60 pt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-dim">

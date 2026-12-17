@@ -72,7 +72,7 @@ export function ExploreExperience() {
   const activeSatellite = getExploreSatellite(selectedId);
   const referenceSelected = selectedId === REFERENCE_MISSION.id;
 
-  // The shared clock drives every satellite. Live readouts for the active
+  // The shared clock drives every satellite. Simulated readouts for the active
   // satellite come from the same elapsed simulation time as the 3D scene.
   const activeTelemetry = useMemo(() => {
     const elapsedSeconds = telemetry.elapsedSeconds;
@@ -326,7 +326,7 @@ export function ExploreExperience() {
                 <span className="font-medium text-frost">
                   You are using the 2D schematic.
                 </span>{" "}
-                It shows the same calculated orbit and live satellite position
+                It shows the same calculated orbit and simulated satellite position
                 as the 3D view. Use the view button above the card to return to
                 3D.
               </p>
@@ -343,7 +343,7 @@ export function ExploreExperience() {
                 <span className="font-medium text-frost">
                   3D view unavailable on this device.
                 </span>{" "}
-                The schematic shows the same calculated orbit and live
+                The schematic shows the same calculated orbit and simulated
                 satellite position. Rotation and zoom need WebGL 2. The
                 simulation controls and information panel still work.
               </p>

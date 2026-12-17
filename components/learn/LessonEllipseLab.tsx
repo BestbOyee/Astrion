@@ -289,7 +289,7 @@ export function LessonEllipseLab() {
 
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-xl border border-line/70 bg-abyss/60 px-4 py-3 font-mono text-[11px] tabular-nums text-mist">
         <span className="font-medium uppercase tracking-[0.14em] text-dim">
-          Live satellite state
+          Simulated satellite state
         </span>
         <span>
           r ={" "}
@@ -391,7 +391,7 @@ export function LessonEllipseLab() {
 
       <div className="mt-5">
         <h4 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
-          Live equations · updated by the sliders
+          Calculated equations · updated by the sliders
         </h4>
         <div className="mt-2.5 grid gap-2.5 md:grid-cols-2">
           <LiveEquation

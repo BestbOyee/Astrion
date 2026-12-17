@@ -39,7 +39,7 @@ export function FallbackOrbitView({
     }));
 
   const names = satellites.map((satellite) => satellite.name).join(", ");
-  const title = `2D schematic of ${satellites.length} satellites orbiting Earth: ${names}. Each marker follows the live position from the circular orbit model. Orbit spacing is enlarged and not to scale.`;
+  const title = `2D schematic of ${satellites.length} satellites orbiting Earth: ${names}. Each marker follows the simulated position from the circular orbit model. Orbit spacing is enlarged and not to scale.`;
 
   return (
     <div className="absolute inset-0 flex items-center justify-center px-2 pb-10 pt-14 sm:px-8 sm:pb-12 sm:pt-16">

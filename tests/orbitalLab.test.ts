@@ -472,6 +472,19 @@ describe("orbital lab charts and explanations", () => {
       "Experiment setup loaded: Load circular Earth orbit at 420 km.",
     );
 
+    const mission = describeOrbitChange(baseOrbit, DEFAULT_LAB_PARAMS, {
+      kind: "mission",
+      label: "International Space Station (ISS): published 420 km altitude",
+    });
+    expect(mission.title).toContain("420 km");
+    expect(mission.paragraphs.join(" ")).toContain(
+      "Loaded from International Space Station (ISS): published 420 km altitude",
+    );
+    expect(mission.paragraphs.join(" ")).toContain("7.661 km/s");
+    expect(mission.paragraphs.join(" ")).toContain(
+      "recalculated by the two-body model",
+    );
+
     const reset = describeOrbitChange(baseOrbit, DEFAULT_LAB_PARAMS, {
       kind: "reset",
     });

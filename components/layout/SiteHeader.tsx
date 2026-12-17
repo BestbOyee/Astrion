@@ -127,7 +127,7 @@ export function SiteHeader() {
                       </span>
                       <span className="flex items-center gap-2.5">
                         {section.status === "live" ? (
-                          <Badge tone="signal">Live</Badge>
+                          <Badge tone="signal">Available</Badge>
                         ) : (
                           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
                             Planned

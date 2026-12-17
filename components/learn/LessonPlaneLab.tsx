@@ -303,7 +303,7 @@ export function LessonPlaneLab() {
 
       <div className="mt-5">
         <h4 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
-          Live equations · updated by the sliders
+          Calculated equations · updated by the sliders
         </h4>
         <div className="mt-2.5 grid gap-2.5 lg:grid-cols-3">
           <LiveEquation

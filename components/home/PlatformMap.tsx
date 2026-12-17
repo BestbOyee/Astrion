@@ -51,7 +51,8 @@ export function PlatformMap() {
               One lab. Seven connected sections.
             </h2>
             <p className="mt-4 text-[15px] leading-7 text-mist">
-              Each section has a distinct job: explore systems, learn
+              The four-step journey above is the recommended path. Each of the
+              seven sections has a distinct job: explore systems, learn
               principles, run experiments, solve design problems, study real
               missions, connect aerospace objects and find open resources.
             </p>
@@ -59,7 +60,7 @@ export function PlatformMap() {
               {getAvailabilitySummary()}
               {hasPlannedSections
                 ? " Sections still in development are labeled clearly."
-                : " Every section is live."}
+                : " Every section is available now."}
             </p>
           </div>
 

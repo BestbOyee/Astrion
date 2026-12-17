@@ -45,11 +45,29 @@ function stateFromParams(
   };
 }
 
-function initialState(): LabState {
-  return stateFromParams(
-    { ...DEFAULT_LAB_PARAMS },
-    { kind: "initial" },
+export interface OrbitalLabInitialState {
+  params: LabParams;
+  change?: LabChange;
+}
+
+function normalizeLabParams(params: LabParams): LabParams {
+  return withSpacecraftMassKg(
+    withEccentricity(
+      withAltitudeKm(withBodyId(params, params.bodyId), params.periapsisAltitudeKm),
+      params.eccentricity,
+    ),
+    params.spacecraftMassKg,
   );
+}
+
+function initialState(initial?: OrbitalLabInitialState): LabState {
+  if (!initial) {
+    return stateFromParams(
+      { ...DEFAULT_LAB_PARAMS },
+      { kind: "initial" },
+    );
+  }
+  return stateFromParams(normalizeLabParams(initial.params), initial.change ?? { kind: "initial" });
 }
 
 export interface OrbitalLabController {
@@ -77,8 +95,10 @@ export interface OrbitalLabController {
  * replacing the current orbit. Synchronized fields (semi-major axis and
  * periapsis speed) are rebuilt from the engine whenever a control changes.
  */
-export function useOrbitalLab(): OrbitalLabController {
-  const [state, setState] = useState<LabState>(initialState);
+export function useOrbitalLab(
+  initial?: OrbitalLabInitialState,
+): OrbitalLabController {
+  const [state, setState] = useState<LabState>(() => initialState(initial));
 
   const orbit = useMemo(() => deriveLabOrbit(state.params), [state.params]);
   const errors = useMemo(
@@ -173,16 +193,9 @@ export function useOrbitalLab(): OrbitalLabController {
   }, []);
 
   const applyExperimentSetup = useCallback((setup: LabParams, label: string) => {
-    const normalized = withSpacecraftMassKg(
-      withEccentricity(
-        withAltitudeKm(withBodyId(setup, setup.bodyId), setup.periapsisAltitudeKm),
-        setup.eccentricity,
-      ),
-      setup.spacecraftMassKg,
-    );
     setState(
       stateFromParams(
-        { ...setup, ...normalized },
+        normalizeLabParams(setup),
         { kind: "experiment", label },
       ),
     );

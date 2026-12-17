@@ -102,11 +102,16 @@ export function sliderPositionToAltitude(position: number): number {
  * from the text drafts, so an incomplete or out-of-range entry shows an error
  * while the calculations keep using the last valid orbit.
  */
-export function useExperimentControls() {
-  const [state, setState] = useState<ControlState>(() => ({
-    params: { ...DEFAULT_EXPERIMENT_PARAMS },
-    drafts: toDrafts(DEFAULT_EXPERIMENT_PARAMS),
-  }));
+export function useExperimentControls(initialParams?: ExperimentParams) {
+  const [state, setState] = useState<ControlState>(() => {
+    const initial = initialParams
+      ? { ...DEFAULT_EXPERIMENT_PARAMS, ...initialParams }
+      : DEFAULT_EXPERIMENT_PARAMS;
+    return {
+      params: { ...initial },
+      drafts: toDrafts(initial),
+    };
+  });
 
   const errors = useMemo(() => validateDrafts(state.drafts), [state.drafts]);
 

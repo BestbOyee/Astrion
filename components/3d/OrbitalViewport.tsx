@@ -144,7 +144,7 @@ function OrbitalViewportComponent({
       }}
       role="img"
       aria-describedby="viewport-help"
-      aria-label={`3D scene of Earth with ${satellites.length} satellites on circular low Earth model orbits: ${satelliteNames}. Live position and orbital data are available in the satellite information panel.`}
+      aria-label={`3D scene of Earth with ${satellites.length} satellites on circular low Earth model orbits: ${satelliteNames}. Simulated position and orbital data are available in the satellite information panel.`}
     >
       <SceneInvalidator
         invalidateSignal={invalidateSignal}

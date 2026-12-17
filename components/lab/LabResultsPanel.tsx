@@ -122,8 +122,8 @@ export function LabResultsPanel({ orbit, params }: LabResultsPanelProps) {
             Calculated results
           </h2>
           <p className="mt-1.5 text-xs leading-5 text-mist">
-            Live from the SI engine around {body.name}. Every readout updates
-            with each valid input.
+            Calculated by the SI engine around {body.name}. Every readout
+            updates with each valid input.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">

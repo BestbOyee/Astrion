@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import {
@@ -15,6 +16,12 @@ import {
 import { useLabClock } from "@/lib/hooks/useLabClock";
 import { formatElapsed, formatFixed, formatNumber } from "@/lib/format";
 import { describeOrbitChange } from "@/lib/orbitalLab";
+import type { BoundOrbit } from "@/modules/orbital-mechanics";
+import {
+  missionCircularLabHref,
+  missionDiscoverHref,
+  type MissionLabTransfer,
+} from "@/lib/missionTransfer";
 import { ConceptExplanations } from "./ConceptExplanations";
 import { DynamicExplanation } from "./DynamicExplanation";
 import { GuidedExperiments } from "./GuidedExperiments";
@@ -38,8 +45,75 @@ import {
  * validated parameter state, `useLabClock` manages simulation time, and the
  * components below handle visualization, results, graphs, and education.
  */
-export function OrbitalLab() {
-  const lab = useOrbitalLab();
+const TEXT_LINK =
+  "rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal";
+
+function NextStepLinks({ orbit }: { orbit: BoundOrbit }) {
+  const isCircular = orbit.classification === "circular";
+  return (
+    <section
+      aria-labelledby="lab-next-step-heading"
+      className="rounded-2xl border border-line/80 bg-panel/60 px-4 py-4 sm:px-5 sm:py-5"
+    >
+      <p
+        id="lab-next-step-heading"
+        className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim"
+      >
+        Why this next step
+      </p>
+      <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-sm leading-6 text-mist marker:text-dim">
+        <li>
+          {isCircular ? (
+            <>
+              <Link href="/learn" className={TEXT_LINK}>
+                Lesson 01: Circular orbits
+              </Link>{" "}
+              derives v = √(μ/r) and T = 2π√(r³/μ) behind the numbers above.
+            </>
+          ) : (
+            <>
+              <Link href="/learn/elliptical-orbits" className={TEXT_LINK}>
+                Lesson 03: Elliptical orbits and energy
+              </Link>{" "}
+              explains the apsides and specific energy calculated above.
+            </>
+          )}
+        </li>
+        <li>
+          <Link href="#lab-maneuvers-heading" className={TEXT_LINK}>
+            Go to the maneuver planner
+          </Link>{" "}
+          to compare Hohmann and bi-elliptic transfers from this periapsis
+          radius.
+        </li>
+        <li>
+          <Link href="/discover" className={TEXT_LINK}>
+            Open Discover
+          </Link>{" "}
+          and load a real mission&apos;s published altitude directly into the
+          labs instead of typing it again.
+        </li>
+      </ul>
+    </section>
+  );
+}
+
+export function OrbitalLab({
+  transfer = null,
+}: {
+  transfer?: MissionLabTransfer | null;
+}) {
+  const lab = useOrbitalLab(
+    transfer
+      ? {
+          params: transfer.params,
+          change: {
+            kind: "mission",
+            label: `${transfer.missionName}: published ${formatNumber(transfer.publishedAltitudeKm, 0)} km altitude`,
+          },
+        }
+      : undefined,
+  );
   const {
     orbit,
     params,
@@ -121,6 +195,93 @@ export function OrbitalLab() {
 
   return (
     <div className="space-y-10 lg:space-y-12">
+      {transfer ? (
+        <section
+          aria-labelledby="lab-transfer-heading"
+          className="rounded-2xl border border-signal/25 bg-signal/[0.055] p-4 sm:p-5"
+        >
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+            Starting from a published mission profile
+          </p>
+          <h2
+            id="lab-transfer-heading"
+            className="mt-2 text-lg font-semibold tracking-[-0.015em] text-frost"
+          >
+            {transfer.missionName}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-mist">
+            Published altitude{" "}
+            {formatNumber(transfer.publishedAltitudeKm, 0)} km sets the circular
+            periapsis altitude. Eccentricity is fixed at 0 as the profile&apos;s
+            circular approximation, Earth is the central body, and the other
+            inputs keep their lab defaults. The profile is a static snapshot;
+            every result below is calculated by the two-body model, not live
+            tracking data.
+          </p>
+          <p className="mt-2 max-w-3xl text-xs leading-5 text-dim">
+            Inclination ({formatFixed(transfer.publishedInclinationDeg, 1)}°) and
+            RAAN are not inputs to this planar lab, so they are not invented
+            here. Open the circular orbit lab to include them.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs leading-5">
+            <Link
+              href={missionDiscoverHref(transfer.missionId)}
+              className={TEXT_LINK}
+            >
+              View the published profile in Discover
+            </Link>
+            <Link
+              href={missionCircularLabHref(transfer.missionId)}
+              className={TEXT_LINK}
+            >
+              Open the circular lab with altitude and inclination
+            </Link>
+            <Link href="/learn/elliptical-orbits" className={TEXT_LINK}>
+              Why eccentricity changes period: Lesson 03
+            </Link>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-mist">
+            <span className="font-medium text-frost">Why this next step:</span>{" "}
+            raise eccentricity or periapsis speed to see how the real, nearly
+            circular orbit could be approximated by an ellipse. “Reset lab”
+            returns to the default Earth orbit.
+          </p>
+          <details className="mt-3 text-xs leading-5 text-dim">
+            <summary className="cursor-pointer rounded-sm font-medium text-mist transition-colors hover:text-frost">
+              Published value and model limit
+            </summary>
+            <p className="mt-2">{transfer.orbitNote}</p>
+            <p className="mt-1.5">{transfer.modelNote}</p>
+          </details>
+        </section>
+      ) : (
+        <section
+          aria-labelledby="lab-quick-start-heading"
+          className="rounded-2xl border border-signal/20 bg-signal/[0.045] p-4 sm:p-5"
+        >
+          <p
+            id="lab-quick-start-heading"
+            className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal"
+          >
+            Start here
+          </p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-mist">
+            Change <span className="font-medium text-frost">Periapsis altitude</span>{" "}
+            or <span className="font-medium text-frost">Eccentricity</span> in the
+            Parameters panel, then read the calculated results and explanation
+            below the viewport. For a guided path, open the{" "}
+            <a href="#lab-experiments-heading" className={TEXT_LINK}>
+              four guided experiments
+            </a>{" "}
+            or read{" "}
+            <Link href="/learn/elliptical-orbits" className={TEXT_LINK}>
+              Lesson 03
+            </Link>{" "}
+            first.
+          </p>
+        </section>
+      )}
+
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
         <div className="contents xl:col-start-1 xl:row-start-1 xl:block xl:min-w-0 xl:space-y-5">
           <div className="order-1 min-w-0">
@@ -209,8 +370,9 @@ export function OrbitalLab() {
             <LabResultsPanel orbit={orbit} params={params} />
           </div>
 
-          <div className="order-4 min-w-0">
+          <div className="order-4 min-w-0 space-y-5">
             <DynamicExplanation explanation={explanation} />
+            <NextStepLinks orbit={orbit} />
           </div>
         </div>
 
@@ -279,9 +441,9 @@ export function OrbitalLab() {
             What the equations look like
           </h2>
           <p className="mt-3 text-sm leading-6 text-mist">
-            Four live graphs computed by the same engine that drives the
-            viewport and results panel. Each graph has a sample data table for
-            keyboard and screen-reader readers.
+            Four graphs calculated by the same engine that drives the viewport
+            and results panel. Each graph has a sample data table for keyboard
+            and screen-reader readers.
           </p>
         </div>
 
@@ -302,7 +464,7 @@ export function OrbitalLab() {
           </h2>
           <p className="mt-3 text-sm leading-6 text-mist">
             Each experiment has a question, starting conditions, a control
-            synchronized with the main lab, and live calculated readouts. The
+            synchronized with the main lab, and calculated readouts. The
             expected relationship and interpretation stay collapsed so you can
             predict and explain the result first.
           </p>

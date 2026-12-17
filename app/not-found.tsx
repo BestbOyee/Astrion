@@ -13,7 +13,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-5 max-w-lg text-base leading-7 text-mist">
           The page you requested is not part of the platform. Return home or
-          continue to the live Earth orbit viewport.
+          continue to the interactive Earth orbit viewport.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/explore" className={buttonClasses()}>

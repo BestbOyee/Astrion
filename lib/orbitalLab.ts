@@ -71,6 +71,7 @@ export type LabChangeKind =
   | "body"
   | "mass"
   | "experiment"
+  | "mission"
   | "reset";
 
 export interface LabChange {
@@ -577,7 +578,7 @@ export function describeCurrentOrbit(orbit: BoundOrbit): string {
   const circularSpeed = circularOrbitSpeedMps(orbit.bodyId, orbit.periapsisRadiusM);
 
   if (orbit.classification === "circular") {
-    return `Around ${body.name} at a ${formatKm(periapsisAltitude)} altitude, the orbit is circular: the radius stays at ${formatKm(periapsisRadius)} from the centre, the speed stays at ${formatSpeed(circularSpeed)}, and one orbit takes ${formatPeriodLong(orbit.periodSeconds)}.`;
+    return `Around ${body.name} at ${formatKm(periapsisAltitude)} altitude, the orbit is circular: the radius stays at ${formatKm(periapsisRadius)} from the centre, the speed stays at ${formatSpeed(circularSpeed)}, and one orbit takes ${formatPeriodLong(orbit.periodSeconds)}.`;
   }
 
   return `Around ${body.name} with the periapsis anchored at ${formatKm(periapsisAltitude)} altitude (r_p = ${formatKm(periapsisRadius)}), e = ${formatFixed(orbit.eccentricity, 3)} gives an apoapsis altitude of ${formatKm(metresToKilometres(orbit.apoapsisAltitudeM))} (r_a = ${formatKm(metresToKilometres(orbit.apoapsisRadiusM))}). Periapsis speed is ${formatSpeed(orbit.periapsisSpeedMps)} and apoapsis speed is ${formatSpeed(orbit.apoapsisSpeedMps)}; one orbit takes ${formatPeriodLong(orbit.periodSeconds)}.`;
@@ -738,6 +739,17 @@ export function describeOrbitChange(
         paragraphs: [
           forceText,
           "In this two-body model the spacecraft is a test particle: spacecraft mass cancels from gravitational acceleration (a = μ/r²), orbital speed, period, and specific energy, so the trajectory does not change. The force readout and the Gravitational force vs distance graph scale in direct proportion to mass.",
+        ],
+      };
+    }
+
+    case "mission": {
+      const source = change.label ?? "a published mission profile";
+      return {
+        title: `Mission starting orbit → ${formatKm(periapsisAltitudeKm)}`,
+        paragraphs: [
+          describeCurrentOrbit(orbit),
+          `Loaded from ${source}: the published altitude sets the circular periapsis altitude, with e = 0 and Earth as the central body. The other inputs keep their lab defaults. The profile is a static snapshot; every value here is recalculated by the two-body model. Inclination and RAAN are not inputs to this planar lab, so use the circular orbit lab to study them.`,
         ],
       };
     }

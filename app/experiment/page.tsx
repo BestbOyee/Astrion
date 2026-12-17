@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ExperimentExperience } from "@/components/experiment/ExperimentExperience";
 import { JourneyNav } from "@/components/journey/JourneyNav";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowRightIcon } from "@/components/ui/Icons";
+import { getCircularMissionTransfer } from "@/lib/missionTransfer";
 
 export const metadata: Metadata = {
   title: "Circular orbit lab",
@@ -11,7 +13,22 @@ export const metadata: Metadata = {
     "Change altitude, inclination, and RAAN in a validated circular orbit model, explore ground tracks and preset comparisons, and raise the apogee to calculate an elliptical transfer."
 };
 
-export default function ExperimentPage() {
+async function ExperimentLabWithTransfer({
+  searchParams,
+}: {
+  searchParams: Promise<{ mission?: string | string[] }>;
+}) {
+  const query = await searchParams;
+  const missionId = Array.isArray(query.mission) ? query.mission[0] : query.mission;
+  const transfer = getCircularMissionTransfer(missionId);
+  return <ExperimentExperience transfer={transfer} />;
+}
+
+export default function ExperimentPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ mission?: string | string[] }>;
+}) {
   return (
     <div className="page-glow border-b border-line/60">
       <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
@@ -58,8 +75,8 @@ export default function ExperimentPage() {
             <p className="mt-2 text-sm leading-6 text-mist">
               Go beyond circular orbits: change altitude, velocity,
               eccentricity, semi-major axis, and central body in a coordinated
-              3D and 2D lab with Keplerian propagation, live calculated
-              results, scientific graphs, and four guided experiments.
+              3D and 2D lab with Keplerian propagation, calculated results,
+              scientific graphs, and four guided experiments.
             </p>
           </div>
           <Link
@@ -71,7 +88,18 @@ export default function ExperimentPage() {
           </Link>
         </div>
 
-        <ExperimentExperience />
+        <Suspense
+          fallback={
+            <p
+              role="status"
+              className="rounded-2xl border border-line/80 bg-panel/60 p-5 text-sm text-mist"
+            >
+              Loading the lab parameters…
+            </p>
+          }
+        >
+          <ExperimentLabWithTransfer searchParams={searchParams} />
+        </Suspense>
 
         <JourneyNav current="experiment" />
       </div>

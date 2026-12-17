@@ -28,8 +28,8 @@ export default function ExplorePage() {
             <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
               Compare the ASTRION-1 reference satellite with four real
               spacecraft on model orbits built from published data. Select any
-              satellite, rotate or zoom the Earth, and read live state from a
-              documented orbital model.
+              satellite, rotate or zoom the Earth, and read model-calculated
+              state from a documented orbital model.
             </p>
           </div>
 

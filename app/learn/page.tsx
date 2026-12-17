@@ -68,7 +68,7 @@ const META_PILLS = [
   "Introductory",
   "About 10 minutes",
   "Interactive 3D example",
-  "Live equations",
+  "Calculated equations",
   "Knowledge check",
 ] as const;
 
@@ -181,7 +181,7 @@ export default function LearnPage() {
               </h2>
               <p className="mt-3 text-[15px] leading-7 text-mist">
                 Move the altitude slider or pick a preset. The 3D Earth view,
-                the 2D schematic, and the live equations all update together.
+                the 2D schematic, and the calculated equations all update together.
                 Press Play to send the satellite around the orbit. The range
                 covers low Earth orbit, from 160 km to 2,000 km.
               </p>

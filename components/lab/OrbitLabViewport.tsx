@@ -159,7 +159,7 @@ export function OrbitLabViewport({
         v {formatFixed(currentSpeedKms, 3)} km/s · ν {formatNumber(trueAnomalyDeg, 0)}°
       </p>
       <p className="sr-only">
-        Live spacecraft state: elapsed simulation time{" "}
+        Simulated spacecraft state: elapsed simulation time{" "}
         {formatElapsed(telemetry.elapsedSeconds)}, radius{" "}
         {formatNumber(currentRadiusKm, 1)} kilometres from the body centre,
         speed {formatFixed(currentSpeedKms, 3)} kilometres per second, true

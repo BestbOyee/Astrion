@@ -5,6 +5,11 @@ import { OBJECT_BY_ID } from "@/content/aerospace";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { CategoryGlyph } from "@/components/aerospace/CategoryGlyph";
+import {
+  getLabMissionTransfer,
+  missionCircularLabHref,
+  missionOrbitalLabHref,
+} from "@/lib/missionTransfer";
 
 export const metadata: Metadata = {
   title: "Satellites — Aerospace",
@@ -53,11 +58,13 @@ export default function AerospaceSatellitesPage() {
           <span className="font-medium text-mist">Data note:</span>
           These profiles use the original circular-orbit model and static published orbit snapshots
           from the cited sources. They are not live tracking data and do not include TLE propagation.
+          Lab links copy only the displayed published values; lab outputs are recalculated by the model.
         </div>
 
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {MISSION_PROFILES.map((profile) => {
             const object = OBJECT_BY_ID.get(profile.id);
+            const labTransfer = getLabMissionTransfer(profile.id);
             return (
               <li key={profile.id}>
                 <article className="flex h-full flex-col rounded-xl border border-line/80 bg-panel/70 p-5">
@@ -85,11 +92,11 @@ export default function AerospaceSatellitesPage() {
 
                   <dl className="mt-4 grid grid-cols-2 gap-2 border-t border-line/60 pt-3 text-xs">
                     <div>
-                      <dt className="text-dim">Model altitude</dt>
+                      <dt className="text-dim">Published altitude</dt>
                       <dd className="mt-0.5 text-frost">{profile.altitudeKm} km</dd>
                     </div>
                     <div>
-                      <dt className="text-dim">Inclination</dt>
+                      <dt className="text-dim">Published inclination</dt>
                       <dd className="mt-0.5 text-frost">{profile.inclinationDeg}°</dd>
                     </div>
                     <div className="col-span-2">
@@ -99,6 +106,20 @@ export default function AerospaceSatellitesPage() {
                   </dl>
 
                   <div className="mt-auto flex flex-wrap gap-2 pt-4">
+                    <Link
+                      href={missionCircularLabHref(profile.id)}
+                      className="inline-flex h-8 items-center rounded-md border border-signal/35 bg-signal/[0.08] px-2.5 text-[11px] font-medium text-signal transition-colors hover:border-signal/60 hover:bg-signal/[0.14] hover:text-signal-strong"
+                    >
+                      Try in circular lab →
+                    </Link>
+                    {labTransfer ? (
+                      <Link
+                        href={missionOrbitalLabHref(profile.id)}
+                        className="inline-flex h-8 items-center rounded-md border border-line-strong bg-white/[0.03] px-2.5 text-[11px] font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+                      >
+                        Orbital lab →
+                      </Link>
+                    ) : null}
                     <Link
                       href={`/discover#mission-${profile.id}`}
                       className="inline-flex h-8 items-center rounded-md border border-line-strong bg-white/[0.03] px-2.5 text-[11px] font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"

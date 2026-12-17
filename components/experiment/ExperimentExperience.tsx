@@ -32,13 +32,26 @@ import {
 } from "./ExperimentCharts";
 import { EllipseExperiment } from "./EllipseExperiment";
 import { useExperimentControls } from "./useExperimentControls";
+import {
+  getLabMissionTransfer,
+  missionDiscoverHref,
+  missionOrbitalLabHref,
+  type MissionCircularTransfer,
+} from "@/lib/missionTransfer";
+
+const TEXT_LINK =
+  "rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal";
 
 /**
  * Circular orbit laboratory. Inputs, validation, and display state live here
  * and in `useExperimentControls`; all physical results come from
  * `modules/orbits`.
  */
-export function ExperimentExperience() {
+export function ExperimentExperience({
+  transfer = null,
+}: {
+  transfer?: MissionCircularTransfer | null;
+}) {
   const {
     params,
     drafts,
@@ -48,7 +61,7 @@ export function ExperimentExperience() {
     setFieldValue,
     applyPreset,
     reset,
-  } = useExperimentControls();
+  } = useExperimentControls(transfer?.params);
 
   const compareSelectId = useId();
   const [comparePresetId, setComparePresetId] = useState<string>("meo");
@@ -215,6 +228,63 @@ export function ExperimentExperience() {
 
   return (
     <div className="space-y-8 lg:space-y-10">
+      {transfer ? (
+        <section
+          aria-labelledby="experiment-transfer-heading"
+          className="rounded-2xl border border-signal/25 bg-signal/[0.055] p-4 sm:p-5"
+        >
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal">
+            Starting from a published mission profile
+          </p>
+          <h2
+            id="experiment-transfer-heading"
+            className="mt-2 text-lg font-semibold tracking-[-0.015em] text-frost"
+          >
+            {transfer.missionName}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-mist">
+            Inputs loaded from the static Discover profile: published altitude{" "}
+            {formatNumber(transfer.publishedAltitudeKm, 0)} km and published
+            inclination {formatFixed(transfer.publishedInclinationDeg, 1)}°. RAAN
+            has no published value in the profile, so it stays at the lab default{" "}
+            {formatNumber(transfer.params.raanDeg, 0)}°. Every readout below is
+            recalculated by the circular model, not live tracking data.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs leading-5">
+            <Link
+              href={missionDiscoverHref(transfer.missionId)}
+              className={TEXT_LINK}
+            >
+              View the published profile in Discover
+            </Link>
+            {getLabMissionTransfer(transfer.missionId) ? (
+              <Link
+                href={missionOrbitalLabHref(transfer.missionId)}
+                className={TEXT_LINK}
+              >
+                Try eccentricity in the orbital mechanics lab →
+              </Link>
+            ) : null}
+            <Link href="/learn/orbit-planes" className={TEXT_LINK}>
+              Why inclination sets peak latitude: Lesson 02
+            </Link>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-mist">
+            <span className="font-medium text-frost">Why this next step:</span>{" "}
+            change altitude or inclination in Parameters and watch the calculated
+            period, speed, and peak latitude respond. “Reset to reference”
+            returns the lab to the ASTRION-1 defaults.
+          </p>
+          <details className="mt-3 text-xs leading-5 text-dim">
+            <summary className="cursor-pointer rounded-sm font-medium text-mist transition-colors hover:text-frost">
+              Published value and model limit
+            </summary>
+            <p className="mt-2">{transfer.orbitNote}</p>
+            <p className="mt-1.5">{transfer.modelNote}</p>
+          </details>
+        </section>
+      ) : null}
+
       <div className="grid gap-5 xl:grid-cols-[350px_minmax(0,1fr)] xl:gap-6">
         <OrbitParameterPanel
           params={params}
@@ -457,7 +527,7 @@ export function ExperimentExperience() {
         className="space-y-5"
       >
         <div className="max-w-3xl">
-          <SectionLabel>Live graphs</SectionLabel>
+          <SectionLabel>Calculated graphs</SectionLabel>
           <h2
             id="experiment-graphs-heading"
             className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-frost sm:text-[1.75rem]"

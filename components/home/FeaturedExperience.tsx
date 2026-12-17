@@ -13,7 +13,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const EXPERIENCE_POINTS = [
   "Rotate and zoom the Earth with a mouse, trackpad, or touch.",
-  "Select the satellite to read its orbit parameters and live state.",
+  "Select a satellite to read its orbit parameters and model-calculated state.",
   "Change the simulation speed from real time to 300×.",
 ];
 
@@ -63,7 +63,7 @@ export function FeaturedExperience() {
             <p className="mt-4 max-w-xl text-[15px] leading-7 text-mist">
               The Earth orbit viewport is the first working experience in
               {BRAND.name}. Orbit a textured 3D Earth, follow{" "}
-              {REFERENCE_MISSION.name} along its path, and inspect live
+              {REFERENCE_MISSION.name} along its path, and inspect simulated
               position data calculated from a two-body model.
             </p>
 

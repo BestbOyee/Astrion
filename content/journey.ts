@@ -24,9 +24,9 @@ export const JOURNEY_STEPS: readonly JourneyStep[] = [
     index: "01",
     verb: "Explore",
     title: "Start with Earth orbit",
-    short: "3D Earth and a live satellite",
+    short: "3D Earth and model-calculated orbits",
     description:
-      "Open a 3D Earth, select the reference satellite, and watch its position and live telemetry update from a documented orbit model.",
+      "Open a 3D Earth, select the reference satellite or a real spacecraft, and watch its simulated position update from a documented orbit model.",
     href: "/explore",
     action: "Open Explore",
   },
@@ -59,7 +59,7 @@ export const JOURNEY_STEPS: readonly JourneyStep[] = [
     title: "See why it happens",
     short: "Lessons and worked explanations",
     description:
-      "Short interactive lessons and live explanations connect each control to the equations behind it, with knowledge checks along the way.",
+      "Short interactive lessons and worked explanations connect each control to the equations behind it, with knowledge checks along the way.",
     href: "/learn",
     action: "Open Learn",
   },

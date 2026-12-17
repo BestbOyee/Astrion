@@ -31,8 +31,8 @@ export const SECTIONS: readonly PlatformSection[] = [
     summary:
       "Interactive 3D views of spacecraft, orbits, and planetary environments.",
     capabilities: [
-      "Earth orbit viewport with the ASTRION-1 reference satellite",
-      "Selectable spacecraft and subsystem information",
+      "Earth orbit viewport with the ASTRION-1 reference satellite and four real spacecraft on model orbits",
+      "Selectable spacecraft with calculated state and links to Discover profiles and labs",
       "Planetary and mission environments in later milestones",
     ],
   },
@@ -62,10 +62,10 @@ export const SECTIONS: readonly PlatformSection[] = [
       "Virtual laboratories where you change physical parameters and observe the calculated result.",
     capabilities: [
       "Circular orbit lab with validated altitude, inclination, and RAAN inputs",
-      "Live orbital schematic and scientific graphs of period, speed, and latitude",
+      "Calculated orbital schematic and scientific graphs of period, speed, and latitude",
       "Ground-track map and side-by-side comparison with LEO, MEO, and geostationary presets",
       "Elliptical extension: raise the apogee from the 420 km circular orbit and see calculated two-burn estimates",
-      "Orbital mechanics lab: circular and elliptical orbits around Earth, the Moon, and Mars with Keplerian propagation, live calculated results, scientific graphs, and four guided experiments",
+      "Orbital mechanics lab: circular and elliptical orbits around Earth, the Moon, and Mars with Keplerian propagation, calculated results, scientific graphs, and four guided experiments",
       "Transfer and plane-change planner with a 2D/3D overlay and saved investigations stored in this browser",
     ],
   },
@@ -79,7 +79,7 @@ export const SECTIONS: readonly PlatformSection[] = [
       "Design problems with mission constraints and clear engineering requirements.",
     capabilities: [
       "Challenge 01: Design a polar climate observer",
-      "Live requirement checks with calculated margins and an example solution",
+      "Requirement checks with calculated margins and an example solution",
       "More design briefs and saved design reviews in development",
     ],
   },
@@ -93,7 +93,7 @@ export const SECTIONS: readonly PlatformSection[] = [
       "Real aerospace mission profiles and links to public scientific datasets from reputable sources.",
     capabilities: [
       "Eight sourced mission profiles across low, medium, and geostationary orbit",
-      "Filterable comparison of published orbit parameters with values from the circular model",
+      "Filterable comparison of published orbit parameters with values from the circular model, with links that load a profile into the labs",
       "Curated links to public NASA datasets and archives that open on external sites",
     ],
   },

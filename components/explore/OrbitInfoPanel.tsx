@@ -16,6 +16,11 @@ import {
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/Badge";
 import { ChevronDownIcon } from "@/components/ui/Icons";
+import {
+  getLabMissionTransfer,
+  missionCircularLabHref,
+  missionOrbitalLabHref,
+} from "@/lib/missionTransfer";
 
 interface OrbitInfoPanelProps {
   satellite: ExploreSatellite;
@@ -26,7 +31,7 @@ interface OrbitInfoPanelProps {
 /**
  * Information panel for the active satellite (the selected one, or the
  * ASTRION-1 reference when nothing is selected). Static parameters come from
- * the validated orbit model; live values come from the simulation clock.
+ * the validated orbit model; simulated values come from the simulation clock.
  */
 export function OrbitInfoPanel({
   satellite,
@@ -100,12 +105,28 @@ export function OrbitInfoPanel({
         <p className="mt-1 text-sm text-mist">{satellite.role}</p>
         <p className="mt-3 text-sm leading-6 text-mist">{satellite.summary}</p>
         {satellite.missionProfileId ? (
-          <Link
-            href={`/discover#mission-${satellite.missionProfileId}`}
-            className="mt-3 inline-block rounded-sm text-xs font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
-          >
-            View the published mission profile in Discover
-          </Link>
+          <div className="mt-3 flex flex-col gap-1.5 text-xs leading-5">
+            <Link
+              href={`/discover#mission-${satellite.missionProfileId}`}
+              className="self-start rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+            >
+              View the published mission profile in Discover
+            </Link>
+            <Link
+              href={missionCircularLabHref(satellite.missionProfileId)}
+              className="self-start rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+            >
+              Run this orbit in the circular lab →
+            </Link>
+            {getLabMissionTransfer(satellite.missionProfileId) ? (
+              <Link
+                href={missionOrbitalLabHref(satellite.missionProfileId)}
+                className="self-start rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+              >
+                Test eccentricity in the orbital mechanics lab →
+              </Link>
+            ) : null}
+          </div>
         ) : null}
       </div>
 
@@ -124,7 +145,7 @@ export function OrbitInfoPanel({
 
       <div className="px-5 py-4">
         <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim">
-          Live state
+          Simulated state
         </h3>
         <dl className="mt-3 grid grid-cols-2 gap-x-5 gap-y-3.5">
           <div>

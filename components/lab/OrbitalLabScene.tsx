@@ -622,7 +622,7 @@ function OrbitalLabSceneComponent({
       }}
       role="img"
       aria-describedby="lab-viewport-help"
-      aria-label={`${sceneLabel} Drag to rotate the camera; scroll or pinch to zoom. Live position and calculated results are in the overlay and results panel.`}
+      aria-label={`${sceneLabel} Drag to rotate the camera; scroll or pinch to zoom. Simulated position and calculated results are in the overlay and results panel.`}
     >
       <SceneInvalidator
         invalidateSignal={invalidateSignal}

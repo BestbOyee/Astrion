@@ -112,7 +112,7 @@ export interface LabChartsProps {
 }
 
 /**
- * Four live graphs. Circular sweeps use the selected body's lab altitude
+ * Four calculated graphs. Circular sweeps use the selected body's lab altitude
  * range; the elliptical speed profile uses the current orbit. All series are
  * calculated by the orbital mechanics engine, and each card carries a sample
  * table for non-visual access.

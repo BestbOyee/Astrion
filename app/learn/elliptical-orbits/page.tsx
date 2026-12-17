@@ -80,7 +80,7 @@ const META_PILLS = [
   "Intermediate",
   "About 14 minutes",
   "Interactive 3D ellipse",
-  "Live equations",
+  "Calculated equations",
   "Knowledge check",
 ] as const;
 
@@ -190,7 +190,7 @@ export default function EllipticalOrbitsLessonPage() {
               <p className="mt-3 text-[15px] leading-7 text-mist">
                 Move the perigee and apogee sliders or pick a preset. The 3D
                 view shows Earth at one focus and the full orbit to scale, and
-                the live equations show every substituted value. Press Play to
+                the calculated equations show every substituted value. Press Play to
                 watch the satellite speed up near perigee and slow near
                 apogee. The 2D schematic below the 3D view stays available.
               </p>

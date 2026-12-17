@@ -15,15 +15,32 @@ export function DynamicExplanation({
         id="lab-explanation-heading"
         className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim"
       >
-        What this means
+        What changed and why
       </p>
       <h2 className="mt-2 text-base font-medium tracking-[-0.01em] text-frost">
         {explanation.title}
       </h2>
-      <div className="mt-2.5 space-y-2.5 text-sm leading-6 text-mist">
-        {explanation.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+      <div className="mt-2.5 space-y-3 text-sm leading-6 text-mist">
+        {explanation.paragraphs[0] ? (
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+              Current calculated values
+            </p>
+            <p className="mt-1">{explanation.paragraphs[0]}</p>
+          </div>
+        ) : null}
+        {explanation.paragraphs.length > 1 ? (
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+              Physical relationship
+            </p>
+            <div className="mt-1 space-y-2">
+              {explanation.paragraphs.slice(1).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

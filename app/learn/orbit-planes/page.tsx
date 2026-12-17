@@ -64,7 +64,7 @@ const META_PILLS = [
   "Introductory",
   "About 12 minutes",
   "Interactive 3D plane",
-  "Live equations",
+  "Calculated equations",
   "Knowledge check",
 ] as const;
 
@@ -238,7 +238,7 @@ export default function OrbitPlanesLessonPage() {
                 against Earth&apos;s equator ring, polar axis, and ascending
                 node. The map below shows the ground track over two orbits, so
                 you can see both the latitude range and the westward shift.
-                The live equations update with every slider move.
+                The calculated equations update with every slider move.
               </p>
               <div className="mt-5">
                 <LessonPlaneLab />

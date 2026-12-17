@@ -1,16 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { OrbitalLab } from "@/components/lab/OrbitalLab";
 import { JourneyNav } from "@/components/journey/JourneyNav";
 import { Badge } from "@/components/ui/Badge";
+import { getLabMissionTransfer } from "@/lib/missionTransfer";
 
 export const metadata: Metadata = {
   title: "Orbital mechanics lab",
   description:
-    "Interactive orbital mechanics laboratory with a validated SI calculation engine, Keplerian propagation, circular and elliptical orbits around Earth, the Moon, and Mars, transfer and plane-change planning, local saved investigations, live results, scientific graphs, and four guided experiments.",
+    "Interactive orbital mechanics laboratory with a validated SI calculation engine, Keplerian propagation, circular and elliptical orbits around Earth, the Moon, and Mars, transfer and plane-change planning, local saved investigations, calculated results, scientific graphs, and four guided experiments.",
 };
 
-export default function OrbitalMechanicsLabPage() {
+async function OrbitalLabWithTransfer({
+  searchParams,
+}: {
+  searchParams: Promise<{ mission?: string | string[] }>;
+}) {
+  const query = await searchParams;
+  const missionId = Array.isArray(query.mission) ? query.mission[0] : query.mission;
+  const transfer = getLabMissionTransfer(missionId);
+  return <OrbitalLab transfer={transfer} />;
+}
+
+export default function OrbitalMechanicsLabPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ mission?: string | string[] }>;
+}) {
   return (
     <div className="page-glow border-b border-line/60">
       <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
@@ -58,7 +75,18 @@ export default function OrbitalMechanicsLabPage() {
           </div>
         </header>
 
-        <OrbitalLab />
+        <Suspense
+          fallback={
+            <p
+              role="status"
+              className="rounded-2xl border border-line/80 bg-panel/60 p-5 text-sm text-mist"
+            >
+              Loading the lab…
+            </p>
+          }
+        >
+          <OrbitalLabWithTransfer searchParams={searchParams} />
+        </Suspense>
 
         <JourneyNav current="experiment" />
       </div>

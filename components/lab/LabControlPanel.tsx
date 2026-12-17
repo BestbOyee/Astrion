@@ -8,6 +8,7 @@ import {
   LAB_SIM_SPEED_LIMITS,
   type LabParams,
 } from "@/content/orbitalLab";
+import { ChevronDownIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
 import { formatFixed, formatNumber } from "@/lib/format";
 import {
@@ -330,9 +331,9 @@ export function LabControlPanel({
           </button>
         </div>
         <p className="mt-3 text-sm leading-6 text-mist">
-          Choose a central body, then adjust the orbit. Sliders and number
-          inputs edit the same state; the view, results, and graphs update
-          together.
+          Change Periapsis altitude or Eccentricity to see the orbit respond.
+          Each slider and number input edits the same validated state, so the
+          view, results, and graphs update together.
         </p>
       </div>
 
@@ -428,136 +429,158 @@ export function LabControlPanel({
             onBlur={() => onFieldCommit("eccentricity")}
           />
 
-          <ParameterField
-            id={`${uid}-semi-major`}
-            label="Semi-major axis"
-            unit="km"
-            help="Average of periapsis and apoapsis distance. Editing it changes eccentricity."
-            draft={drafts.semiMajorAxisKm}
-            error={errors.semiMajorAxisKm}
-            slider={{
-              min: semiMajorBounds.min,
-              max: semiMajorBounds.max,
-              step: 1,
-              value: semiMajorAxisKm,
-              ariaLabel: "Semi-major axis slider in kilometres",
-              ariaValueText: `${formatNumber(semiMajorAxisKm, 0)} kilometres`,
-              onChange: onSemiMajorAxisChange,
-            }}
-            inputStep={1}
-            inputAriaLabel="Semi-major axis in kilometres"
-            onTextChange={(raw) => onFieldTextChange("semiMajorAxisKm", raw)}
-            onBlur={() => onFieldCommit("semiMajorAxisKm")}
-          />
-
-          <ParameterField
-            id={`${uid}-periapsis-speed`}
-            label="Periapsis velocity"
-            unit="km/s"
-            help={`Tangential speed at periapsis. Bound range: ${formatFixed(circularSpeedKms, 3)} to ${formatFixed(maxSpeedKms, 3)} km/s.`}
-            draft={drafts.periapsisSpeedKms}
-            error={errors.periapsisSpeedKms}
-            slider={{
-              min: circularSpeedKms,
-              max: maxSpeedKms,
-              step: 0.001,
-              value: periapsisSpeedKms,
-              ariaLabel: "Periapsis velocity slider in kilometres per second",
-              ariaValueText: `${formatFixed(periapsisSpeedKms, 3)} kilometres per second`,
-              onChange: onPeriapsisSpeedChange,
-            }}
-            inputStep={0.001}
-            inputAriaLabel="Periapsis velocity in kilometres per second"
-            onTextChange={(raw) => onFieldTextChange("periapsisSpeedKms", raw)}
-            onBlur={() => onFieldCommit("periapsisSpeedKms")}
-          />
         </div>
 
-        <div className="space-y-5 border-t border-line/60 pt-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-            Spacecraft
+        <details className="group border-t border-line/60 pt-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md text-sm font-medium text-mist transition-colors hover:text-frost">
+            Advanced: semi-major axis and periapsis velocity
+            <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
+          </summary>
+          <p className="mt-2 text-[11px] leading-5 text-dim">
+            Alternative ways to set the same orbit shape. Editing either one
+            changes eccentricity while keeping periapsis altitude fixed.
           </p>
+          <div className="mt-4 space-y-5">
+            <ParameterField
+              id={`${uid}-semi-major`}
+              label="Semi-major axis"
+              unit="km"
+              help="Average of periapsis and apoapsis distance. Editing it changes eccentricity."
+              draft={drafts.semiMajorAxisKm}
+              error={errors.semiMajorAxisKm}
+              slider={{
+                min: semiMajorBounds.min,
+                max: semiMajorBounds.max,
+                step: 1,
+                value: semiMajorAxisKm,
+                ariaLabel: "Semi-major axis slider in kilometres",
+                ariaValueText: `${formatNumber(semiMajorAxisKm, 0)} kilometres`,
+                onChange: onSemiMajorAxisChange,
+              }}
+              inputStep={1}
+              inputAriaLabel="Semi-major axis in kilometres"
+              onTextChange={(raw) => onFieldTextChange("semiMajorAxisKm", raw)}
+              onBlur={() => onFieldCommit("semiMajorAxisKm")}
+            />
 
-          <ParameterField
-            id={`${uid}-mass`}
-            label="Spacecraft mass"
-            unit="kg"
-            help="Used for gravitational force. It does not change the orbit shape, speed, or period in this two-body model."
-            draft={drafts.spacecraftMassKg}
-            error={errors.spacecraftMassKg}
-            slider={{
-              min: LAB_MASS_LIMITS.min,
-              max: LAB_MASS_LIMITS.max,
-              step: LAB_MASS_LIMITS.step,
-              value: massKg,
-              ariaLabel: "Spacecraft mass slider in kilograms",
-              ariaValueText: `${formatNumber(massKg, 0)} kilograms`,
-              onChange: onMassChange,
-            }}
-            inputStep={LAB_MASS_LIMITS.step}
-            inputAriaLabel="Spacecraft mass in kilograms"
-            onTextChange={(raw) => onFieldTextChange("spacecraftMassKg", raw)}
-            onBlur={() => onFieldCommit("spacecraftMassKg")}
-          />
-        </div>
-
-        <div className="border-t border-line/60 pt-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-            Simulation
-          </p>
-          <div className="mt-4">
-            <SpeedControl
-              timeScale={timeScale}
-              onTimeScaleChange={onTimeScaleChange}
+            <ParameterField
+              id={`${uid}-periapsis-speed`}
+              label="Periapsis velocity"
+              unit="km/s"
+              help={`Tangential speed at periapsis. Bound range: ${formatFixed(circularSpeedKms, 3)} to ${formatFixed(maxSpeedKms, 3)} km/s.`}
+              draft={drafts.periapsisSpeedKms}
+              error={errors.periapsisSpeedKms}
+              slider={{
+                min: circularSpeedKms,
+                max: maxSpeedKms,
+                step: 0.001,
+                value: periapsisSpeedKms,
+                ariaLabel: "Periapsis velocity slider in kilometres per second",
+                ariaValueText: `${formatFixed(periapsisSpeedKms, 3)} kilometres per second`,
+                onChange: onPeriapsisSpeedChange,
+              }}
+              inputStep={0.001}
+              inputAriaLabel="Periapsis velocity in kilometres per second"
+              onTextChange={(raw) => onFieldTextChange("periapsisSpeedKms", raw)}
+              onBlur={() => onFieldCommit("periapsisSpeedKms")}
             />
           </div>
-        </div>
+        </details>
 
-        <fieldset className="border-t border-line/60 pt-5">
-          <legend className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-            Visualization
-          </legend>
-          <div className="mt-2 space-y-2.5">
-            {VIEW_TOGGLES.map((toggle) => {
-              const disabled =
-                toggle.key === "showApsides" && isCircular;
-              return (
-                <label
-                  key={toggle.key}
-                  className={cn(
-                    "flex items-start gap-2.5",
-                    disabled ? "cursor-not-allowed" : "cursor-pointer",
-                  )}
-                >
-                  <input
-                    type="checkbox"
-                    checked={viewSettings[toggle.key]}
-                    disabled={disabled}
-                    onChange={(event) =>
-                      onViewSettingChange(toggle.key, event.currentTarget.checked)
-                    }
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#63d2ee]"
-                  />
-                  <span>
-                    <span
+        <details className="group border-t border-line/60 pt-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md text-sm font-medium text-mist transition-colors hover:text-frost">
+            Advanced: mass, simulation speed, and view options
+            <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="mt-4 space-y-5">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                Spacecraft
+              </p>
+              <div className="mt-4">
+                <ParameterField
+                  id={`${uid}-mass`}
+                  label="Spacecraft mass"
+                  unit="kg"
+                  help="Used for gravitational force. It does not change the orbit shape, speed, or period in this two-body model."
+                  draft={drafts.spacecraftMassKg}
+                  error={errors.spacecraftMassKg}
+                  slider={{
+                    min: LAB_MASS_LIMITS.min,
+                    max: LAB_MASS_LIMITS.max,
+                    step: LAB_MASS_LIMITS.step,
+                    value: massKg,
+                    ariaLabel: "Spacecraft mass slider in kilograms",
+                    ariaValueText: `${formatNumber(massKg, 0)} kilograms`,
+                    onChange: onMassChange,
+                  }}
+                  inputStep={LAB_MASS_LIMITS.step}
+                  inputAriaLabel="Spacecraft mass in kilograms"
+                  onTextChange={(raw) => onFieldTextChange("spacecraftMassKg", raw)}
+                  onBlur={() => onFieldCommit("spacecraftMassKg")}
+                />
+              </div>
+            </div>
+
+            <div className="border-t border-line/60 pt-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                Simulation
+              </p>
+              <div className="mt-4">
+                <SpeedControl
+                  timeScale={timeScale}
+                  onTimeScaleChange={onTimeScaleChange}
+                />
+              </div>
+            </div>
+
+            <fieldset className="border-t border-line/60 pt-5">
+              <legend className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                Visualization
+              </legend>
+              <div className="mt-2 space-y-2.5">
+                {VIEW_TOGGLES.map((toggle) => {
+                  const disabled =
+                    toggle.key === "showApsides" && isCircular;
+                  return (
+                    <label
+                      key={toggle.key}
                       className={cn(
-                        "block text-[13px] leading-5",
-                        disabled ? "text-dim" : "text-frost",
+                        "flex items-start gap-2.5",
+                        disabled ? "cursor-not-allowed" : "cursor-pointer",
                       )}
                     >
-                      {toggle.label}
-                    </span>
-                    <span className="block text-[11px] leading-5 text-dim">
-                      {disabled
-                        ? "Available for elliptical orbits (e > 0)."
-                        : toggle.description}
-                    </span>
-                  </span>
-                </label>
-              );
-            })}
+                      <input
+                        type="checkbox"
+                        checked={viewSettings[toggle.key]}
+                        disabled={disabled}
+                        onChange={(event) =>
+                          onViewSettingChange(toggle.key, event.currentTarget.checked)
+                        }
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-[#63d2ee]"
+                      />
+                      <span>
+                        <span
+                          className={cn(
+                            "block text-[13px] leading-5",
+                            disabled ? "text-dim" : "text-frost",
+                          )}
+                        >
+                          {toggle.label}
+                        </span>
+                        <span className="block text-[11px] leading-5 text-dim">
+                          {disabled
+                            ? "Available for elliptical orbits (e > 0)."
+                            : toggle.description}
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
           </div>
-        </fieldset>
+        </details>
 
         {hasErrors ? (
           <p className="rounded-lg border border-solar/25 bg-solar/[0.045] px-3 py-2.5 text-[11px] leading-5 text-mist">

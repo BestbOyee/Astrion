@@ -17,6 +17,14 @@ import {
 } from "@/content/aerospace";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import {
+  getCircularMissionTransfer,
+  getLabMissionTransfer,
+  getMissionProfileById,
+  missionCircularLabHref,
+  missionDiscoverHref,
+  missionOrbitalLabHref,
+} from "@/lib/missionTransfer";
 import { CategoryGlyph } from "./CategoryGlyph";
 import { SchematicDiagram } from "./SchematicDiagram";
 
@@ -52,6 +60,13 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
         .map((dataset) => [dataset.url, dataset] as const),
     ).values(),
   ];
+  const missionProfile = getMissionProfileById(object.id);
+  const circularTransfer = missionProfile
+    ? getCircularMissionTransfer(missionProfile.id)
+    : null;
+  const labTransfer = missionProfile
+    ? getLabMissionTransfer(missionProfile.id)
+    : null;
 
   return (
     <div className="page-glow border-b border-line/60">
@@ -228,6 +243,60 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                   </dl>
                 </div>
               </div>
+
+              {missionProfile && circularTransfer ? (
+                <aside
+                  aria-labelledby="profile-experiment-heading"
+                  className="mt-4 rounded-xl border border-signal/25 bg-signal/[0.045] p-4 sm:p-5"
+                >
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal">
+                    Take this further
+                  </p>
+                  <h3
+                    id="profile-experiment-heading"
+                    className="mt-1.5 text-base font-medium text-frost"
+                  >
+                    Test this published orbit in the lab
+                  </h3>
+                  <p className="mt-2 max-w-3xl text-sm leading-6 text-mist">
+                    The Discover profile lists a published altitude of{" "}
+                    {missionProfile.altitudeKm.toLocaleString("en-US")} km and
+                    an inclination of {missionProfile.inclinationDeg}°. A lab
+                    link loads those inputs for you, then recalculates every
+                    output with its own model. The profile stays a static
+                    snapshot, not live tracking data.
+                  </p>
+                  {labTransfer ? (
+                    <p className="mt-1.5 max-w-3xl text-xs leading-5 text-dim">
+                      The orbital mechanics lab uses the altitude as a circular
+                      orbit (e = 0) and does not take inclination; the circular
+                      lab includes both published values.
+                    </p>
+                  ) : null}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Link
+                      href={missionCircularLabHref(missionProfile.id)}
+                      className="inline-flex h-9 items-center rounded-md border border-signal/40 bg-signal/[0.10] px-3.5 text-xs font-medium text-signal transition-colors hover:border-signal/65 hover:bg-signal/[0.16] hover:text-signal-strong"
+                    >
+                      Try in circular lab →
+                    </Link>
+                    {labTransfer ? (
+                      <Link
+                        href={missionOrbitalLabHref(missionProfile.id)}
+                        className="inline-flex h-9 items-center rounded-md border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+                      >
+                        Try in orbital mechanics lab →
+                      </Link>
+                    ) : null}
+                    <Link
+                      href={missionDiscoverHref(missionProfile.id)}
+                      className="inline-flex h-9 items-center rounded-md border border-line-strong bg-white/[0.03] px-3.5 text-xs font-medium text-frost transition-colors hover:border-signal/45 hover:text-signal-strong"
+                    >
+                      Read the Discover profile
+                    </Link>
+                  </div>
+                </aside>
+              ) : null}
             </section>
 
             <section id="profile-specifications" className="scroll-mt-24">

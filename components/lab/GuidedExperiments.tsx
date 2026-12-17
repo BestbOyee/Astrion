@@ -272,7 +272,10 @@ function GuidedExperimentCard({
   const liveItems = buildLiveItems(experiment, lab);
 
   return (
-    <article className="flex min-w-0 flex-col rounded-2xl border border-line/80 bg-panel/60 p-5 sm:p-6">
+    <article
+      id={`guided-${experiment.id}`}
+      className="flex min-w-0 scroll-mt-24 flex-col rounded-2xl border border-line/80 bg-panel/60 p-5 sm:p-6"
+    >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
@@ -328,7 +331,7 @@ function GuidedExperimentCard({
 
       <div className="mt-4">
         <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-          Live results from the current lab state
+          Calculated results from the current lab state
         </h4>
         <dl className="mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line/70 bg-line/60 sm:grid-cols-3">
           {liveItems.map((item) => (
