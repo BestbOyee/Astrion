@@ -53,6 +53,61 @@
   outline-offset: 3px;
 }
 
+/* Touch-friendly range controls used by the orbital lab. The input is taller
+   than the visible track so the thumb has a larger pointer and touch target. */
+.range-control {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.25rem;
+  min-width: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range-control::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: #223850;
+}
+
+.range-control::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.4375rem;
+  border: 2px solid #04070d;
+  border-radius: 999px;
+  background: #63d2ee;
+  box-shadow: 0 0 0 1px rgba(99, 210, 238, 0.45);
+}
+
+.range-control::-moz-range-track {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: #223850;
+}
+
+.range-control::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid #04070d;
+  border-radius: 999px;
+  background: #63d2ee;
+  box-shadow: 0 0 0 1px rgba(99, 210, 238, 0.45);
+}
+
+.range-control:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.range-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 /* Faint blueprint grid behind the hero. It fades out toward the edges. */
 .hero-grid {
   background-image:

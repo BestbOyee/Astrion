@@ -13,5 +13,5 @@ export const DEFAULT_ORBIT_VIEW_SETTINGS: OrbitViewSettings = {
   showTrajectory: true,
   showApsides: true,
   showRadius: false,
-  showManeuver: true,
+  showManeuver: false,
 };

@@ -114,7 +114,10 @@ export function LessonSceneShell({
 
         {canUse3D ? (
           <p className="pointer-events-none absolute inset-x-0 bottom-0 px-3 py-2.5 text-center font-mono text-[9px] uppercase tracking-[0.14em] text-dim sm:text-[10px]">
-            Drag to rotate · Scroll or pinch to zoom
+            <span className="hidden sm:inline">
+              Drag or arrow keys rotate · Scroll, pinch, or +/− zoom
+            </span>
+            <span className="sm:hidden">Drag to rotate · Pinch to zoom</span>
           </p>
         ) : null}
       </div>

@@ -273,7 +273,7 @@ export function ExploreExperience() {
                   </div>
                   {mode === "3d" ? (
                     <span className="hidden rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-dim backdrop-blur-sm md:inline">
-                      Drag to rotate · Scroll or pinch to zoom
+                      Drag or arrow keys rotate · Scroll or pinch to zoom
                     </span>
                   ) : null}
                 </div>
@@ -360,12 +360,13 @@ export function ExploreExperience() {
 
       <p id="viewport-help" className="sr-only">
         Interactive view. Drag, or use one finger, to rotate. Scroll or pinch
-        to zoom. The scene shows {EXPLORE_SATELLITES.length} satellites. Use
-        the buttons above the viewport to select ASTRION-1, reset the view, or
-        switch between the 3D scene and a 2D schematic. Use the satellite list
-        under the viewport, or click a satellite in the 3D scene, to select any
-        satellite. Keyboard users can reach all of those actions with the
-        buttons.
+        to zoom. When the view is focused, use the arrow keys to rotate and
+        plus or minus to zoom. The scene shows {EXPLORE_SATELLITES.length}
+        satellites. Use the buttons above the viewport to select ASTRION-1,
+        reset the view, or switch between the 3D scene and a 2D schematic. Use
+        the satellite list under the viewport, or click a satellite in the 3D
+        scene, to select any satellite. Keyboard users can reach all of those
+        actions with the buttons.
       </p>
 
       <p className="sr-only" role="status" aria-live="polite">

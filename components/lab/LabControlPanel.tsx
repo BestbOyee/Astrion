@@ -21,7 +21,10 @@ import {
 } from "@/lib/orbitalLab";
 import {
   CENTRAL_BODIES,
+  escapeVelocityMps,
+  getCentralBody,
   metresToKilometres,
+  secondsToMinutes,
   type BoundOrbit,
   type CentralBodyId,
 } from "@/modules/orbital-mechanics";
@@ -91,7 +94,7 @@ function ParameterField({
           aria-label={slider.ariaLabel}
           aria-valuetext={slider.ariaValueText}
           onChange={(event) => slider.onChange(Number(event.currentTarget.value))}
-          className="h-1.5 min-w-0 flex-1 cursor-pointer accent-[#63d2ee]"
+          className="range-control min-w-0 flex-1"
         />
         <input
           id={id}
@@ -107,7 +110,7 @@ function ParameterField({
           onChange={(event) => onTextChange(event.currentTarget.value)}
           onBlur={onBlur}
           className={cn(
-            "h-9 w-[5.75rem] rounded-md border bg-abyss px-2 text-right font-mono text-[13px] tabular-nums text-frost transition-colors hover:border-signal/45",
+            "h-10 w-[5.75rem] rounded-md border bg-abyss px-2 text-right font-mono text-[13px] tabular-nums text-frost transition-colors hover:border-signal/45 sm:h-9",
             error ? "border-solar/70" : "border-line-strong",
           )}
         />
@@ -182,7 +185,7 @@ function SpeedControl({
             setDraft(null);
             onTimeScaleChange(Number(event.currentTarget.value));
           }}
-          className="h-1.5 min-w-0 flex-1 cursor-pointer accent-[#63d2ee]"
+          className="range-control min-w-0 flex-1"
         />
         <input
           id={inputId}
@@ -212,7 +215,7 @@ function SpeedControl({
           }}
           onBlur={() => setDraft(null)}
           className={cn(
-            "h-9 w-[5.75rem] rounded-md border bg-abyss px-2 text-right font-mono text-[13px] tabular-nums text-frost transition-colors hover:border-signal/45",
+            "h-10 w-[5.75rem] rounded-md border bg-abyss px-2 text-right font-mono text-[13px] tabular-nums text-frost transition-colors hover:border-signal/45 sm:h-9",
             error ? "border-solar/70" : "border-line-strong",
           )}
         />
@@ -306,8 +309,13 @@ export function LabControlPanel({
   const periapsisSpeedKms = orbit.periapsisSpeedMps / 1000;
   const circularSpeedKms = circularPeriapsisSpeedMps(params) / 1000;
   const maxSpeedKms = maxBoundPeriapsisSpeedMps(params) / 1000;
+  const escapeSpeedKms =
+    escapeVelocityMps(params.bodyId, orbit.periapsisRadiusM) / 1000;
+  const periodMinutes = secondsToMinutes(orbit.periodSeconds);
   const massKg = params.spacecraftMassKg;
   const isCircular = orbit.classification === "circular";
+  const altitudeLabel = isCircular ? "Orbital altitude" : "Periapsis altitude";
+  const velocityLabel = isCircular ? "Orbital velocity" : "Periapsis velocity";
 
   return (
     <section
@@ -330,10 +338,14 @@ export function LabControlPanel({
             Reset lab
           </button>
         </div>
-        <p className="mt-3 text-sm leading-6 text-mist">
-          Change Periapsis altitude or Eccentricity to see the orbit respond.
-          Each slider and number input edits the same validated state, so the
-          view, results, and graphs update together.
+        <p className="mt-2.5 rounded-lg border border-line/70 bg-abyss/45 px-3 py-2 font-mono text-[11px] leading-5 tabular-nums text-mist">
+          {getCentralBody(params.bodyId).name} ·{" "}
+          {isCircular ? "circular" : "elliptical"} ·{" "}
+          {formatNumber(altitudeKm, 0)} km · {formatNumber(periodMinutes, 1)} min
+        </p>
+        <p className="mt-2.5 text-xs leading-5 text-dim">
+          Change a control and watch the viewport, results, and graphs update
+          together.
         </p>
       </div>
 
@@ -374,9 +386,10 @@ export function LabControlPanel({
             })}
           </div>
           <p className="mt-2 text-[11px] leading-5 text-dim">
-            Moon and Mars are spherical rocky-body models; Earth uses the Blue
-            Marble texture in 3D. Switching bodies keeps altitude inside the
-            new body&apos;s range.
+            Switching bodies keeps altitude inside the new body&apos;s range
+            and recalculates speed and period from its μ and radius. Moon and
+            Mars are spherical rocky-body models; Earth uses the Blue Marble
+            texture in 3D.
           </p>
         </fieldset>
 
@@ -387,9 +400,13 @@ export function LabControlPanel({
 
           <ParameterField
             id={`${uid}-altitude`}
-            label="Periapsis altitude"
+            label={altitudeLabel}
             unit="km"
-            help="Closest approach above the spherical surface. In an ellipse, this anchors periapsis."
+            help={
+              isCircular
+                ? "Altitude above the spherical surface, r = R + h. Raising it moves the whole circle outward."
+                : "Closest approach above the spherical surface, r_p = R + h. This anchors periapsis while the orbit changes shape."
+            }
             draft={drafts.altitudeKm}
             error={errors.altitudeKm}
             slider={{
@@ -397,21 +414,50 @@ export function LabControlPanel({
               max: altitudeLimit.max,
               step: altitudeLimit.step,
               value: altitudeKm,
-              ariaLabel: "Periapsis altitude slider in kilometres",
+              ariaLabel: `${altitudeLabel} slider in kilometres`,
               ariaValueText: `${formatNumber(altitudeKm, 0)} kilometres`,
               onChange: onAltitudeChange,
             }}
             inputStep={altitudeLimit.step}
-            inputAriaLabel="Periapsis altitude in kilometres"
+            inputAriaLabel={`${altitudeLabel} in kilometres`}
             onTextChange={(raw) => onFieldTextChange("altitudeKm", raw)}
             onBlur={() => onFieldCommit("altitudeKm")}
           />
+
+          <div>
+            <ParameterField
+              id={`${uid}-periapsis-speed`}
+              label={velocityLabel}
+              unit="km/s"
+              help={`Tangential speed at periapsis. At ${formatFixed(circularSpeedKms, 3)} km/s the orbit is circular; higher speed stretches it into an ellipse.`}
+              draft={drafts.periapsisSpeedKms}
+              error={errors.periapsisSpeedKms}
+              slider={{
+                min: circularSpeedKms,
+                max: maxSpeedKms,
+                step: 0.001,
+                value: periapsisSpeedKms,
+                ariaLabel: `${velocityLabel} slider in kilometres per second`,
+                ariaValueText: `${formatFixed(periapsisSpeedKms, 3)} kilometres per second`,
+                onChange: onPeriapsisSpeedChange,
+              }}
+              inputStep={0.001}
+              inputAriaLabel={`${velocityLabel} in kilometres per second`}
+              onTextChange={(raw) => onFieldTextChange("periapsisSpeedKms", raw)}
+              onBlur={() => onFieldCommit("periapsisSpeedKms")}
+            />
+            <p className="mt-2 text-[11px] leading-5 text-dim">
+              Circular speed {formatFixed(circularSpeedKms, 3)} km/s · Escape
+              speed {formatFixed(escapeSpeedKms, 3)} km/s (for comparison).
+              The slider stops at e = 0.9 so the orbit stays bound.
+            </p>
+          </div>
 
           <ParameterField
             id={`${uid}-eccentricity`}
             label="Eccentricity"
             unit="unitless"
-            help="0 is a circle. Higher values stretch apoapsis while periapsis stays fixed."
+            help="0 is a circle. Higher values move apoapsis outward while periapsis stays fixed."
             draft={drafts.eccentricity}
             error={errors.eccentricity}
             slider={{
@@ -433,19 +479,19 @@ export function LabControlPanel({
 
         <details className="group border-t border-line/60 pt-5">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md text-sm font-medium text-mist transition-colors hover:text-frost">
-            Advanced: semi-major axis and periapsis velocity
+            Advanced: semi-major axis
             <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
           </summary>
           <p className="mt-2 text-[11px] leading-5 text-dim">
-            Alternative ways to set the same orbit shape. Editing either one
-            changes eccentricity while keeping periapsis altitude fixed.
+            Alternative shape control. Editing it changes eccentricity while
+            periapsis altitude stays fixed.
           </p>
-          <div className="mt-4 space-y-5">
+          <div className="mt-4">
             <ParameterField
               id={`${uid}-semi-major`}
               label="Semi-major axis"
               unit="km"
-              help="Average of periapsis and apoapsis distance. Editing it changes eccentricity."
+              help="Average of periapsis and apoapsis distance from the body centre. Editing it changes eccentricity."
               draft={drafts.semiMajorAxisKm}
               error={errors.semiMajorAxisKm}
               slider={{
@@ -461,28 +507,6 @@ export function LabControlPanel({
               inputAriaLabel="Semi-major axis in kilometres"
               onTextChange={(raw) => onFieldTextChange("semiMajorAxisKm", raw)}
               onBlur={() => onFieldCommit("semiMajorAxisKm")}
-            />
-
-            <ParameterField
-              id={`${uid}-periapsis-speed`}
-              label="Periapsis velocity"
-              unit="km/s"
-              help={`Tangential speed at periapsis. Bound range: ${formatFixed(circularSpeedKms, 3)} to ${formatFixed(maxSpeedKms, 3)} km/s.`}
-              draft={drafts.periapsisSpeedKms}
-              error={errors.periapsisSpeedKms}
-              slider={{
-                min: circularSpeedKms,
-                max: maxSpeedKms,
-                step: 0.001,
-                value: periapsisSpeedKms,
-                ariaLabel: "Periapsis velocity slider in kilometres per second",
-                ariaValueText: `${formatFixed(periapsisSpeedKms, 3)} kilometres per second`,
-                onChange: onPeriapsisSpeedChange,
-              }}
-              inputStep={0.001}
-              inputAriaLabel="Periapsis velocity in kilometres per second"
-              onTextChange={(raw) => onFieldTextChange("periapsisSpeedKms", raw)}
-              onBlur={() => onFieldCommit("periapsisSpeedKms")}
             />
           </div>
         </details>

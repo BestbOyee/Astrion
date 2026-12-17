@@ -61,9 +61,13 @@ export function OrbitLabViewport({
 }: OrbitLabViewportProps) {
   const webgl = useWebGL2Support();
   const [sceneFailed, setSceneFailed] = useState(false);
+  const [prefer2d, setPrefer2d] = useState(false);
   const [resetViewSignal, setResetViewSignal] = useState(0);
-  const use3d = webgl === true && !sceneFailed;
+  const canUse3d = webgl === true && !sceneFailed;
+  const use3d = canUse3d && !prefer2d;
   const body = getCentralBody(orbit.bodyId);
+  const shapeLabel =
+    orbit.classification === "circular" ? "Circular orbit" : "Elliptical orbit";
   const handleSceneError = useCallback(() => setSceneFailed(true), []);
 
   const fallback = (
@@ -100,15 +104,17 @@ export function OrbitLabViewport({
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 p-3 sm:p-4">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex min-w-0 flex-1 flex-wrap gap-2">
           <span className="whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
-            <span className="sm:hidden">{use3d ? "3D" : "2D"}</span>
+            <span className="sm:hidden">
+              {use3d ? "3D" : "2D"} · {body.name}
+            </span>
             <span className="hidden sm:inline">
-              {use3d ? "Interactive 3D" : "2D schematic"}
-            </span>{" "}
-            · {body.name}
+              {use3d ? "Interactive 3D" : "2D schematic"} · {body.name} ·{" "}
+              {shapeLabel}
+            </span>
           </span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm">
+          <span className="hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist backdrop-blur-sm sm:inline-flex">
             <span
               aria-hidden="true"
               className="h-2 w-2 shrink-0 rounded-full border border-signal bg-signal/15"
@@ -133,31 +139,53 @@ export function OrbitLabViewport({
               </span>
             </>
           ) : null}
-          <span className="hidden whitespace-nowrap rounded-md border border-line/60 bg-abyss/75 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-dim backdrop-blur-sm sm:inline-block">
-            Orbit to scale · markers enlarged
-          </span>
         </div>
 
-        {use3d ? (
-          <button
-            type="button"
-            onClick={() => setResetViewSignal((value) => value + 1)}
-            aria-label="Reset view"
-            className="pointer-events-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm transition-colors hover:border-signal/50 hover:text-frost"
-          >
-            <RotateCcwIcon className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Reset view</span>
-          </button>
+        {canUse3d ? (
+          <div className="pointer-events-auto ml-auto flex shrink-0 items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setPrefer2d((value) => !value)}
+              aria-label={
+                use3d
+                  ? "Switch to 2D schematic view"
+                  : "Switch back to 3D view"
+              }
+              aria-pressed={!use3d}
+              className="inline-flex min-h-9 items-center whitespace-nowrap rounded-md border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-signal backdrop-blur-sm transition-colors hover:border-signal/55 hover:bg-signal/[0.08]"
+            >
+              {use3d ? "2D view" : "3D view"}
+            </button>
+            {use3d ? (
+              <button
+                type="button"
+                onClick={() => setResetViewSignal((value) => value + 1)}
+                aria-label="Reset camera view"
+                className="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-mist backdrop-blur-sm transition-colors hover:border-signal/50 hover:text-frost"
+              >
+                <RotateCcwIcon className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Reset view</span>
+              </button>
+            ) : null}
+          </div>
         ) : null}
       </div>
 
       <p
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 left-3 z-10 max-w-[calc(100%-1.5rem)] truncate rounded-md border border-line/60 bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] tabular-nums tracking-[0.02em] text-mist backdrop-blur-sm"
+        className="pointer-events-none absolute bottom-3 left-3 z-10 max-w-[calc(100%-1.5rem)] whitespace-normal rounded-md border border-line/60 bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] tabular-nums tracking-[0.02em] text-mist backdrop-blur-sm sm:truncate"
       >
         t {formatElapsed(telemetry.elapsedSeconds)} · r {formatNumber(currentRadiusKm, 0)} km ·
         v {formatFixed(currentSpeedKms, 3)} km/s · ν {formatNumber(trueAnomalyDeg, 0)}°
       </p>
+      {use3d ? (
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-3 right-3 z-10 hidden rounded-md border border-line/60 bg-abyss/80 px-2.5 py-1.5 font-mono text-[10px] text-dim backdrop-blur-sm xl:block"
+        >
+          Orbit to scale · drag or arrow keys rotate · scroll or +/- zoom
+        </p>
+      ) : null}
       <p className="sr-only">
         Simulated spacecraft state: elapsed simulation time{" "}
         {formatElapsed(telemetry.elapsedSeconds)}, radius{" "}
@@ -168,6 +196,8 @@ export function OrbitLabViewport({
 
       <p id="lab-viewport-help" className="sr-only">
         In the 3D view, drag to rotate the camera and scroll or pinch to zoom.
+        When the view is focused, use the arrow keys to rotate and plus or
+        minus to zoom. Use the 2D view button for a flat schematic at any time.
         In the 2D schematic, the central body is at the centre and periapsis is
         on the right. The current spacecraft position is marked in both views.
         Exact values are listed in the results panel.

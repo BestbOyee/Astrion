@@ -3,6 +3,7 @@ import { JOURNEY_STEPS } from "@/content/journey";
 import {
   PRIMARY_SECTIONS,
   getPrimarySectionForPath,
+  getSecondaryTools,
   isToolActive,
 } from "@/content/navigation";
 import { SECTIONS } from "@/content/sections";
@@ -61,5 +62,15 @@ describe("primary navigation groups", () => {
       "experiment",
       "learn",
     ]);
+  });
+
+  it("lists specialist tools without repeating the main group link", () => {
+    for (const section of PRIMARY_SECTIONS) {
+      const secondaryTools = getSecondaryTools(section);
+      expect(secondaryTools.some((tool) => tool.href === section.href)).toBe(
+        false,
+      );
+      expect(secondaryTools.length).toBe(section.tools.length - 1);
+    }
   });
 });

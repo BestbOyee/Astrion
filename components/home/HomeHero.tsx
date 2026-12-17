@@ -23,14 +23,13 @@ export function HomeHero() {
             <SectionLabel>{BRAND.name} · Free aerospace learning</SectionLabel>
 
             <h1 className="mt-5 max-w-2xl text-balance text-[2.65rem] font-semibold leading-[1.04] tracking-[-0.04em] text-frost sm:text-[3.35rem] lg:text-[3.5rem]">
-              Aerospace engineering,{" "}
-              <span className="text-signal">within reach.</span>
+              Explore the engineering{" "}
+              <span className="text-signal">behind space.</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-7 text-mist sm:text-[17px] sm:leading-8">
-              {BRAND.name} is a free aerospace lab for every student. Explore
-              real missions, test orbits in your browser, and see the physics
-              behind each result.
+              Discover spacecraft, investigate orbital mechanics, and learn
+              aerospace engineering through interactive experiences.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -41,7 +40,7 @@ export function HomeHero() {
                   className: "h-12 px-5 text-[15px]",
                 })}
               >
-                Start exploring
+                Start Exploring
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
               <Link
@@ -52,7 +51,7 @@ export function HomeHero() {
                   className: "h-12 px-5 text-[15px]",
                 })}
               >
-                Open the lab
+                Try an Experiment
                 <ArrowUpRightIcon className="h-4 w-4" />
               </Link>
             </div>
@@ -65,8 +64,8 @@ export function HomeHero() {
           <div className="min-w-0">
             <HeroOrbitVisual />
             <p className="mt-3 text-xs leading-5 text-dim">
-              Featured interactive model. Play or pause the reference orbit,
-              then open the lab to change it.
+              Featured interactive model. Press Play to run the reference
+              orbit, then open the lab to change it.
             </p>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   PRIMARY_SECTIONS,
+  getSecondaryTools,
   isPathInPrimarySection,
 } from "@/content/navigation";
 import { cn } from "@/lib/cn";
@@ -132,7 +133,7 @@ export function SiteHeader() {
                       {section.summary}
                     </p>
                     <ul className="mt-1.5 grid grid-cols-1 gap-0.5 sm:grid-cols-2">
-                      {section.tools.map((tool) => (
+                      {getSecondaryTools(section).map((tool) => (
                         <li key={tool.href}>
                           <Link
                             href={tool.href}

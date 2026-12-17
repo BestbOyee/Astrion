@@ -139,10 +139,14 @@ export interface GuidedExperiment {
   /** Initial lab parameters loaded by the experiment's setup button. */
   setup: LabParams;
   setupLabel: string;
+  /** One-sentence learning objective shown at the top of the experiment. */
+  objective: string;
   /** Which interactive control is embedded in the experiment card. */
   control: ExperimentControlKind;
   initialConditions: readonly string[];
   instructions: readonly string[];
+  /** Short observations the learner should see while using the control. */
+  expectedObservations: readonly string[];
   expectedRelationship: string;
   resultsAndInterpretation: readonly string[];
 }
@@ -155,9 +159,11 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
   {
     id: "altitude-period",
     index: "01",
-    title: "Altitude and orbital period",
+    title: "Circular orbit and altitude",
     question:
-      "For a circular orbit around Earth, how does raising the orbital altitude change the orbital speed and the time for one orbit?",
+      "How do you set a circular orbit around Earth, and how does raising the altitude change its speed and the time for one orbit?",
+    objective:
+      "Create a circular Earth orbit, then explain how altitude changes orbital speed and period.",
     setup: {
       bodyId: "earth",
       periapsisAltitudeKm: 420,
@@ -166,6 +172,11 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
     },
     setupLabel: "Load circular Earth orbit at 420 km",
     control: "altitude",
+    expectedObservations: [
+      "At e = 0, the spacecraft stays at a constant altitude and output speed.",
+      "Raising altitude lowers the circular speed.",
+      "Raising altitude lengthens the orbital period.",
+    ],
     initialConditions: [
       "Central body: Earth",
       "Periapsis altitude: 420 km",
@@ -173,10 +184,10 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
       "Spacecraft mass: 1,000 kg",
     ],
     instructions: [
-      "Select “Load initial conditions” to reset the lab to a circular orbit 420 km above Earth.",
+      "Select “Restart experiment” to load a circular orbit 420 km above Earth.",
       "Record the orbital speed and period shown in the results panel.",
       "Raise the altitude with the control below in steps, for example 420 → 800 → 1,400 → 2,000 km. Keep eccentricity at 0.",
-      "At each step, compare the speed, period, and radius r = R + h. Watch the Period vs altitude and Velocity vs altitude graphs.",
+      "At each step, compare the speed, period, and radius r = R + h. Watch the Orbital period vs altitude graph and the Circular velocity vs altitude graph.",
       "Write one sentence describing how period and speed depend on altitude, then open the sections below to check your reasoning.",
     ],
     expectedRelationship:
@@ -202,6 +213,14 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
     },
     setupLabel: "Load circular Earth orbit at 420 km",
     control: "velocity",
+    objective:
+      "Raise periapsis velocity above circular speed and observe the transition from a circle to an ellipse.",
+    expectedObservations: [
+      "The periapsis altitude stays at 420 km while speed increases.",
+      "The orbit changes from circular to elliptical.",
+      "Apoapsis altitude, period, and eccentricity grow as speed rises.",
+      "Periapsis speed stays higher than apoapsis speed.",
+    ],
     initialConditions: [
       "Central body: Earth",
       "Periapsis altitude: 420 km",
@@ -209,7 +228,7 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
       "Spacecraft mass: 1,000 kg",
     ],
     instructions: [
-      "Load the initial conditions. Note the circular speed and escape speed in the results panel.",
+      "Restart the experiment. Note the circular speed and escape speed in the results panel.",
       "Use the periapsis-speed control to add speed above circular speed: try about 7.9, 8.5, 9.5, and 10.0 km/s while the periapsis altitude stays at 420 km.",
       "After each change, record eccentricity, apoapsis altitude, period, and specific orbital energy. Watch the ellipse and the Velocity through one orbit graph.",
       "Compare periapsis and apoapsis speeds. Explain why the spacecraft slows down as it climbs away from Earth.",
@@ -239,6 +258,14 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
     },
     setupLabel: "Load circular Earth orbit at 420 km",
     control: "body",
+    objective:
+      "Compare circular orbital speed, period, and escape speed around Earth, the Moon, and Mars at the same 420 km altitude.",
+    expectedObservations: [
+      "The central body changes: Earth, then the Moon, then Mars.",
+      "The orbit radius changes because each body has a different mean radius.",
+      "Earth gives the fastest circular orbit; the Moon gives the slowest.",
+      "The Moon gives the longest period at this altitude.",
+    ],
     initialConditions: [
       "Central body: Earth",
       "Periapsis altitude: 420 km",
@@ -246,7 +273,7 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
       "Spacecraft mass: 1,000 kg",
     ],
     instructions: [
-      "Load the initial conditions and record Earth's circular speed, period, escape speed, and gravitational parameter μ from the results panel.",
+      "Restart the experiment and record Earth's circular speed, period, escape speed, and gravitational parameter μ from the results panel.",
       "Switch the central body to Moon, then Mars. Keep altitude at 420 km and eccentricity at 0.",
       "Notice that the orbit radius r = R + h changes with the body even though altitude stays fixed. Record R, μ, v, T, and v_esc for each body.",
       "Decide how the radius difference and the μ difference each push the speed and period, then open the sections below.",
@@ -274,6 +301,14 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
     },
     setupLabel: "Load elliptical Earth orbit at 420 km periapsis, e = 0.20",
     control: "eccentricity",
+    objective:
+      "Show how increasing eccentricity stretches apoapsis while periapsis stays fixed.",
+    expectedObservations: [
+      "Periapsis altitude stays at 420 km.",
+      "Apoapsis altitude and semi-major axis increase with eccentricity.",
+      "The orbital period grows as eccentricity rises.",
+      "The gap between periapsis speed and apoapsis speed widens.",
+    ],
     initialConditions: [
       "Central body: Earth",
       "Periapsis altitude: 420 km (held fixed)",
@@ -281,7 +316,7 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
       "Spacecraft mass: 1,000 kg",
     ],
     instructions: [
-      "Load the initial conditions. Record periapsis radius, apoapsis radius, semi-major axis, and period.",
+      "Restart the experiment. Record periapsis radius, apoapsis radius, semi-major axis, and period.",
       "Increase eccentricity in steps to 0.4, 0.6, 0.8, and 0.9. Keep periapsis altitude and central body fixed.",
       "At each step, compare r_p = a(1 − e) and r_a = a(1 + e). Check whether periapsis stays fixed while apoapsis grows.",
       "Watch the ellipse and the Velocity through one orbit graph. Explain why the speed range widens as e increases.",
@@ -294,6 +329,50 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
       "At e = 0.50, r_a = 20,373 km (14,002 km altitude), a = 13,582 km, and T = 262.5 min. Periapsis speed rises from 8.393 to 9.383 km/s while apoapsis speed falls from 5.595 to 3.128 km/s.",
       "At e = 0.90, r_a ≈ 129,029 km (122,658 km altitude), a = 67,910 km, and T ≈ 48.9 h. Small further increases in e near 1 would stretch apoapsis even more.",
       "Periapsis radius never changed because it was the fixed anchor. Apoapsis is r_p(1 + e)/(1 − e), which grows faster than linearly with e.",
+    ],
+  },
+  {
+    id: "escape-velocity",
+    index: "05",
+    title: "Approaching escape velocity",
+    question:
+      "How does the speed needed for a circular orbit compare with escape speed, and what happens as periapsis speed approaches escape speed?",
+    objective:
+      "Compare circular speed, escape speed, and the lab's bound-orbit limit, and explain why escape needs √2 times circular speed.",
+    setup: {
+      bodyId: "earth",
+      periapsisAltitudeKm: 420,
+      eccentricity: 0,
+      spacecraftMassKg: 1000,
+    },
+    setupLabel: "Load circular Earth orbit at 420 km",
+    control: "velocity",
+    initialConditions: [
+      "Central body: Earth",
+      "Periapsis altitude: 420 km",
+      "Eccentricity: 0 (circular)",
+      "Spacecraft mass: 1,000 kg",
+    ],
+    instructions: [
+      "Restart the experiment to load a circular orbit 420 km above Earth. Record circular speed and escape speed in the results panel.",
+      "Raise periapsis speed in steps, for example 7.9, 8.5, 9.5, 10.0, and 10.56 km/s. Keep periapsis altitude at 420 km.",
+      "At each step, record eccentricity, apoapsis altitude, period, and specific orbital energy. Watch the ellipse stretch and the energy approach zero.",
+      "Compare the largest allowed speed at e = 0.9 with escape speed. Explain why the lab stops at e = 0.9 instead of reaching e = 1.",
+      "Open the expected observations and explanation below to check your reasoning.",
+    ],
+    expectedObservations: [
+      "At 420 km altitude, circular speed is 7.661 km/s.",
+      "Escape speed at the same radius is 10.835 km/s, which is √2 times circular speed.",
+      "At e = 0.9 the speed reaches 10.560 km/s, about 97.5% of escape speed.",
+      "Specific energy rises toward zero but stays negative because the orbit is still bound.",
+    ],
+    expectedRelationship:
+      "At radius r, circular speed is v_c = √(μ/r) and escape speed is v_esc = √(2μ/r) = √2·v_c. Escape needs extra kinetic energy because the spacecraft must climb out of the gravity well. Specific orbital energy ε = v²/2 − μ/r is negative for a bound orbit and reaches zero at escape speed. At exactly escape speed the path is a parabola; above it the path is a hyperbola. The lab keeps 0 ≤ e ≤ 0.9 so apoapsis stays finite and visible. As e approaches 1, apoapsis and period grow without bound, while ε approaches zero from below. The e = 0.9 cutoff is a display limit, not a physical ceiling.",
+    resultsAndInterpretation: [
+      "At Earth with a 420 km periapsis, circular speed is 7.661 km/s and escape speed is 10.835 km/s (√2 × 7.661).",
+      "At e = 0.9, the maximum lab speed is 10.560 km/s. Apoapsis is about 122,658 km altitude, the period is about 48.9 hours, and specific energy is −2.93 MJ/kg.",
+      "Escape speed is still 0.275 km/s higher than the fastest bound orbit this lab allows. Unbound paths (e ≥ 1) are not simulated.",
+      "The percentage gap between current periapsis speed and escape speed is a useful check: it shrinks toward zero as e approaches 1.",
     ],
   },
 ] as const;

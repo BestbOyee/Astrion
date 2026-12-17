@@ -95,7 +95,7 @@ function PlannerField({
             setDraft(null);
             onCommit(Number(event.currentTarget.value));
           }}
-          className="h-1.5 min-w-0 flex-1 cursor-pointer accent-[#63d2ee]"
+          className="range-control min-w-0 flex-1"
         />
         <input
           id={id}

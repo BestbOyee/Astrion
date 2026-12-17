@@ -23,6 +23,7 @@ export function HeroOrbitVisual() {
       orbit: REFERENCE_ORBIT,
       initialTimeScale: 60,
       telemetryIntervalMs: 50,
+      autoPlay: false,
     });
 
   return (

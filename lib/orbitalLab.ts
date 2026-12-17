@@ -12,10 +12,6 @@ import {
   type LabParams,
 } from "@/content/orbitalLab";
 import {
-  secondsToHours,
-  secondsToMinutes,
-} from "@/modules/orbital-mechanics";
-import {
   circularOrbitSpeedMps,
   createBoundOrbitFromPeriapsis,
   eccentricityFromPeriapsisSpeed,
@@ -23,6 +19,7 @@ import {
   escapeVelocityMps,
   getCentralBody,
   gravitationalForceOnSpacecraftN,
+  joulesPerKilogramToMegajoulesPerKilogram,
   kilometresPerSecondToMetresPerSecond,
   kilometresToMetres,
   metresPerSecondToKilometresPerSecond,
@@ -31,6 +28,8 @@ import {
   orbitalPeriodSeconds,
   orbitSpeedProfile,
   periapsisSpeedForEccentricity,
+  secondsToHours,
+  secondsToMinutes,
   type BoundOrbit,
   type CentralBodyId,
 } from "@/modules/orbital-mechanics";
@@ -561,6 +560,215 @@ export function formatMuScientific(muM3S2: number): string {
     .map((character) => SUPERSCRIPTS[character] ?? character)
     .join("");
   return `${mantissa.toFixed(4)} × 10${exponentText}`;
+}
+
+export type LabResultMetricId =
+  | "period"
+  | "velocity"
+  | "apsides"
+  | "periapsis"
+  | "apoapsis"
+  | "eccentricity"
+  | "energy"
+  | "semiMajorAxis"
+  | "escapeVelocity"
+  | "force";
+
+export interface LabResultMetric {
+  id: LabResultMetricId;
+  label: string;
+  /** Calculated value with display units. */
+  value: string;
+  /** Short calculated context shown below the value. */
+  detail: string;
+  /** One-sentence meaning of the value. */
+  meaning: string;
+  equation: string;
+  units: string;
+  /** How this value responds to a change in the lab. */
+  effect: string;
+}
+
+export interface LabResultMetrics {
+  isCircular: boolean;
+  bodyName: string;
+  summary: string;
+  core: readonly LabResultMetric[];
+  extra: readonly LabResultMetric[];
+}
+
+/**
+ * Build the adaptive results panel from engine outputs. Circular orbits show
+ * one shared apsis value; elliptical orbits show separate periapsis and
+ * apoapsis values. No orbital quantity is recalculated here: this function
+ * only converts engine results for display and attaches explanatory copy.
+ */
+export function buildLabResultMetrics(
+  orbit: BoundOrbit,
+  params: LabParams,
+): LabResultMetrics {
+  const body = getCentralBody(orbit.bodyId);
+  const isCircular = orbit.classification === "circular";
+  const periodSeconds = orbit.periodSeconds;
+  const periodMinutes = secondsToMinutes(periodSeconds);
+  const periodHours = secondsToHours(periodSeconds);
+  const periapsisAltitudeKm = metresToKilometres(orbit.periapsisAltitudeM);
+  const apoapsisAltitudeKm = metresToKilometres(orbit.apoapsisAltitudeM);
+  const periapsisRadiusKm = metresToKilometres(orbit.periapsisRadiusM);
+  const apoapsisRadiusKm = metresToKilometres(orbit.apoapsisRadiusM);
+  const semiMajorAxisKm = metresToKilometres(orbit.semiMajorAxisM);
+  const periapsisSpeedKms = orbit.periapsisSpeedMps / 1000;
+  const apoapsisSpeedKms = orbit.apoapsisSpeedMps / 1000;
+  const circularSpeedKms =
+    circularOrbitSpeedMps(orbit.bodyId, orbit.periapsisRadiusM) / 1000;
+  const escapeSpeedKms =
+    escapeVelocityMps(orbit.bodyId, orbit.periapsisRadiusM) / 1000;
+  const energyMJPerKg = joulesPerKilogramToMegajoulesPerKilogram(
+    orbit.specificEnergyJPerKg,
+  );
+  const forceKn = newtonsToKilonewtons(
+    gravitationalForceOnSpacecraftN(
+      orbit.bodyId,
+      params.spacecraftMassKg,
+      orbit.periapsisRadiusM,
+    ),
+  );
+
+  const period: LabResultMetric = {
+    id: "period",
+    label: "Orbital period",
+    value: `${formatNumber(periodMinutes, 1)} min`,
+    detail: `${formatNumber(periodSeconds, 0)} s · ${formatNumber(periodHours, 2)} h`,
+    meaning: "Time for the spacecraft to complete one full orbit.",
+    equation: "T = 2π√(a³/μ)",
+    units: "minutes (SI: seconds); 60 s = 1 min",
+    effect: isCircular
+      ? "Raise the altitude: r grows, so the period grows. Switch to a body with larger μ: the period shrinks."
+      : "Increase eccentricity or altitude: a grows, so the period grows. The period depends on a, not on shape alone.",
+  };
+
+  const velocity: LabResultMetric = {
+    id: "velocity",
+    label: isCircular ? "Orbital velocity" : "Periapsis velocity",
+    value: `${formatFixed(periapsisSpeedKms, 3)} km/s`,
+    detail: isCircular
+      ? "Constant around this circular orbit"
+      : `Maximum speed · apoapsis ${formatFixed(apoapsisSpeedKms, 3)} km/s`,
+    meaning: isCircular
+      ? "The sideways speed that keeps the spacecraft at a constant radius."
+      : "The fastest point in the orbit, where the spacecraft is closest to the body.",
+    equation: isCircular
+      ? "v = √(μ/r)"
+      : "v_p = √(μ(1 + e)/r_p)",
+    units: "km/s (SI: m/s); 1 km/s = 1,000 m/s",
+    effect: isCircular
+      ? "Raising the altitude lowers circular speed. At the same altitude, a larger μ means a higher speed."
+      : "Raising periapsis velocity at a fixed periapsis altitude makes the ellipse longer and raises apoapsis.",
+  };
+
+  const apsides: LabResultMetric = {
+    id: "apsides",
+    label: "Periapsis / apoapsis altitude",
+    value: `${formatNumber(periapsisAltitudeKm, 0)} km`,
+    detail: `Circular: r_p = r_a = ${formatNumber(periapsisRadiusKm, 1)} km from centre`,
+    meaning: "For a circle, the closest and farthest points are the same radius.",
+    equation: "r_p = r_a = a = R + h",
+    units: "km above the body's mean spherical surface",
+    effect: "Raising the altitude moves the whole circle outward and lengthens the period. Add velocity to make a separate apoapsis.",
+  };
+
+  const periapsis: LabResultMetric = {
+    id: "periapsis",
+    label: "Periapsis altitude",
+    value: `${formatNumber(periapsisAltitudeKm, 0)} km`,
+    detail: `r_p = ${formatNumber(periapsisRadiusKm, 1)} km from centre · closest point`,
+    meaning: "The lowest altitude in the orbit, where the spacecraft moves fastest.",
+    equation: "r_p = a(1 − e)",
+    units: "km above the body's mean spherical surface",
+    effect: "Changing the altitude anchor moves periapsis. Increasing eccentricity at a fixed anchor keeps periapsis fixed and moves apoapsis.",
+  };
+
+  const apoapsis: LabResultMetric = {
+    id: "apoapsis",
+    label: "Apoapsis altitude",
+    value: `${formatNumber(apoapsisAltitudeKm, 0)} km`,
+    detail: `r_a = ${formatNumber(apoapsisRadiusKm, 1)} km from centre · ${formatFixed(apoapsisSpeedKms, 3)} km/s`,
+    meaning: "The highest altitude in the orbit, where the spacecraft moves slowest.",
+    equation: "r_a = a(1 + e)",
+    units: "km above the body's mean spherical surface",
+    effect: "Raising periapsis velocity or eccentricity at a fixed periapsis moves apoapsis farther out and lengthens the orbit.",
+  };
+
+  const eccentricity: LabResultMetric = {
+    id: "eccentricity",
+    label: "Eccentricity",
+    value: formatFixed(orbit.eccentricity, 3),
+    detail: isCircular
+      ? "Circular orbit: e = 0"
+      : `r_a / r_p = ${formatFixed(apoapsisRadiusKm / periapsisRadiusKm, 2)}`,
+    meaning: "A unitless number that describes how stretched the orbit is.",
+    equation: "e = (r_a − r_p) / (r_a + r_p)",
+    units: "unitless; 0 is a circle, 0 < e < 1 is a bound ellipse (lab maximum 0.9)",
+    effect: "At a fixed periapsis, raising eccentricity moves apoapsis outward, raises semi-major axis, and lengthens the period.",
+  };
+
+  const energy: LabResultMetric = {
+    id: "energy",
+    label: "Specific orbital energy",
+    value: `${formatNumber(energyMJPerKg, 2)} MJ/kg`,
+    detail: "Negative value → bound orbit",
+    meaning: "Total mechanical energy per kilogram of spacecraft mass. Its sign shows whether the orbit is bound.",
+    equation: "ε = v²/2 − μ/r = −μ/(2a)",
+    units: "MJ/kg (SI: J/kg); 1 MJ/kg = 1,000,000 J/kg",
+    effect: "Adding speed raises ε toward zero and makes the orbit larger. A bound orbit always has ε < 0; escape has ε = 0.",
+  };
+
+  const core: LabResultMetric[] = isCircular
+    ? [period, velocity, apsides, eccentricity, energy]
+    : [period, velocity, periapsis, apoapsis, eccentricity, energy];
+
+  const extra: LabResultMetric[] = [
+    {
+      id: "semiMajorAxis",
+      label: "Semi-major axis",
+      value: `${formatNumber(semiMajorAxisKm, 1)} km`,
+      detail: "Half the longest diameter of the orbit",
+      meaning: "Average of the periapsis and apoapsis distances from the body centre. It sets the period.",
+      equation: "a = (r_p + r_a) / 2;  T = 2π√(a³/μ)",
+      units: "km from the body centre",
+      effect: "Increasing a lengthens the period. For a circular orbit, a equals the orbit radius.",
+    },
+    {
+      id: "escapeVelocity",
+      label: "Escape velocity",
+      value: `${formatFixed(escapeSpeedKms, 3)} km/s`,
+      detail: `At periapsis radius · √2 × ${formatFixed(circularSpeedKms, 3)} km/s circular speed`,
+      meaning: "Minimum speed needed to leave the body on an unbound path. It is shown for comparison only.",
+      equation: "v_esc = √(2μ/r_p)",
+      units: "km/s (SI: m/s)",
+      effect: `Raising altitude lowers escape speed. This lab stops at e = ${formatFixed(LAB_ECCENTRICITY_LIMITS.max, 1)} and does not simulate unbound orbits.`,
+    },
+    {
+      id: "force",
+      label: "Gravitational force",
+      value: `${formatNumber(forceKn, 2)} kN`,
+      detail: isCircular
+        ? `At every point · ${formatNumber(params.spacecraftMassKg, 0)} kg spacecraft`
+        : `At periapsis (strongest) · ${formatNumber(params.spacecraftMassKg, 0)} kg spacecraft`,
+      meaning: "The gravitational pull on the spacecraft. More mass means more force, but not a different orbit.",
+      equation: "F = G·m₁·m₂ / r²",
+      units: "kN (SI: N); 1 kN = 1,000 N",
+      effect: "Force falls with distance squared and scales with spacecraft mass. Mass cancels from speed, period, and energy, so it does not change the orbit shape.",
+    },
+  ];
+
+  return {
+    isCircular,
+    bodyName: body.name,
+    summary: `${body.name} · ${isCircular ? "circular" : "elliptical"} orbit · e = ${formatFixed(orbit.eccentricity, 3)}`,
+    core,
+    extra,
+  };
 }
 
 export function describeOrbitHeadline(orbit: BoundOrbit): string {

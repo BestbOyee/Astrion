@@ -9,7 +9,7 @@ import { getLabMissionTransfer } from "@/lib/missionTransfer";
 export const metadata: Metadata = {
   title: "Orbital mechanics lab",
   description:
-    "Interactive orbital mechanics laboratory with a validated SI calculation engine, Keplerian propagation, circular and elliptical orbits around Earth, the Moon, and Mars, transfer and plane-change planning, local saved investigations, calculated results, scientific graphs, and four guided experiments.",
+    "Interactive orbital mechanics laboratory with a validated SI calculation engine, Keplerian propagation, circular and elliptical orbits around Earth, the Moon, and Mars, synchronized 3D and 2D views, contextual results, scientific graphs, transfer planning, local saved investigations, and five guided experiments.",
 };
 
 async function OrbitalLabWithTransfer({
@@ -30,8 +30,8 @@ export default function OrbitalMechanicsLabPage({
 }) {
   return (
     <div className="page-glow border-b border-line/60">
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
-        <header className="mb-7 flex flex-col gap-5 lg:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <div className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-10 lg:py-12">
+        <header className="mb-6 flex flex-col gap-5 lg:mb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-signal">
               <Link
@@ -49,9 +49,9 @@ export default function OrbitalMechanicsLabPage({
               Orbital mechanics lab
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
-              Change altitude, eccentricity, or the central body and watch the
-              orbit respond. Try the guided experiments, plan a transfer, and
-              see every result calculated from the same SI engine.
+              Change altitude, velocity, eccentricity, or the central body.
+              Watch the orbit, calculated results, and graphs update together.
+              Each value comes from the same validated SI two-body engine.
             </p>
           </div>
 
@@ -64,9 +64,14 @@ export default function OrbitalMechanicsLabPage({
               SI engine · validated inputs
             </Badge>
             <p className="text-xs leading-5 text-dim">
-              Idealized two-body model. Bound orbits only; atmospheric drag,
-              oblateness, third-body effects, and thrust are omitted. Not a
-              full real-world mission simulation.
+              <span className="sm:hidden">
+                Idealized two-body model. Not live tracking.
+              </span>
+              <span className="hidden sm:inline">
+                Idealized two-body model. Bound orbits only; atmospheric drag,
+                oblateness, third-body effects, and thrust are omitted. Not a
+                full real-world mission simulation.
+              </span>
             </p>
           </div>
         </header>

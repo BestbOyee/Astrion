@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ComponentType } from "react";
 import {
   PRIMARY_SECTIONS,
+  getSecondaryTools,
   type PrimarySectionId,
 } from "@/content/navigation";
 import { ArrowRightIcon, BookOpenIcon, FlaskIcon, OrbitIcon, type IconProps } from "@/components/ui/Icons";
@@ -42,9 +43,7 @@ export function JourneySection() {
         <ol className="mt-8 grid gap-4 lg:grid-cols-3">
           {PRIMARY_SECTIONS.map((section) => {
             const Icon = PRIMARY_ICONS[section.id];
-            const secondaryTools = section.tools.filter(
-              (tool) => tool.href !== section.href,
-            );
+            const secondaryTools = getSecondaryTools(section);
 
             return (
               <li key={section.id} className="min-w-0">

@@ -8,6 +8,7 @@ import {
 } from "@/content/orbitalLab";
 import {
   buildLabDrafts,
+  buildLabResultMetrics,
   circularAltitudeSweep,
   circularPeriapsisSpeedMps,
   deriveLabOrbit,
@@ -28,6 +29,7 @@ import {
 } from "@/lib/orbitalLab";
 import {
   circularOrbitSpeedMps,
+  escapeVelocityMps,
   getCentralBody,
   gravitationalForceOnSpacecraftN,
   metresToKilometres,
@@ -491,8 +493,95 @@ describe("orbital lab charts and explanations", () => {
     expect(reset.paragraphs.join(" ")).toContain("returned to their defaults");
   });
 
-  it("defines four complete guided experiments with valid setups", () => {
-    expect(GUIDED_EXPERIMENTS.length).toBeGreaterThanOrEqual(4);
+  it("adapts result cards for circular and elliptical orbits with engine values", () => {
+    const circularOrbit = deriveLabOrbit(DEFAULT_LAB_PARAMS);
+    const circular = buildLabResultMetrics(circularOrbit, DEFAULT_LAB_PARAMS);
+    expect(circular.isCircular).toBe(true);
+    expect(circular.bodyName).toBe("Earth");
+    expect(circular.core.map((metric) => metric.id)).toEqual([
+      "period",
+      "velocity",
+      "apsides",
+      "eccentricity",
+      "energy",
+    ]);
+    expect(
+      circular.core.find((metric) => metric.id === "apsides")?.label,
+    ).toBe("Periapsis / apoapsis altitude");
+    expect(
+      circular.core.find((metric) => metric.id === "velocity")?.value,
+    ).toBe("7.661 km/s");
+    expect(
+      circular.core.find((metric) => metric.id === "period")?.value,
+    ).toBe("92.8 min");
+    expect(
+      circular.core.find((metric) => metric.id === "energy")?.value,
+    ).toBe("-29.35 MJ/kg");
+
+    const ellipseParams = withEccentricity(DEFAULT_LAB_PARAMS, 0.5);
+    const ellipseOrbit = deriveLabOrbit(ellipseParams);
+    const ellipse = buildLabResultMetrics(ellipseOrbit, ellipseParams);
+    expect(ellipse.isCircular).toBe(false);
+    expect(ellipse.core.map((metric) => metric.id)).toEqual([
+      "period",
+      "velocity",
+      "periapsis",
+      "apoapsis",
+      "eccentricity",
+      "energy",
+    ]);
+    expect(ellipse.core.find((metric) => metric.id === "velocity")?.label).toBe(
+      "Periapsis velocity",
+    );
+    expect(ellipse.core.find((metric) => metric.id === "velocity")?.value).toBe(
+      "9.383 km/s",
+    );
+    expect(ellipse.core.find((metric) => metric.id === "apoapsis")?.value).toBe(
+      "14,002 km",
+    );
+    expect(ellipse.core.find((metric) => metric.id === "period")?.value).toBe(
+      "262.5 min",
+    );
+    expect(ellipse.core.find((metric) => metric.id === "energy")?.value).toBe(
+      "-14.67 MJ/kg",
+    );
+    expect(ellipse.core.find((metric) => metric.id === "eccentricity")?.value).toBe(
+      "0.500",
+    );
+
+    // Every card carries explanatory copy, equations, and units.
+    for (const metric of [...circular.core, ...circular.extra, ...ellipse.core]) {
+      expect(metric.meaning.length).toBeGreaterThan(20);
+      expect(metric.equation.length).toBeGreaterThan(3);
+      expect(metric.units.length).toBeGreaterThan(3);
+      expect(metric.effect.length).toBeGreaterThan(20);
+    }
+
+    // Extra values come from the same engine functions, not new UI formulas.
+    const escapeKms = escapeVelocityMps(
+      ellipseOrbit.bodyId,
+      ellipseOrbit.periapsisRadiusM,
+    ) / 1000;
+    const forceKn = newtonsToKilonewtons(
+      gravitationalForceOnSpacecraftN(
+        ellipseOrbit.bodyId,
+        ellipseParams.spacecraftMassKg,
+        ellipseOrbit.periapsisRadiusM,
+      ),
+    );
+    expect(
+      ellipse.extra.find((metric) => metric.id === "escapeVelocity")?.value,
+    ).toContain(escapeKms.toFixed(3));
+    expect(
+      ellipse.extra.find((metric) => metric.id === "force")?.value,
+    ).toContain(forceKn.toFixed(2));
+    expect(
+      ellipse.extra.find((metric) => metric.id === "semiMajorAxis")?.value,
+    ).toBe("13,582.0 km");
+  });
+
+  it("defines five complete guided experiments with valid setups", () => {
+    expect(GUIDED_EXPERIMENTS).toHaveLength(5);
     const ids = new Set(GUIDED_EXPERIMENTS.map((experiment) => experiment.id));
     expect(ids.size).toBe(GUIDED_EXPERIMENTS.length);
     const controls = GUIDED_EXPERIMENTS.map((experiment) => experiment.control);
@@ -502,9 +591,11 @@ describe("orbital lab charts and explanations", () => {
 
     for (const experiment of GUIDED_EXPERIMENTS) {
       expect(experiment.title.length).toBeGreaterThan(8);
+      expect(experiment.objective.length).toBeGreaterThan(30);
       expect(experiment.question.endsWith("?")).toBe(true);
       expect(experiment.initialConditions.length).toBeGreaterThanOrEqual(3);
       expect(experiment.instructions.length).toBeGreaterThanOrEqual(3);
+      expect(experiment.expectedObservations.length).toBeGreaterThanOrEqual(3);
       expect(experiment.expectedRelationship.length).toBeGreaterThan(80);
       expect(experiment.resultsAndInterpretation.length).toBeGreaterThanOrEqual(3);
       expect(experiment.setupLabel.length).toBeGreaterThan(8);
@@ -525,6 +616,7 @@ describe("orbital lab charts and explanations", () => {
       eccentricity: 0,
       spacecraftMassKg: 1000,
     });
+    expect(altitudeExperiment?.title).toBe("Circular orbit and altitude");
     const bodyExperiment = GUIDED_EXPERIMENTS.find(
       (experiment) => experiment.control === "body",
     );
@@ -534,5 +626,25 @@ describe("orbital lab charts and explanations", () => {
       expect(bodyExperiment?.setup.periapsisAltitudeKm).toBeGreaterThanOrEqual(limit.min);
       expect(bodyExperiment?.setup.periapsisAltitudeKm).toBeLessThanOrEqual(limit.max);
     }
+
+    const escapeExperiment = GUIDED_EXPERIMENTS.find(
+      (experiment) => experiment.id === "escape-velocity",
+    );
+    expect(escapeExperiment?.control).toBe("velocity");
+    expect(escapeExperiment?.setup).toEqual({
+      bodyId: "earth",
+      periapsisAltitudeKm: 420,
+      eccentricity: 0,
+      spacecraftMassKg: 1000,
+    });
+    // The lab's e = 0.9 limit stays below escape speed for the experiment setup.
+    const maxBoundSpeedKms = maxBoundPeriapsisSpeedMps(escapeExperiment!.setup) / 1000;
+    const escapeKms =
+      escapeVelocityMps(
+        escapeExperiment!.setup.bodyId,
+        deriveLabOrbit(escapeExperiment!.setup).periapsisRadiusM,
+      ) / 1000;
+    expect(maxBoundSpeedKms).toBeLessThan(escapeKms);
+    expect(maxBoundSpeedKms).toBeCloseTo(10.56, 2);
   });
 });

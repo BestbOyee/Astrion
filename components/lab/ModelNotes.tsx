@@ -57,7 +57,9 @@ export function ModelNotes() {
             The central body is a fixed, spherically symmetric point mass and
             the spacecraft is a test particle. The orbit plane is fixed in
             inertial space with periapsis on the +x axis; the focus is at the
-            body centre.
+            body centre. This is an educational calculation, not live
+            spacecraft tracking, an ephemeris, or a precise real-time mission
+            prediction.
           </li>
           <li>
             <span className="text-frost">Effects omitted.</span> Atmospheric
@@ -71,8 +73,10 @@ export function ModelNotes() {
             accepts 0 ≤ e &lt; 1; the lab limits eccentricity to 0.9 so
             apoapsis stays finite and visible. Escape speed is calculated for
             comparison, but parabolic and hyperbolic trajectories are not
-            simulated. An e = 0 orbit is labeled circular; eccentricities below
-            0.000001 are treated as circular for that label only.
+            simulated. Guided experiment 05 compares escape speed with this
+            bound-orbit limit. An e = 0 orbit is labeled circular;
+            eccentricities below 0.000001 are treated as circular for that
+            label only.
           </li>
           <li>
             <span className="text-frost">Bodies and altitude.</span> Each
@@ -101,12 +105,16 @@ export function ModelNotes() {
           </li>
           <li>
             <span className="text-frost">Display and viewport.</span>{" "}
-            Orbit distances in the viewport use one scene unit per central-body
-            mean radius, so the drawn ellipse matches the model relative to the
-            sphere. The spacecraft marker, labels, and apsides markers are
-            enlarged for visibility and are not to scale. The 2D SVG fallback
-            is a schematic. No ground-track, body rotation, or orbital-plane
-            orientation model is included on this page.
+            Orbit distances in the 3D viewport use one scene unit per
+            central-body mean radius, so the drawn ellipse matches the model
+            relative to the sphere. The spacecraft marker, labels, and apsides
+            markers are enlarged for visibility and are not to scale. Use the
+            viewport&apos;s 2D view button to switch to the SVG schematic at
+            any time; it uses the same orbit and simulation clock but is not a
+            measuring diagram. The 3D scene also draws a decorative star field
+            that is not part of the orbital model. No ground-track, body
+            rotation, or orbital-plane orientation model is included on this
+            page.
           </li>
           <li>
             <span className="text-frost">Time controls.</span> Simulation speed

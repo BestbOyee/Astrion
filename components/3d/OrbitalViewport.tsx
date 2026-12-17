@@ -10,6 +10,7 @@ import { Earth } from "./Earth";
 import { OrbitPath } from "./OrbitPath";
 import { Satellite } from "./Satellite";
 import { Starfield } from "./Starfield";
+import { useCameraKeyboard } from "./useCameraKeyboard";
 
 /** One scene unit is one Earth radius; camera sits about 5 radii from Earth. */
 const INITIAL_CAMERA_POSITION: [number, number, number] = [2.6, 1.05, 4.25];
@@ -34,6 +35,8 @@ function CameraController({ resetSignal }: CameraControllerProps) {
   const camera = useThree((state) => state.camera);
   const invalidate = useThree((state) => state.invalidate);
   const hasMounted = useRef(false);
+
+  useCameraKeyboard(controlsRef);
 
   useEffect(() => {
     if (!hasMounted.current) {
@@ -139,10 +142,14 @@ function OrbitalViewportComponent({
       // Touch drags on the globe rotate or zoom the camera; they must not
       // scroll the page. OrbitControls also sets this, but keep it explicit.
       style={{ touchAction: "none" }}
+      className="rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
+      data-camera-keyboard
+      tabIndex={0}
       onCreated={({ gl }) => {
         gl.setClearColor(0x000000, 0);
       }}
-      role="img"
+      role="application"
+      aria-roledescription="interactive 3D view"
       aria-describedby="viewport-help"
       aria-label={`3D scene of Earth with ${satellites.length} satellites on circular low Earth model orbits: ${satelliteNames}. Simulated position and orbital data are available in the satellite information panel.`}
     >

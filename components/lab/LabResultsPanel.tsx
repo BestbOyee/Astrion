@@ -1,137 +1,88 @@
 "use client";
 
 import { Badge } from "@/components/ui/Badge";
-import { formatFixed, formatNumber } from "@/lib/format";
-import {
-  circularOrbitSpeedMps,
-  escapeVelocityMps,
-  getCentralBody,
-  gravitationalForceOnSpacecraftN,
-  joulesPerKilogramToMegajoulesPerKilogram,
-  metresToKilometres,
-  newtonsToKilonewtons,
-  secondsToHours,
-  secondsToMinutes,
-  type BoundOrbit,
-} from "@/modules/orbital-mechanics";
+import { ChevronDownIcon } from "@/components/ui/Icons";
 import type { LabParams } from "@/content/orbitalLab";
+import { formatFixed } from "@/lib/format";
+import {
+  buildLabResultMetrics,
+  type LabResultMetric,
+} from "@/lib/orbitalLab";
+import type { BoundOrbit } from "@/modules/orbital-mechanics";
 
 interface LabResultsPanelProps {
   orbit: BoundOrbit;
   params: LabParams;
 }
 
-interface ResultMetric {
-  label: string;
-  value: string;
-  detail: string;
+function ResultCard({ metric }: { metric: LabResultMetric }) {
+  return (
+    <div className="min-w-0 bg-[#060d18]/90 px-4 py-4 sm:px-5">
+      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+        {metric.label}
+      </dt>
+      <dd className="mt-1.5 break-words font-mono text-[15px] tabular-nums leading-6 text-frost sm:text-base">
+        {metric.value}
+      </dd>
+      <dd className="mt-1 text-[11px] leading-5 text-dim">{metric.detail}</dd>
+      <dd className="mt-2 text-xs leading-5 text-mist">{metric.meaning}</dd>
+      <dd className="mt-2.5">
+        <details className="group">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm text-[11px] font-medium text-signal transition-colors hover:text-signal-strong [&::-webkit-details-marker]:hidden">
+            Equation and how it changes
+            <ChevronDownIcon className="h-3.5 w-3.5 shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="mt-2 space-y-1.5 border-l border-signal/25 pl-2.5 text-[11px] leading-5 text-mist">
+            <p>
+              <span className="font-medium text-frost">Equation:</span>{" "}
+              <span className="font-mono text-frost">{metric.equation}</span>
+            </p>
+            <p>
+              <span className="font-medium text-frost">Units:</span>{" "}
+              {metric.units}
+            </p>
+            <p>
+              <span className="font-medium text-frost">When you change it:</span>{" "}
+              {metric.effect}
+            </p>
+          </div>
+        </details>
+      </dd>
+    </div>
+  );
 }
 
 /**
- * Results panel. Every figure is calculated from the current orbit and
- * spacecraft mass; nothing here is copied from stored example data.
+ * Adaptive results panel. Core cards show the values that matter for the
+ * current orbit shape: a circle has one shared periapsis/apoapsis value,
+ * while an ellipse has separate periapsis and apoapsis cards. Every figure
+ * comes from the SI engine; explanations are attached without new formulas.
  */
 export function LabResultsPanel({ orbit, params }: LabResultsPanelProps) {
-  const body = getCentralBody(orbit.bodyId);
-  const isCircular = orbit.classification === "circular";
-
-  const periodSeconds = orbit.periodSeconds;
-  const periodMinutes = secondsToMinutes(periodSeconds);
-  const periodHours = secondsToHours(periodSeconds);
-
-  const periapsisAltitudeKm = metresToKilometres(orbit.periapsisAltitudeM);
-  const apoapsisAltitudeKm = metresToKilometres(orbit.apoapsisAltitudeM);
-  const periapsisRadiusKm = metresToKilometres(orbit.periapsisRadiusM);
-  const apoapsisRadiusKm = metresToKilometres(orbit.apoapsisRadiusM);
-  const semiMajorAxisKm = metresToKilometres(orbit.semiMajorAxisM);
-  const periapsisSpeedKms = orbit.periapsisSpeedMps / 1000;
-  const apoapsisSpeedKms = orbit.apoapsisSpeedMps / 1000;
-  const circularSpeedKms = circularOrbitSpeedMps(orbit.bodyId, orbit.periapsisRadiusM) / 1000;
-  const escapeSpeedKms = escapeVelocityMps(orbit.bodyId, orbit.periapsisRadiusM) / 1000;
-  const energyMJPerKg = joulesPerKilogramToMegajoulesPerKilogram(
-    orbit.specificEnergyJPerKg,
-  );
-  const forceKn = newtonsToKilonewtons(
-    gravitationalForceOnSpacecraftN(
-      orbit.bodyId,
-      params.spacecraftMassKg,
-      orbit.periapsisRadiusM,
-    ),
-  );
-
-  const metrics: readonly ResultMetric[] = [
-    {
-      label: "Orbital velocity",
-      value: `${formatFixed(periapsisSpeedKms, 3)} km/s`,
-      detail: isCircular
-        ? "Constant around a circular orbit"
-        : `Periapsis speed (maximum) · apoapsis ${formatFixed(apoapsisSpeedKms, 3)} km/s`,
-    },
-    {
-      label: "Orbital period",
-      value: `${formatNumber(periodMinutes, 1)} min`,
-      detail: `${formatNumber(periodSeconds, 0)} s · ${formatNumber(periodHours, 2)} h`,
-    },
-    {
-      label: "Escape velocity",
-      value: `${formatFixed(escapeSpeedKms, 3)} km/s`,
-      detail: `At periapsis radius · √2 × ${formatFixed(circularSpeedKms, 3)} km/s circular`,
-    },
-    {
-      label: "Specific orbital energy",
-      value: `${formatNumber(energyMJPerKg, 2)} MJ/kg`,
-      detail: "Negative value → bound orbit · ε = −μ/(2a)",
-    },
-    {
-      label: "Periapsis",
-      value: `${formatNumber(periapsisAltitudeKm, 0)} km altitude`,
-      detail: `r_p = ${formatNumber(periapsisRadiusKm, 1)} km from centre · ${formatFixed(periapsisSpeedKms, 3)} km/s`,
-    },
-    {
-      label: "Apoapsis",
-      value: `${formatNumber(apoapsisAltitudeKm, 0)} km altitude`,
-      detail: isCircular
-        ? `Circular: r_a = r_p = ${formatNumber(apoapsisRadiusKm, 1)} km`
-        : `r_a = ${formatNumber(apoapsisRadiusKm, 1)} km from centre · ${formatFixed(apoapsisSpeedKms, 3)} km/s`,
-    },
-    {
-      label: "Semi-major axis",
-      value: `${formatNumber(semiMajorAxisKm, 1)} km`,
-      detail: `e = ${formatFixed(orbit.eccentricity, 3)} · a = (r_p + r_a) / 2`,
-    },
-    {
-      label: "Gravitational force",
-      value: `${formatNumber(forceKn, 2)} kN`,
-      detail: isCircular
-        ? `At every point · ${formatNumber(params.spacecraftMassKg, 0)} kg spacecraft`
-        : `At periapsis (strongest) · ${formatNumber(params.spacecraftMassKg, 0)} kg spacecraft`,
-    },
-  ];
+  const results = buildLabResultMetrics(orbit, params);
 
   return (
     <section
       aria-labelledby="lab-results-heading"
       className="overflow-hidden rounded-2xl border border-line/80 bg-panel/70"
     >
-      <div className="flex flex-col gap-3 border-b border-line/60 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-        <div>
+      <div className="flex flex-col gap-3 border-b border-line/60 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
+        <div className="min-w-0">
           <h2
             id="lab-results-heading"
             className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-dim"
           >
             Calculated results
           </h2>
-          <p className="mt-1.5 text-xs leading-5 text-mist">
-            Calculated by the SI engine around {body.name}. Every readout
-            updates with each valid input.
+          <p className="mt-1.5 max-w-xl text-xs leading-5 text-mist">
+            From the SI two-body model around {results.bodyName}. Every value
+            updates with each valid input. Open a result for its equation,
+            units, and effect of changes.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
-            Orbital classification
-          </span>
-          <Badge tone={isCircular ? "signal" : "neutral"}>
-            {isCircular ? "Circular orbit" : "Elliptical orbit"}
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+          <Badge tone={results.isCircular ? "signal" : "neutral"}>
+            {results.isCircular ? "Circular orbit" : "Elliptical orbit"}
           </Badge>
           <span className="font-mono text-[11px] tabular-nums text-mist">
             e = {formatFixed(orbit.eccentricity, 3)}
@@ -139,22 +90,54 @@ export function LabResultsPanel({ orbit, params }: LabResultsPanelProps) {
         </div>
       </div>
 
-      <dl className="grid grid-cols-2 gap-px bg-line/60 sm:grid-cols-4">
-        {metrics.map((metric) => (
-          <div
-            key={metric.label}
-            className="min-w-0 bg-[#060d18]/90 px-4 py-4 sm:px-5"
-          >
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
-              {metric.label}
-            </dt>
-            <dd className="mt-1.5 font-mono text-[15px] tabular-nums leading-6 text-frost">
-              {metric.value}
-            </dd>
-            <dd className="mt-1 text-[11px] leading-5 text-dim">{metric.detail}</dd>
-          </div>
+      <dl className="grid grid-cols-1 gap-px bg-line/60 min-[360px]:grid-cols-2 lg:grid-cols-3">
+        {results.core.map((metric) => (
+          <ResultCard key={metric.id} metric={metric} />
         ))}
       </dl>
+
+      <details className="group border-t border-line/60 bg-[#060d18]/70">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-xs font-medium text-mist transition-colors hover:bg-white/[0.025] hover:text-frost sm:px-5">
+          <span>
+            More calculated values
+            <span className="ml-2 font-normal text-dim">
+              semi-major axis · escape velocity · gravity
+            </span>
+          </span>
+          <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="border-t border-line/60 px-4 py-4 sm:px-5 sm:py-5">
+          <dl className="grid gap-3 sm:grid-cols-3">
+            {results.extra.map((metric) => (
+              <div
+                key={metric.id}
+                className="min-w-0 rounded-xl border border-line/70 bg-abyss/45 px-3.5 py-3.5"
+              >
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+                  {metric.label}
+                </dt>
+                <dd className="mt-1.5 break-words font-mono text-sm tabular-nums leading-6 text-frost">
+                  {metric.value}
+                </dd>
+                <dd className="mt-1 text-[11px] leading-5 text-dim">
+                  {metric.detail}
+                </dd>
+                <dd className="mt-2 text-[11px] leading-5 text-mist">
+                  {metric.meaning}
+                </dd>
+                <dd className="mt-1.5 font-mono text-[10px] leading-5 text-dim">
+                  {metric.equation} · {metric.units}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-[11px] leading-5 text-dim">
+            Escape velocity is calculated for comparison only. This lab
+            simulates bound orbits (0 ≤ e ≤ 0.9). Semi-major axis and
+            gravitational force come from the same engine as the result cards.
+          </p>
+        </div>
+      </details>
     </section>
   );
 }

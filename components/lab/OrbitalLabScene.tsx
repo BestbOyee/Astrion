@@ -24,6 +24,8 @@ import {
   type ManeuverPath,
   type TransferPlan,
 } from "@/modules/orbital-mechanics";
+import { Starfield } from "@/components/3d/Starfield";
+import { useCameraKeyboard } from "@/components/3d/useCameraKeyboard";
 import type { OrbitViewSettings } from "./viewTypes";
 
 const FOV_DEG = 38;
@@ -121,15 +123,16 @@ function CentralBody({ bodyId }: { bodyId: CentralBodyId }) {
         )}
       </Suspense>
 
-      {/* Subtle rim shell for visual separation from the space background. */}
-      <mesh scale={1.045}>
+      {/* Subtle atmosphere rim so the body reads clearly against deep space. */}
+      <mesh scale={1.065}>
         <sphereGeometry args={[1, 48, 32]} />
         <meshBasicMaterial
           color={visual.glowColor}
           transparent
-          opacity={0.12}
+          opacity={bodyId === "earth" ? 0.2 : 0.13}
           side={THREE.BackSide}
           depthWrite={false}
+          blending={THREE.AdditiveBlending}
           toneMapped={false}
         />
       </mesh>
@@ -154,6 +157,8 @@ function CameraController({ viewDistance, resetSignal }: CameraControllerProps) 
   const camera = useThree((state) => state.camera);
   const invalidate = useThree((state) => state.invalidate);
   const lastResetSignal = useRef(resetSignal);
+
+  useCameraKeyboard(controlsRef);
 
   useLayoutEffect(() => {
     const controls = controlsRef.current;
@@ -211,8 +216,8 @@ function OrbitTrail({
         return new THREE.Vector3(x, 0, z);
       });
     const curve = new THREE.CatmullRomCurve3(points, true, "centripetal");
-    const tubeRadius = Math.min(0.16, Math.max(0.007, viewDistance * 0.0022));
-    return new THREE.TubeGeometry(curve, 280, tubeRadius, 6, true);
+    const tubeRadius = Math.min(0.032, Math.max(0.011, viewDistance * 0.0024));
+    return new THREE.TubeGeometry(curve, 300, tubeRadius, 8, true);
   }, [orbit, viewDistance]);
 
   useEffect(() => () => geometry.dispose(), [geometry]);
@@ -220,9 +225,9 @@ function OrbitTrail({
   return (
     <mesh geometry={geometry} name="Orbit trajectory" renderOrder={1}>
       <meshBasicMaterial
-        color="#7fe0f7"
+        color="#8ce8fb"
         transparent
-        opacity={0.92}
+        opacity={0.96}
         depthWrite={false}
         toneMapped={false}
       />
@@ -248,10 +253,10 @@ function ManeuverTrail({
       });
     const curve = new THREE.CatmullRomCurve3(points, true, "centripetal");
     const tubeRadius = Math.min(
-      0.1,
-      Math.max(0.004, viewDistance * 0.0014),
+      0.022,
+      Math.max(0.008, viewDistance * 0.0018),
     );
-    return new THREE.TubeGeometry(curve, 240, tubeRadius, 6, true);
+    return new THREE.TubeGeometry(curve, 260, tubeRadius, 8, true);
   }, [path, viewDistance]);
 
   useEffect(() => () => geometry.dispose(), [geometry]);
@@ -306,7 +311,7 @@ function ApsidesMarkers({
   const radiusUnits = orbit.bodyMeanRadiusM;
   const periapsisX = orbit.periapsisRadiusM / radiusUnits;
   const apoapsisX = -orbit.apoapsisRadiusM / radiusUnits;
-  const markerRadius = viewDistance * 0.009;
+  const markerRadius = Math.min(0.22, Math.max(0.04, viewDistance * 0.009));
   const labelOffset = markerRadius * 3.2;
 
   return (
@@ -433,8 +438,9 @@ function SpacecraftMarker({
 }) {
   const groupRef = useRef<THREE.Group>(null);
   // Marker size tracks the fitted view distance so it stays readable at every
-  // orbit scale. Orbit geometry remains to scale; the marker is not to scale.
-  const markerScale = viewDistance * 0.06;
+  // orbit scale. The cap stops the marker from dominating wide ellipses. Orbit
+  // geometry remains to scale; the marker is not to scale.
+  const markerScale = Math.min(1.35, Math.max(0.22, viewDistance * 0.055));
 
   const updatePosition = () => {
     const group = groupRef.current;
@@ -617,12 +623,16 @@ function OrbitalLabSceneComponent({
         powerPreference: "high-performance",
       }}
       style={{ touchAction: "none" }}
+      className="rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
+      data-camera-keyboard
+      tabIndex={0}
       onCreated={({ gl }) => {
         gl.setClearColor(0x000000, 0);
       }}
-      role="img"
+      role="application"
+      aria-roledescription="interactive 3D view"
       aria-describedby="lab-viewport-help"
-      aria-label={`${sceneLabel} Drag to rotate the camera; scroll or pinch to zoom. Simulated position and calculated results are in the overlay and results panel.`}
+      aria-label={`${sceneLabel} Drag or use the arrow keys to rotate the camera; scroll, pinch, or use plus and minus to zoom. Simulated position and calculated results are in the overlay and results panel.`}
     >
       <SceneInvalidator
         invalidateSignal={invalidateSignal}
@@ -636,15 +646,17 @@ function OrbitalLabSceneComponent({
         resetSignal={resetViewSignal}
       />
 
-      <ambientLight intensity={0.55} />
+      <Starfield count={650} />
+
+      <ambientLight intensity={0.5} />
       <directionalLight
         position={[5, 3.5, 4]}
-        intensity={2.5}
+        intensity={2.6}
         color="#fff4e2"
       />
       <directionalLight
         position={[-4, -2.5, -3]}
-        intensity={0.3}
+        intensity={0.35}
         color="#4a86c8"
       />
 

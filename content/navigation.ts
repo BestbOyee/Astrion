@@ -66,7 +66,7 @@ export const PRIMARY_SECTIONS: readonly PrimarySection[] = [
     name: "Experiment",
     href: "/experiment/orbital-mechanics",
     summary: "Change orbital parameters and see the calculated result.",
-    actionLabel: "Open the lab",
+    actionLabel: "Try an experiment",
     shortLabel: "Labs and guided experiments",
     prefixes: ["/experiment"],
     tools: [
@@ -131,6 +131,11 @@ export function getPrimarySectionForPath(
   return PRIMARY_SECTIONS.find((section) =>
     isPathInPrimarySection(pathname, section),
   );
+}
+
+/** Tools for a group other than its main entry page. */
+export function getSecondaryTools(section: PrimarySection): NavTool[] {
+  return section.tools.filter((tool) => tool.href !== section.href);
 }
 
 export function isToolActive(pathname: string, href: string): boolean {

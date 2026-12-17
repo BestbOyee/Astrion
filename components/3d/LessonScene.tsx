@@ -25,6 +25,7 @@ import { Earth } from "./Earth";
 import { OrbitPath } from "./OrbitPath";
 import { SatelliteModel } from "./SatelliteModel";
 import { Starfield } from "./Starfield";
+import { useCameraKeyboard } from "./useCameraKeyboard";
 
 const FOV_DEG = 38;
 const FIT_MARGIN = 1.25;
@@ -60,6 +61,8 @@ function LessonCamera({ fitRadius }: LessonCameraProps) {
   const distance = fitDistance(fitRadius);
   const directionRef = useRef(INITIAL_DIRECTION.clone());
   const hasPlaced = useRef(false);
+
+  useCameraKeyboard(controlsRef);
 
   useLayoutEffect(() => {
     const controls = controlsRef.current;
@@ -233,7 +236,7 @@ function LessonCircularSceneComponent({
     -Math.sin(orbit.raanRad) * referenceRadius,
   ];
 
-  const ariaLabel = `3D scene of Earth with a circular orbit at ${Math.round(orbit.altitudeKm)} kilometres altitude and ${orbit.inclinationDeg.toFixed(1)} degrees inclination${mode === "plane" ? ", with Earth's equatorial reference ring, polar axis, and ascending node" : ""}. Drag to rotate and scroll or pinch to zoom.`;
+  const ariaLabel = `3D scene of Earth with a circular orbit at ${Math.round(orbit.altitudeKm)} kilometres altitude and ${orbit.inclinationDeg.toFixed(1)} degrees inclination${mode === "plane" ? ", with Earth's equatorial reference ring, polar axis, and ascending node" : ""}. Drag or use the arrow keys to rotate, and scroll, pinch, or use plus and minus to zoom.`;
 
   return (
     <Canvas
@@ -242,8 +245,12 @@ function LessonCircularSceneComponent({
       frameloop={playing ? "always" : "demand"}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ touchAction: "none" }}
+      className="rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
+      data-camera-keyboard
+      tabIndex={0}
       onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
-      role="img"
+      role="application"
+      aria-roledescription="interactive 3D view"
       aria-label={ariaLabel}
     >
       <SceneInvalidator
@@ -411,7 +418,7 @@ function LessonEllipseSceneComponent({
   const apogeeX = -orbit.apogeeRadiusKm / EARTH_MEAN_RADIUS_KM;
   const dashSize = Math.max(0.04, fitRadius * 0.025);
 
-  const ariaLabel = `3D scene of Earth at one focus of an elliptical orbit with perigee altitude ${Math.round(orbit.perigeeAltitudeKm)} kilometres and apogee altitude ${Math.round(orbit.apogeeAltitudeKm)} kilometres. Drag to rotate and scroll or pinch to zoom.`;
+  const ariaLabel = `3D scene of Earth at one focus of an elliptical orbit with perigee altitude ${Math.round(orbit.perigeeAltitudeKm)} kilometres and apogee altitude ${Math.round(orbit.apogeeAltitudeKm)} kilometres. Drag or use the arrow keys to rotate, and scroll, pinch, or use plus and minus to zoom.`;
 
   return (
     <Canvas
@@ -420,8 +427,12 @@ function LessonEllipseSceneComponent({
       frameloop={playing ? "always" : "demand"}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ touchAction: "none" }}
+      className="rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
+      data-camera-keyboard
+      tabIndex={0}
       onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
-      role="img"
+      role="application"
+      aria-roledescription="interactive 3D view"
       aria-label={ariaLabel}
     >
       <SceneInvalidator

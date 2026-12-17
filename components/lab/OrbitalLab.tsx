@@ -97,50 +97,50 @@ function LabDisclosure({
 function NextStepLinks({ orbit }: { orbit: BoundOrbit }) {
   const isCircular = orbit.classification === "circular";
   return (
-    <section
-      aria-labelledby="lab-next-step-heading"
-      className="rounded-2xl border border-line/80 bg-panel/60 px-4 py-4 sm:px-5 sm:py-5"
-    >
-      <p
-        id="lab-next-step-heading"
-        className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim"
-      >
-        Why this next step
-      </p>
-      <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-sm leading-6 text-mist marker:text-dim">
-        <li>
-          {isCircular ? (
-            <>
-              <Link href="/learn" className={TEXT_LINK}>
-                Lesson 01: Circular orbits
-              </Link>{" "}
-              derives v = √(μ/r) and T = 2π√(r³/μ) behind the numbers above.
-            </>
-          ) : (
-            <>
-              <Link href="/learn/elliptical-orbits" className={TEXT_LINK}>
-                Lesson 03: Elliptical orbits and energy
-              </Link>{" "}
-              explains the apsides and specific energy calculated above.
-            </>
-          )}
-        </li>
-        <li>
-          <Link href="#lab-maneuvers" className={TEXT_LINK}>
-            Open the maneuver planner section
-          </Link>{" "}
-          to compare Hohmann and bi-elliptic transfers from this periapsis
-          radius.
-        </li>
-        <li>
-          <Link href="/discover" className={TEXT_LINK}>
-            Open Discover
-          </Link>{" "}
-          and load a real mission&apos;s published altitude directly into the
-          labs instead of typing it again.
-        </li>
-      </ul>
-    </section>
+    <details className="group rounded-2xl border border-line/80 bg-panel/60">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-xs font-medium text-mist transition-colors hover:bg-white/[0.025] hover:text-frost sm:px-5">
+        Continue learning
+        <ChevronDownIcon className="h-4 w-4 shrink-0 text-dim transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="border-t border-line/60 px-4 py-4 sm:px-5">
+        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
+          Why these next steps
+        </p>
+        <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-sm leading-6 text-mist marker:text-dim">
+          <li>
+            {isCircular ? (
+              <>
+                <Link href="/learn" className={TEXT_LINK}>
+                  Lesson 01: Circular orbits
+                </Link>{" "}
+                derives v = √(μ/r) and T = 2π√(r³/μ) behind the numbers above.
+              </>
+            ) : (
+              <>
+                <Link href="/learn/elliptical-orbits" className={TEXT_LINK}>
+                  Lesson 03: Elliptical orbits and energy
+                </Link>{" "}
+                explains the apsides and specific energy calculated above.
+              </>
+            )}
+          </li>
+          <li>
+            <Link href="#lab-maneuvers" className={TEXT_LINK}>
+              Open the maneuver planner section
+            </Link>{" "}
+            to compare Hohmann and bi-elliptic transfers from this periapsis
+            radius.
+          </li>
+          <li>
+            <Link href="/discover" className={TEXT_LINK}>
+              Open Discover
+            </Link>{" "}
+            and load a real mission&apos;s published altitude directly into the
+            labs instead of typing it again.
+          </li>
+        </ul>
+      </div>
+    </details>
   );
 }
 
@@ -300,34 +300,7 @@ export function OrbitalLab({
             <p className="mt-1.5">{transfer.modelNote}</p>
           </details>
         </section>
-      ) : (
-        <section
-          aria-labelledby="lab-quick-start-heading"
-          className="rounded-2xl border border-signal/20 bg-signal/[0.045] p-4 sm:p-5"
-        >
-          <p
-            id="lab-quick-start-heading"
-            className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-signal"
-          >
-            Start here
-          </p>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-mist">
-            Change <span className="font-medium text-frost">Periapsis altitude</span>{" "}
-            or <span className="font-medium text-frost">Eccentricity</span> in the
-            Parameters panel, then read the calculated results below the
-            viewport. New here? Try the{" "}
-            <a href="#lab-experiments-heading" className={TEXT_LINK}>
-              four guided experiments
-            </a>{" "}
-            or read{" "}
-            <Link href="/learn/elliptical-orbits" className={TEXT_LINK}>
-              Lesson 03
-            </Link>
-            . Graphs, transfer planning, concepts, and saved investigations sit
-            in compact sections below.
-          </p>
-        </section>
-      )}
+      ) : null}
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
         <div className="contents xl:col-start-1 xl:row-start-1 xl:block xl:min-w-0 xl:space-y-5">
@@ -336,7 +309,7 @@ export function OrbitalLab({
             aria-label="Orbit visualization and simulation controls"
             className="overflow-hidden rounded-2xl border border-line/80 bg-panel/70"
           >
-            <div className="space-backdrop relative h-[320px] overflow-hidden sm:h-[380px] xl:h-[450px]">
+            <div className="space-backdrop relative h-[340px] overflow-hidden sm:h-[440px] xl:h-[560px]">
               <OrbitLabViewport
                 orbit={orbit}
                 telemetry={telemetry}
@@ -356,7 +329,8 @@ export function OrbitalLab({
                   <button
                     type="button"
                     onClick={togglePlaying}
-                    className="inline-flex h-9 items-center gap-2 rounded-md border border-signal/40 bg-signal/[0.10] px-3.5 text-xs font-medium text-signal transition-colors hover:border-signal/70 hover:bg-signal/[0.16] hover:text-signal-strong"
+                    aria-pressed={playing}
+                    className="inline-flex h-10 items-center gap-2 rounded-md border border-signal/40 bg-signal/[0.10] px-3.5 text-xs font-medium text-signal transition-colors hover:border-signal/70 hover:bg-signal/[0.16] hover:text-signal-strong sm:h-9"
                   >
                     {playing ? (
                       <PauseIcon className="h-4 w-4" />
@@ -368,7 +342,7 @@ export function OrbitalLab({
                   <button
                     type="button"
                     onClick={resetClock}
-                    className="inline-flex h-9 items-center gap-2 rounded-md border border-line-strong bg-white/[0.025] px-3.5 text-xs font-medium text-mist transition-colors hover:border-signal/40 hover:text-frost"
+                    className="inline-flex h-10 items-center gap-2 rounded-md border border-line-strong bg-white/[0.025] px-3.5 text-xs font-medium text-mist transition-colors hover:border-signal/40 hover:text-frost sm:h-9"
                   >
                     <RotateCcwIcon className="h-4 w-4" />
                     Reset clock
@@ -465,7 +439,7 @@ export function OrbitalLab({
         id="lab-graphs"
         eyebrow="Scientific graphs"
         title="What the equations look like"
-        intro="Four charts calculated by the same engine as the viewport. Each includes a sample data table."
+        intro="Two main charts plus two optional comparison graphs, all calculated by the same engine as the viewport. Each includes labeled axes, tooltips, and a sample data table."
       >
         <LabCharts orbit={orbit} params={params} />
       </LabDisclosure>
@@ -483,10 +457,11 @@ export function OrbitalLab({
             Test the relationships yourself
           </h2>
           <p className="mt-3 text-sm leading-6 text-mist">
-            Each experiment has a question, starting conditions, a control
-            synchronized with the main lab, and calculated readouts. The
-            expected relationship and interpretation stay collapsed so you can
-            predict and explain the result first.
+            Choose one of five experiments. Selecting an experiment loads its
+            starting conditions into the lab. Each includes a learning
+            objective, steps, a synchronized control, live calculated results,
+            and a restart button. Expected observations and explanations stay
+            collapsed so you can predict first.
           </p>
         </div>
 

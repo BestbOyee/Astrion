@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { PRIMARY_SECTIONS } from "@/content/navigation";
+import {
+  PRIMARY_SECTIONS,
+  getSecondaryTools,
+} from "@/content/navigation";
 import { BRAND } from "@/lib/brand";
 import { Logo } from "@/components/ui/Logo";
 
@@ -24,9 +27,7 @@ export function SiteFooter() {
                     {section.name}
                   </Link>
                   <ul className="mt-3 space-y-2">
-                    {section.tools
-                      .filter((tool) => tool.href !== section.href)
-                      .map((tool) => (
+                    {getSecondaryTools(section).map((tool) => (
                       <li key={tool.href}>
                         <Link
                           href={tool.href}

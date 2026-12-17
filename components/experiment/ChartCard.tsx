@@ -37,10 +37,10 @@ export function ChartCard({
         <p className="mt-2 text-[11px] leading-5 text-dim">{note}</p>
       ) : null}
 
-      <details className="group mt-4 border-t border-line/60 pt-3">
+      <details className="group/table mt-4 border-t border-line/60 pt-3">
         <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-sm text-xs font-medium text-mist transition-colors hover:text-frost">
           View data table
-          <ChevronDownIcon className="h-4 w-4 text-dim transition-transform group-open:rotate-180" />
+          <ChevronDownIcon className="h-4 w-4 text-dim transition-transform group-open/table:rotate-180" />
         </summary>
         <div className="mt-3 overflow-x-auto">{table}</div>
       </details>
