@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useId, useMemo, useState } from "react";
 import { GroundTrackMap } from "@/components/orbits/GroundTrackMap";
 import { REFERENCE_ORBIT } from "@/content/referenceMission";
@@ -14,10 +15,29 @@ import {
   formatNumber,
   formatPeriodMinutes,
 } from "@/lib/format";
+import { useLessonClock } from "@/lib/hooks/useLessonClock";
+import { cn } from "@/lib/cn";
+import { LessonSceneShell } from "./LessonSceneShell";
+import { LiveEquation } from "./LiveEquation";
+
+const LessonCircularScene = dynamic(
+  () =>
+    import("@/components/3d/LessonScene").then(
+      (module) => module.LessonCircularScene,
+    ),
+  { ssr: false, loading: () => null },
+);
 
 const FIXED_ALTITUDE_KM = REFERENCE_ORBIT.altitudeKm;
 const INITIAL_INCLINATION_DEG = REFERENCE_ORBIT.inclinationDeg;
 const INITIAL_RAAN_DEG = REFERENCE_ORBIT.raanDeg;
+
+const INCLINATION_PRESETS = [
+  { label: "Equatorial 0°", inclinationDeg: 0 },
+  { label: "ASTRION-1 51.6°", inclinationDeg: 51.6 },
+  { label: "Polar 90°", inclinationDeg: 90 },
+  { label: "Retrograde 120°", inclinationDeg: 120 },
+] as const;
 
 function describeOrbit(inclinationDeg: number): string {
   if (inclinationDeg === 0) {
@@ -36,8 +56,10 @@ function describeOrbit(inclinationDeg: number): string {
 }
 
 /**
- * Interactive ground-track example for the second lesson. Altitude is fixed at
- * the ASTRION-1 reference value so inclination and RAAN are the only changes.
+ * Interactive plane example for the second lesson: a 3D Earth view with the
+ * equator ring, polar axis and ascending node, plus the 2D ground track.
+ * Altitude is fixed at the ASTRION-1 reference value so inclination and RAAN
+ * are the only changes. Equations update live with both sliders.
  */
 export function LessonPlaneLab() {
   const rawId = useId();
@@ -56,6 +78,9 @@ export function LessonPlaneLab() {
     [inclinationDeg, raanDeg],
   );
 
+  const { timeRef, elapsedSeconds, playing, togglePlaying, reset } =
+    useLessonClock({ timeScale: orbit.periodSeconds / 24, intervalMs: 80 });
+
   const trackPoints = useMemo(
     () => groundTrackOverOrbits(orbit, { orbitCount: 2, samplesPerOrbit: 100 }),
     [orbit],
@@ -68,6 +93,8 @@ export function LessonPlaneLab() {
     inclinationDeg <= 90
       ? "For inclination 0° to 90°, peak latitude equals inclination."
       : "For inclination above 90°, peak latitude is 180° − inclination.";
+
+  const peakSubstitution = `min(${formatFixed(inclinationDeg, 1)}°, ${formatFixed(180 - inclinationDeg, 1)}°)`;
 
   const mapTitle = `Equirectangular world map with a two-orbit ground track for an orbit at ${formatNumber(FIXED_ALTITUDE_KM, 0)} kilometres altitude, ${formatFixed(inclinationDeg, 1)} degrees inclination, and RAAN ${formatFixed(raanDeg, 0)} degrees. Peak latitude is ${formatFixed(peakLatitude, 1)} degrees. Earth turns ${formatFixed(earthTurn, 1)} degrees during one orbit, so the next track starts west of the first. Dashed line: first orbit. Solid line: second orbit.`;
 
@@ -158,7 +185,75 @@ export function LessonPlaneLab() {
         </div>
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-xl border border-line/80 bg-abyss/60">
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+          Inclination presets
+        </span>
+        {INCLINATION_PRESETS.map((preset) => {
+          const isActive = inclinationDeg === preset.inclinationDeg;
+          return (
+            <button
+              key={preset.label}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => setInclinationDeg(preset.inclinationDeg)}
+              className={cn(
+                "rounded-lg border px-2.5 py-1 text-[11px] transition-colors",
+                isActive
+                  ? "border-signal/60 bg-signal/[0.08] text-frost"
+                  : "border-line/80 bg-abyss/50 text-mist hover:border-line-strong hover:text-frost",
+              )}
+            >
+              {preset.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <LessonSceneShell
+        scene={
+          <LessonCircularScene
+            orbit={orbit}
+            mode="plane"
+            simulationTimeRef={timeRef}
+            playing={playing}
+            invalidateSignal={elapsedSeconds}
+          />
+        }
+        playing={playing}
+        onTogglePlay={togglePlaying}
+        onReset={reset}
+        elapsedSeconds={elapsedSeconds}
+        legend={
+          <>
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="inline-block h-2 w-2 rounded-full bg-[#7fe0f5]"
+              />
+              Orbit path
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="inline-block h-2 w-2 rounded-full bg-solar"
+              />
+              Equator ring and ascending node
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="inline-block h-px w-4 bg-mist"
+              />
+              Polar axis
+            </span>
+          </>
+        }
+        caption="One scene unit is one Earth radius. The gold ring marks Earth's equatorial plane; the gold line points to the ascending node at RAAN. Press Play to run the satellite; drag to rotate the view."
+        fallbackNote="3D view unavailable on this device. The ground-track map below shows the same orbit model."
+      />
+
+      <div className="mt-4 overflow-hidden rounded-xl border border-line/80 bg-abyss/60">
         <GroundTrackMap
           tracks={[
             {
@@ -205,6 +300,32 @@ export function LessonPlaneLab() {
           </dd>
         </div>
       </dl>
+
+      <div className="mt-5">
+        <h4 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dim">
+          Live equations · updated by the sliders
+        </h4>
+        <div className="mt-2.5 grid gap-2.5 lg:grid-cols-3">
+          <LiveEquation
+            label="Peak latitude"
+            formula="peak latitude = min(i, 180° − i)"
+            substitution={peakSubstitution}
+            result={`${formatFixed(peakLatitude, 1)}°`}
+          />
+          <LiveEquation
+            label="Latitude range"
+            formula="sin(latitude) = sin(u) · sin(i)"
+            substitution={`max at u = 90°: sin(90°) · sin(${formatFixed(inclinationDeg, 1)}°)`}
+            result={`±${formatFixed(peakLatitude, 1)}°`}
+          />
+          <LiveEquation
+            label="Track shift"
+            formula="westward shift = ω⊕ · T"
+            substitution={`7.2921159 × 10⁻⁵ × ${formatNumber(orbit.periodSeconds, 0)} s`}
+            result={`${formatFixed(earthTurn, 1)}° west`}
+          />
+        </div>
+      </div>
 
       <div className="mt-4 space-y-1.5 text-xs leading-5 text-mist">
         <p>{describeOrbit(inclinationDeg)}</p>

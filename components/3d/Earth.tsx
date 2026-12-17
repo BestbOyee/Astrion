@@ -59,7 +59,7 @@ const ATMOSPHERE_FRAGMENT_SHADER = /* glsl */ `
 interface EarthProps {
   simulationTimeRef: RefObject<number>;
   /** Called once after the Earth texture has loaded and the mesh is mounted. */
-  onReady: () => void;
+  onReady?: () => void;
 }
 
 export function Earth({ simulationTimeRef, onReady }: EarthProps) {
@@ -72,7 +72,7 @@ export function Earth({ simulationTimeRef, onReady }: EarthProps) {
   );
 
   useEffect(() => {
-    onReady();
+    onReady?.();
   }, [onReady]);
 
   useFrame(() => {

@@ -63,7 +63,8 @@ const INCLINATION_ROWS = INCLINATION_EXAMPLES.map((example) => {
 const META_PILLS = [
   "Introductory",
   "About 12 minutes",
-  "Interactive ground track",
+  "Interactive 3D plane",
+  "Live equations",
   "Knowledge check",
 ] as const;
 
@@ -233,9 +234,11 @@ export default function OrbitPlanesLessonPage() {
               </h2>
               <p className="mt-3 text-[15px] leading-7 text-mist">
                 This example keeps the altitude at {formatNumber(REFERENCE_ORBIT.altitudeKm, 0)}{" "}
-                km and moves inclination and RAAN. The map shows the ground
-                track over two orbits, so you can see both the latitude range
-                and the westward shift.
+                km and moves inclination and RAAN. The 3D view shows the orbit
+                against Earth&apos;s equator ring, polar axis, and ascending
+                node. The map below shows the ground track over two orbits, so
+                you can see both the latitude range and the westward shift.
+                The live equations update with every slider move.
               </p>
               <div className="mt-5">
                 <LessonPlaneLab />

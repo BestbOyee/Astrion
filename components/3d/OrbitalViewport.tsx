@@ -14,6 +14,13 @@ import { Starfield } from "./Starfield";
 /** One scene unit is one Earth radius; camera sits about 5 radii from Earth. */
 const INITIAL_CAMERA_POSITION: [number, number, number] = [2.6, 1.05, 4.25];
 
+export interface ViewportSatellite {
+  readonly id: string;
+  readonly name: string;
+  readonly color: string;
+  readonly orbit: CircularOrbit;
+}
+
 interface CameraControllerProps {
   resetSignal: number;
 }
@@ -65,7 +72,7 @@ function CameraController({ resetSignal }: CameraControllerProps) {
 
 interface SceneInvalidatorProps {
   invalidateSignal: number;
-  selected: boolean;
+  selectedId: string | null;
   playing: boolean;
 }
 
@@ -75,25 +82,25 @@ interface SceneInvalidatorProps {
  */
 function SceneInvalidator({
   invalidateSignal,
-  selected,
+  selectedId,
   playing,
 }: SceneInvalidatorProps) {
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
     invalidate();
-  }, [invalidate, invalidateSignal, selected, playing]);
+  }, [invalidate, invalidateSignal, selectedId, playing]);
 
   return null;
 }
 
 export interface OrbitalViewportProps {
-  orbit: CircularOrbit;
+  satellites: readonly ViewportSatellite[];
   /** Mutable simulation clock (seconds). Read once per frame; never triggers React renders. */
   simulationTimeRef: RefObject<number>;
   playing: boolean;
-  selected: boolean;
-  onSelect: () => void;
+  selectedId: string | null;
+  onSelect: (id: string) => void;
   /** Increment to reset the camera to its starting view. */
   resetSignal: number;
   /** Increment to force a single frame while paused (used by simulation reset). */
@@ -103,15 +110,17 @@ export interface OrbitalViewportProps {
 }
 
 function OrbitalViewportComponent({
-  orbit,
+  satellites,
   simulationTimeRef,
   playing,
-  selected,
+  selectedId,
   onSelect,
   resetSignal,
   invalidateSignal,
   onSceneReady,
 }: OrbitalViewportProps) {
+  const satelliteNames = satellites.map((satellite) => satellite.name).join(", ");
+
   return (
     <Canvas
       camera={{
@@ -135,11 +144,11 @@ function OrbitalViewportComponent({
       }}
       role="img"
       aria-describedby="viewport-help"
-      aria-label="3D scene of Earth with the ASTRION-1 satellite moving along its circular low Earth orbit. Live position and orbital data are available in the satellite information panel."
+      aria-label={`3D scene of Earth with ${satellites.length} satellites on circular low Earth model orbits: ${satelliteNames}. Live position and orbital data are available in the satellite information panel.`}
     >
       <SceneInvalidator
         invalidateSignal={invalidateSignal}
-        selected={selected}
+        selectedId={selectedId}
         playing={playing}
       />
       <CameraController resetSignal={resetSignal} />
@@ -161,13 +170,26 @@ function OrbitalViewportComponent({
       <Suspense fallback={null}>
         <Earth simulationTimeRef={simulationTimeRef} onReady={onSceneReady} />
       </Suspense>
-      <OrbitPath orbit={orbit} />
-      <Satellite
-        orbit={orbit}
-        simulationTimeRef={simulationTimeRef}
-        selected={selected}
-        onSelect={onSelect}
-      />
+
+      {satellites.map((satellite) => (
+        <OrbitPath
+          key={satellite.id}
+          orbit={satellite.orbit}
+          color={satellite.color}
+          highlighted={selectedId === satellite.id}
+        />
+      ))}
+      {satellites.map((satellite) => (
+        <Satellite
+          key={satellite.id}
+          name={satellite.name}
+          color={satellite.color}
+          orbit={satellite.orbit}
+          simulationTimeRef={simulationTimeRef}
+          selected={selectedId === satellite.id}
+          onSelect={() => onSelect(satellite.id)}
+        />
+      ))}
     </Canvas>
   );
 }

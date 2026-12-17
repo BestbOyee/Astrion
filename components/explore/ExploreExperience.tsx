@@ -1,8 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { REFERENCE_MISSION, REFERENCE_ORBIT } from "@/content/referenceMission";
+import {
+  EXPLORE_SATELLITES,
+  getExploreSatellite,
+} from "@/content/exploreSatellites";
+import { stateAtTime } from "@/modules/orbits";
 import { useOrbitSimulation } from "@/lib/hooks/useOrbitSimulation";
 import { useWebGL2Support } from "@/lib/hooks/useWebGL2Support";
 import { WebGLBoundary } from "@/components/3d/WebGLBoundary";
@@ -10,6 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { CrosshairIcon, RotateCcwIcon } from "@/components/ui/Icons";
 import { FallbackOrbitView } from "./FallbackOrbitView";
 import { OrbitInfoPanel } from "./OrbitInfoPanel";
+import { SatellitePicker } from "./SatellitePicker";
 import { SimulationControls } from "./SimulationControls";
 
 /**
@@ -34,7 +40,7 @@ export function ExploreExperience() {
   const webglSupported = useWebGL2Support();
   const [forceFallback, setForceFallback] = useState(false);
   const [userViewMode, setUserViewMode] = useState<"2d" | "3d">("3d");
-  const [selected, setSelected] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [sceneReady, setSceneReady] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
 
@@ -63,8 +69,33 @@ export function ExploreExperience() {
     telemetryIntervalMs: 100,
   });
 
-  const handleSelect = useCallback(() => setSelected(true), []);
-  const handleSelectToggle = useCallback(() => setSelected((value) => !value), []);
+  const activeSatellite = getExploreSatellite(selectedId);
+  const referenceSelected = selectedId === REFERENCE_MISSION.id;
+
+  // The shared clock drives every satellite. Live readouts for the active
+  // satellite come from the same elapsed simulation time as the 3D scene.
+  const activeTelemetry = useMemo(() => {
+    const elapsedSeconds = telemetry.elapsedSeconds;
+    return {
+      ...stateAtTime(activeSatellite.orbit, elapsedSeconds),
+      elapsedSeconds,
+      orbitCount: Math.floor(elapsedSeconds / activeSatellite.orbit.periodSeconds),
+    };
+  }, [activeSatellite, telemetry.elapsedSeconds]);
+
+  const handleSelectSatellite = useCallback(
+    (id: string) => setSelectedId(id),
+    [],
+  );
+  const handleToggleSatellite = useCallback(
+    (id: string) => setSelectedId((current) => (current === id ? null : id)),
+    [],
+  );
+  const handleSelectToggle = useCallback(() => {
+    setSelectedId((current) =>
+      current === REFERENCE_MISSION.id ? null : REFERENCE_MISSION.id,
+    );
+  }, []);
   const handleSceneReady = useCallback(() => setSceneReady(true), []);
   const handleFallback = useCallback(() => setForceFallback(true), []);
   const handleResetView = useCallback(
@@ -96,7 +127,11 @@ export function ExploreExperience() {
             ) : null}
 
             {mode === "fallback" ? (
-              <FallbackOrbitView telemetry={telemetry} selected={selected} />
+              <FallbackOrbitView
+                satellites={EXPLORE_SATELLITES}
+                selectedId={selectedId}
+                elapsedSeconds={telemetry.elapsedSeconds}
+              />
             ) : null}
 
             {mode === "3d" ? (
@@ -109,11 +144,11 @@ export function ExploreExperience() {
                 }
               >
                 <OrbitalViewport
-                  orbit={REFERENCE_ORBIT}
+                  satellites={EXPLORE_SATELLITES}
                   simulationTimeRef={timeRef}
                   playing={playing}
-                  selected={selected}
-                  onSelect={handleSelect}
+                  selectedId={selectedId}
+                  onSelect={handleSelectSatellite}
                   resetSignal={resetSignal}
                   invalidateSignal={revision}
                   onSceneReady={handleSceneReady}
@@ -182,9 +217,9 @@ export function ExploreExperience() {
                       size="sm"
                       variant="secondary"
                       className="bg-abyss/80 backdrop-blur-sm"
-                      aria-pressed={selected}
+                      aria-pressed={referenceSelected}
                       aria-label={
-                        selected
+                        referenceSelected
                           ? `Deselect satellite ${REFERENCE_MISSION.name}`
                           : `Select satellite ${REFERENCE_MISSION.name}`
                       }
@@ -192,10 +227,12 @@ export function ExploreExperience() {
                     >
                       <CrosshairIcon className="h-4 w-4" />
                       <span className="sm:hidden">
-                        {selected ? "Deselect" : "Select"}
+                        {referenceSelected ? "Deselect" : "Select"}
                       </span>
                       <span className="hidden sm:inline">
-                        {selected ? "Deselect" : "Select satellite"}
+                        {referenceSelected
+                          ? `Deselect ${REFERENCE_MISSION.name}`
+                          : `Select ${REFERENCE_MISSION.name}`}
                       </span>
                     </Button>
 
@@ -228,9 +265,10 @@ export function ExploreExperience() {
                     <span className="flex items-center gap-2">
                       <span
                         aria-hidden="true"
-                        className="h-2 w-2 rounded-full bg-frost ring-2 ring-signal/70"
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: activeSatellite.color }}
                       />
-                      {REFERENCE_MISSION.name}
+                      {activeSatellite.name}
                     </span>
                   </div>
                   {mode === "3d" ? (
@@ -262,6 +300,12 @@ export function ExploreExperience() {
             </p>
           ) : null}
         </div>
+
+        <SatellitePicker
+          satellites={EXPLORE_SATELLITES}
+          selectedId={selectedId}
+          onToggle={handleToggleSatellite}
+        />
 
         {mode === "3d" ? (
           <p className="mt-3 px-1 text-xs leading-5 text-dim md:hidden">
@@ -308,19 +352,26 @@ export function ExploreExperience() {
         ) : null}
       </div>
 
-      <OrbitInfoPanel selected={selected} telemetry={telemetry} />
+      <OrbitInfoPanel
+        satellite={activeSatellite}
+        selected={selectedId !== null}
+        telemetry={activeTelemetry}
+      />
 
       <p id="viewport-help" className="sr-only">
         Interactive view. Drag, or use one finger, to rotate. Scroll or pinch
-        to zoom. The buttons above the viewport select the satellite, reset the
-        view, and switch between the 3D scene and a 2D schematic. Keyboard
-        users can reach all of those actions with the buttons.
+        to zoom. The scene shows {EXPLORE_SATELLITES.length} satellites. Use
+        the buttons above the viewport to select ASTRION-1, reset the view, or
+        switch between the 3D scene and a 2D schematic. Use the satellite list
+        under the viewport, or click a satellite in the 3D scene, to select any
+        satellite. Keyboard users can reach all of those actions with the
+        buttons.
       </p>
 
       <p className="sr-only" role="status" aria-live="polite">
-        {selected
-          ? `${REFERENCE_MISSION.name} selected. Its information panel is highlighted.`
-          : `${REFERENCE_MISSION.name} not selected.`}
+        {selectedId !== null
+          ? `${activeSatellite.name} selected. Its information panel is highlighted.`
+          : `No satellite selected. The information panel shows the default satellite, ${activeSatellite.name}.`}
       </p>
     </section>
   );

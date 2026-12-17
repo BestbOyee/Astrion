@@ -226,6 +226,59 @@ export function ellipsePlanePoints(
 }
 
 /**
+ * Position on the elliptical orbit in its own plane at time t (seconds after
+ * perigee), km. Earth's centre is at the origin, perigee lies on +x, and the
+ * satellite moves counter-clockwise.
+ *
+ * The calculation solves Kepler's equation for the eccentric anomaly E:
+ *   M = n t = E - e sin E
+ * where M is the mean anomaly and n is the mean motion, then converts E to
+ * true anomaly:
+ *   r = a (1 - e cos E)
+ *   x = r (cos E - e) / (1 - e cos E)
+ *   y = r sqrt(1 - e²) sin E / (1 - e cos E)
+ *
+ * Newton iteration converges in a few steps for all bound ellipses (e < 1).
+ * The model is two-body and planar: it ignores inclination, J2, drag, and
+ * thrust.
+ */
+export function ellipsePositionAtTime(
+  orbit: EllipticalOrbit,
+  seconds: number,
+): EllipsePlanePoint {
+  assertFiniteNumber(seconds, "seconds");
+
+  const fullTurn = 2 * Math.PI;
+  const rawMeanAnomaly = orbit.meanMotionRadPerSec * seconds;
+  const meanAnomaly =
+    ((rawMeanAnomaly % fullTurn) + fullTurn) % fullTurn;
+  const e = orbit.eccentricity;
+
+  let eccentricAnomaly = e < 0.8 ? meanAnomaly : Math.PI;
+  for (let iteration = 0; iteration < 30; iteration += 1) {
+    const delta =
+      (eccentricAnomaly -
+        e * Math.sin(eccentricAnomaly) -
+        meanAnomaly) /
+      (1 - e * Math.cos(eccentricAnomaly));
+    eccentricAnomaly -= delta;
+    if (Math.abs(delta) < 1e-12) break;
+  }
+
+  const cosE = Math.cos(eccentricAnomaly);
+  const sinE = Math.sin(eccentricAnomaly);
+  const denominator = 1 - e * cosE;
+  const radiusKm = orbit.semiMajorAxisKm * denominator;
+  const cosNu = (cosE - e) / denominator;
+  const sinNu = (Math.sqrt(1 - e * e) * sinE) / denominator;
+
+  return {
+    xKm: radiusKm * cosNu,
+    yKm: radiusKm * sinNu,
+  };
+}
+
+/**
  * Tangential speed increase needed at perigee to change the circular orbit at
  * perigee radius into this ellipse. This is the first burn of a two-impulse
  * apogee raise. It is zero when the ellipse is circular.

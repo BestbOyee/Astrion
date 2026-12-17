@@ -9,11 +9,25 @@ import {
   type CircularOrbit,
 } from "@/modules/orbits";
 
+interface OrbitPathProps {
+  orbit: CircularOrbit;
+  color?: string;
+  /** Selected orbits are drawn brighter than the others. */
+  highlighted?: boolean;
+  /** Tube radius in Earth-radius scene units. */
+  tubeRadius?: number;
+}
+
 /**
  * Orbit path drawn as a thin tube so it keeps a readable, consistent width
  * with depth testing (the far side is hidden when Earth blocks the view).
  */
-export function OrbitPath({ orbit }: { orbit: CircularOrbit }) {
+export function OrbitPath({
+  orbit,
+  color = "#86e2f8",
+  highlighted = true,
+  tubeRadius = 0.0062,
+}: OrbitPathProps) {
   const geometry = useMemo(() => {
     const points = orbitPathPoints(orbit, 240)
       .slice(0, -1)
@@ -23,17 +37,17 @@ export function OrbitPath({ orbit }: { orbit: CircularOrbit }) {
       });
 
     const curve = new THREE.CatmullRomCurve3(points, true, "centripetal");
-    return new THREE.TubeGeometry(curve, 360, 0.0062, 6, true);
-  }, [orbit]);
+    return new THREE.TubeGeometry(curve, 360, tubeRadius, 6, true);
+  }, [orbit, tubeRadius]);
 
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
     <mesh geometry={geometry} name="Orbit path" renderOrder={1}>
       <meshBasicMaterial
-        color="#86e2f8"
+        color={color}
         transparent
-        opacity={0.95}
+        opacity={highlighted ? 0.95 : 0.42}
         depthWrite={false}
         toneMapped={false}
       />

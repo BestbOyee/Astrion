@@ -7,6 +7,7 @@ import {
   createCircularOrbit,
   createEllipticalOrbit,
   ellipsePlanePoints,
+  ellipsePositionAtTime,
   perigeeBurnDeltaVKmPerSecond,
   speedAtRadiusKm,
 } from "@/modules/orbits";
@@ -304,5 +305,50 @@ describe("apogee-raise burn helpers", () => {
       9,
     );
     expect(energyAfter).toBeCloseTo(ellipse.specificEnergyKm2S2, 9);
+  });
+});
+
+describe("ellipsePositionAtTime", () => {
+  it("starts at perigee, reaches apogee at half a period, and closes the orbit", () => {
+    const start = ellipsePositionAtTime(ellipse, 0);
+    expect(start.xKm).toBeCloseTo(ellipse.perigeeRadiusKm, 6);
+    expect(start.yKm).toBeCloseTo(0, 6);
+
+    const half = ellipsePositionAtTime(ellipse, ellipse.halfPeriodSeconds);
+    expect(half.xKm).toBeCloseTo(-ellipse.apogeeRadiusKm, 6);
+    expect(half.yKm).toBeCloseTo(0, 6);
+
+    const full = ellipsePositionAtTime(ellipse, ellipse.periodSeconds);
+    expect(full.xKm).toBeCloseTo(ellipse.perigeeRadiusKm, 6);
+    expect(full.yKm).toBeCloseTo(0, 6);
+  });
+
+  it("keeps the radius between perigee and apogee with the vis-viva speed", () => {
+    for (const fraction of [0.1, 0.25, 0.4, 0.6, 0.85]) {
+      const point = ellipsePositionAtTime(
+        ellipse,
+        ellipse.periodSeconds * fraction,
+      );
+      const radiusKm = Math.hypot(point.xKm, point.yKm);
+      expect(radiusKm).toBeGreaterThanOrEqual(ellipse.perigeeRadiusKm - 1e-6);
+      expect(radiusKm).toBeLessThanOrEqual(ellipse.apogeeRadiusKm + 1e-6);
+      const visViva = Math.sqrt(
+        EARTH_MU_KM3_S2 * (2 / radiusKm - 1 / ellipse.semiMajorAxisKm),
+      );
+      expect(visViva).toBeCloseTo(speedAtRadiusKm(ellipse, radiusKm), 9);
+    }
+  });
+
+  it("keeps a constant radius for a circular orbit", () => {
+    for (const fraction of [0, 0.25, 0.5, 0.75]) {
+      const point = ellipsePositionAtTime(
+        circular,
+        circular.periodSeconds * fraction,
+      );
+      expect(Math.hypot(point.xKm, point.yKm)).toBeCloseTo(
+        circular.perigeeRadiusKm,
+        6,
+      );
+    }
   });
 });

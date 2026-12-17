@@ -78,20 +78,20 @@ Then verify the affected page in a browser when UI, WebGL, or interaction change
 ## File map
 
 - `app/` — routes, layout, metadata, global CSS, 404, favicon.
-- `components/3d/` — Earth, satellite, orbit path, starfield, viewport, WebGL boundary.
-- `components/explore/` — Explore experience, controls, info panel, 2D fallback.
+- `components/3d/` — Earth, satellite model, orbit path, starfield, Explore viewport, Learn scenes (`LessonScene.tsx`), WebGL boundary.
+- `components/explore/` — Explore experience, controls, satellite picker, info panel, 2D fallback.
 - `components/challenges/` — Challenge designer workspace.
 - `components/experiment/` — Circular orbit lab controls, preview, ground track, comparison, elliptical extension, Recharts graphs.
 - `components/lab/` — Orbital mechanics lab: coordinator, controls, viewport, 3D scene, 2D SVG fallback, results, dynamic explanation, charts, maneuver planner, saved investigations, guided experiments, concepts, model notes, and UI hooks.
-- `components/learn/` — Lesson sliders, plane/ground-track lab, ellipse lab, knowledge check, learning path.
+- `components/learn/` — Lesson 3D scene frame (`LessonSceneShell.tsx`), live equation rows (`LiveEquation.tsx`), lesson sliders, plane/ground-track lab, ellipse lab, knowledge check, learning path.
 - `components/discover/` — Mission profile explorer for `/discover`.
 - `components/aerospace/` — Unified search, search page wrapper, 2D schematic explorer, category glyphs, and object profile.
 - `components/home/`, `components/journey/` (guided-journey bar for the four core pages), `components/layout/`, `components/orbits/` (shared orbital schematic, ground-track map, and elliptical orbit schematic), `components/ui/`.
-- `content/` — section map, reference mission, experiment presets, lesson data, challenge brief, mission profiles and public dataset links, orbital lab and maneuver planner content, aerospace database (`content/aerospace/`), and free-resource index.
-- `lib/` — brand, formatting, projection, WebGL check, orbital lab model helpers, saved-investigation helpers, aerospace search index (`lib/aerospaceSearch.ts`), hooks (including `useLabClock.ts` and `useSavedInvestigations.ts`).
+- `content/` — section map, reference mission, Explore satellite list (`content/exploreSatellites.ts`), experiment presets, lesson data, challenge brief, mission profiles and public dataset links, orbital lab and maneuver planner content, aerospace database (`content/aerospace/`), and free-resource index.
+- `lib/` — brand, formatting, projection, WebGL check, orbital lab model helpers, saved-investigation helpers, aerospace search index (`lib/aerospaceSearch.ts`), hooks (including `useLabClock.ts`, `useLessonClock.ts`, and `useSavedInvestigations.ts`).
 - `modules/orbits/` — pure km-based circular and elliptical orbit models, experiment helpers, and constraint checks.
 - `modules/orbital-mechanics/` — pure SI orbital mechanics engine for the Phase 2 lab: constants/body data, units, mechanics, Kepler propagation, and maneuvers.
-- `tests/` — Vitest suites (184 tests).
+- `tests/` — Vitest suites (187 tests).
 - `public/textures/` — Earth imagery and credit note.
 
 <!-- BEGIN:nextjs-agent-rules -->

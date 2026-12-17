@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 export const metadata: Metadata = {
   title: "Explore Earth orbit",
   description:
-    "Explore a 3D Earth and follow the ASTRION-1 reference satellite using a documented two-body circular orbit model.",
+    "Explore a 3D Earth with the ASTRION-1 reference satellite and four real satellites on documented circular model orbits.",
 };
 
 export default function ExplorePage() {
@@ -26,8 +26,10 @@ export default function ExplorePage() {
               Earth orbit viewport
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-mist">
-              Select the satellite, rotate or zoom the Earth, and read live
-              state from a documented orbital model.
+              Compare the ASTRION-1 reference satellite with four real
+              spacecraft on model orbits built from published data. Select any
+              satellite, rotate or zoom the Earth, and read live state from a
+              documented orbital model.
             </p>
           </div>
 

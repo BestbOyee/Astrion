@@ -1,4 +1,5 @@
-import { REFERENCE_MISSION, REFERENCE_ORBIT } from "@/content/referenceMission";
+import Link from "next/link";
+import type { ExploreSatellite } from "@/content/exploreSatellites";
 import {
   EARTH_MEAN_RADIUS_KM,
   EARTH_MU_KM3_S2,
@@ -17,45 +18,52 @@ import { Badge } from "@/components/ui/Badge";
 import { ChevronDownIcon } from "@/components/ui/Icons";
 
 interface OrbitInfoPanelProps {
+  satellite: ExploreSatellite;
   selected: boolean;
   telemetry: SimulationTelemetry;
 }
 
-const ORBIT_PARAMETERS = [
-  {
-    label: "Altitude",
-    value: `${formatFixed(REFERENCE_ORBIT.altitudeKm, 1)} km`,
-  },
-  {
-    label: "Inclination",
-    value: formatDegrees(REFERENCE_ORBIT.inclinationDeg),
-  },
-  {
-    label: "Orbital period",
-    value: `${formatPeriodMinutes(REFERENCE_ORBIT.periodSeconds)} min`,
-  },
-  {
-    label: "Orbital speed",
-    value: `${formatFixed(REFERENCE_ORBIT.speedKmPerSecond, 2)} km/s`,
-  },
-  {
-    label: "Orbit class",
-    value: "LEO",
-  },
-  {
-    label: "Eccentricity",
-    value: "0 (circular)",
-  },
-] as const;
-
 /**
- * Information panel for the reference satellite. Static parameters come from
+ * Information panel for the active satellite (the selected one, or the
+ * ASTRION-1 reference when nothing is selected). Static parameters come from
  * the validated orbit model; live values come from the simulation clock.
  */
-export function OrbitInfoPanel({ selected, telemetry }: OrbitInfoPanelProps) {
+export function OrbitInfoPanel({
+  satellite,
+  selected,
+  telemetry,
+}: OrbitInfoPanelProps) {
+  const { orbit } = satellite;
+  const orbitParameters = [
+    {
+      label: "Altitude",
+      value: `${formatFixed(orbit.altitudeKm, 1)} km`,
+    },
+    {
+      label: "Inclination",
+      value: formatDegrees(orbit.inclinationDeg),
+    },
+    {
+      label: "Orbital period",
+      value: `${formatPeriodMinutes(orbit.periodSeconds)} min`,
+    },
+    {
+      label: "Orbital speed",
+      value: `${formatFixed(orbit.speedKmPerSecond, 2)} km/s`,
+    },
+    {
+      label: "Orbit class",
+      value: "LEO",
+    },
+    {
+      label: "Eccentricity",
+      value: "0 (circular)",
+    },
+  ] as const;
+
   return (
     <aside
-      aria-label={`${REFERENCE_MISSION.name} information`}
+      aria-label={`${satellite.name} information`}
       className={cn(
         "h-fit overflow-hidden rounded-2xl border bg-panel/80 transition-colors duration-200",
         selected ? "border-signal/40" : "border-line/80",
@@ -81,17 +89,28 @@ export function OrbitInfoPanel({ selected, telemetry }: OrbitInfoPanelProps) {
           </Badge>
         </div>
 
-        <h2 className="mt-3.5 text-2xl font-semibold tracking-[-0.025em] text-frost">
-          {REFERENCE_MISSION.name}
+        <h2 className="mt-3.5 flex items-center gap-2.5 text-2xl font-semibold tracking-[-0.025em] text-frost">
+          <span
+            aria-hidden="true"
+            className="h-2.5 w-2.5 shrink-0 rounded-full"
+            style={{ backgroundColor: satellite.color }}
+          />
+          {satellite.name}
         </h2>
-        <p className="mt-1 text-sm text-mist">{REFERENCE_MISSION.role}</p>
-        <p className="mt-3 text-sm leading-6 text-mist">
-          {REFERENCE_MISSION.summary}
-        </p>
+        <p className="mt-1 text-sm text-mist">{satellite.role}</p>
+        <p className="mt-3 text-sm leading-6 text-mist">{satellite.summary}</p>
+        {satellite.missionProfileId ? (
+          <Link
+            href={`/discover#mission-${satellite.missionProfileId}`}
+            className="mt-3 inline-block rounded-sm text-xs font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+          >
+            View the published mission profile in Discover
+          </Link>
+        ) : null}
       </div>
 
       <dl className="grid grid-cols-2 gap-x-5 gap-y-4 border-y border-line/70 px-5 py-4">
-        {ORBIT_PARAMETERS.map((parameter) => (
+        {orbitParameters.map((parameter) => (
           <div key={parameter.label}>
             <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
               {parameter.label}
@@ -142,8 +161,8 @@ export function OrbitInfoPanel({ selected, telemetry }: OrbitInfoPanelProps) {
           </div>
         </dl>
         <p className="mt-3.5 text-[11px] leading-5 text-dim">
-          Latitude and longitude use a spherical Earth and a simulation
-          epoch. They are not predicted coordinates for a real satellite.
+          Latitude and longitude use a spherical Earth and a simulation epoch.
+          They are not predicted coordinates for a real satellite.
         </p>
       </div>
 
@@ -154,9 +173,9 @@ export function OrbitInfoPanel({ selected, telemetry }: OrbitInfoPanelProps) {
         </summary>
         <div className="space-y-4 border-t border-line/60 px-5 py-4 text-xs leading-5 text-mist">
           <p>
-            This viewport uses a simplified two-body model: a satellite in a
-            circular orbit around a spherical Earth. The same model drives the
-            3D view, the 2D fallback, and every readout.
+            This viewport uses a simplified two-body model: each satellite is
+            in a circular orbit around a spherical Earth. The same model drives
+            the 3D view, the 2D fallback, and every readout.
           </p>
 
           <div className="space-y-1 rounded-lg border border-line/70 bg-abyss/60 p-3 font-mono text-[11px] leading-5 text-mist">
@@ -183,7 +202,13 @@ export function OrbitInfoPanel({ selected, telemetry }: OrbitInfoPanelProps) {
               Latitude and longitude omit the epoch offset (GMST), so they are
               relative to the simulation epoch.
             </li>
-            <li>The satellite and orbit spacing are not to scale with Earth.</li>
+            <li>
+              For real missions, altitude and inclination come from the
+              published Discover profiles. RAAN and starting position are
+              illustrative phases chosen for this scene. Positions are not
+              live tracking data.
+            </li>
+            <li>The satellites and orbit spacing are not to scale with Earth.</li>
           </ul>
         </div>
       </details>

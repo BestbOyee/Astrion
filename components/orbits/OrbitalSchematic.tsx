@@ -23,11 +23,24 @@ const ORBIT_RADIUS_PX = 208;
 
 const TICK_FRACTIONS = [0, 0.25, 0.5, 0.75] as const;
 
+export interface SchematicSatellite {
+  id: string;
+  name: string;
+  orbit: CircularOrbit;
+  positionKm: Vec3Kilometers;
+  color: string;
+  selected?: boolean;
+}
+
 interface OrbitalSchematicProps {
   orbit: CircularOrbit;
   positionKm: Vec3Kilometers;
   title: string;
   selected?: boolean;
+  /** Accent colour for the primary orbit and marker. */
+  color?: string;
+  /** Extra satellites drawn in the same schematic frame. */
+  satellites?: readonly SchematicSatellite[];
   className?: string;
 }
 
@@ -35,13 +48,29 @@ function formatPoint(x: number, y: number): string {
   return `${(CENTER_X + x).toFixed(2)},${(CENTER_Y + y).toFixed(2)}`;
 }
 
+function buildOrbitPolygon(orbit: CircularOrbit): string {
+  const path = orbitPathPoints(orbit, 160);
+  return path
+    .slice(0, -1)
+    .map((point) => {
+      const projected = projectOrbitPosition(point, ORBIT_RADIUS_PX);
+      return formatPoint(projected.x, projected.y);
+    })
+    .join(" ");
+}
+
 export function OrbitalSchematic({
   orbit,
   positionKm,
   title,
   selected = false,
+  color,
+  satellites,
   className,
 }: OrbitalSchematicProps) {
+  const markerColor = color ?? "#8ce2f7";
+  const orbitColor = color ?? "#63d2ee";
+  const companions = satellites ?? [];
   const rawId = useId();
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
 
@@ -150,13 +179,26 @@ export function OrbitalSchematic({
         <ellipse cx={CENTER_X} cy={CENTER_Y} rx={134} ry={EARTH_RADIUS_PX} />
       </g>
 
+      {/* Extra satellites, when the schematic shows several objects. */}
+      {companions.map((satellite) => (
+        <polygon
+          key={`${satellite.id}-orbit`}
+          points={buildOrbitPolygon(satellite.orbit)}
+          fill="none"
+          stroke={satellite.color}
+          strokeOpacity={satellite.selected ? 0.85 : 0.5}
+          strokeWidth={satellite.selected ? 1.8 : 1.2}
+          strokeLinejoin="round"
+        />
+      ))}
+
       {/* Orbital path from sampled inertial positions. */}
       <polygon
         points={orbitPolygon}
         fill="none"
-        stroke="#63d2ee"
-        strokeOpacity="0.72"
-        strokeWidth="1.4"
+        stroke={orbitColor}
+        strokeOpacity={selected ? 0.95 : 0.72}
+        strokeWidth={selected ? 1.8 : 1.4}
         strokeLinejoin="round"
       />
 
@@ -167,19 +209,55 @@ export function OrbitalSchematic({
           cx={tick.x}
           cy={tick.y}
           r="1.6"
-          fill="#8ce2f7"
+          fill={markerColor}
           fillOpacity="0.55"
         />
       ))}
 
-      {/* Satellite marker. */}
+      {/* Companion satellite markers. */}
+      {companions.map((satellite) => {
+        const projected = projectOrbitPosition(
+          satellite.positionKm,
+          ORBIT_RADIUS_PX,
+        );
+        const x = CENTER_X + projected.x;
+        const y = CENTER_Y + projected.y;
+        return (
+          <g
+            key={`${satellite.id}-marker`}
+            transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}
+          >
+            {satellite.selected ? (
+              <circle
+                r="25"
+                fill="none"
+                stroke={satellite.color}
+                strokeOpacity="0.82"
+                strokeWidth="1.2"
+              />
+            ) : null}
+            <circle r="20" fill={satellite.color} fillOpacity="0.14" />
+            <circle
+              r="11.5"
+              fill="#06121f"
+              fillOpacity="0.8"
+              stroke={satellite.color}
+              strokeOpacity="0.75"
+              strokeWidth="1"
+            />
+            <circle r="4.2" fill={satellite.color} />
+          </g>
+        );
+      })}
+
+      {/* Primary satellite marker. */}
       <g transform={`translate(${markerX.toFixed(2)} ${markerY.toFixed(2)})`}>
         {selected ? (
           <circle
             r="25"
             fill="none"
-            stroke="#8ce2f7"
-            strokeOpacity="0.72"
+            stroke={markerColor}
+            strokeOpacity="0.78"
             strokeWidth="1.2"
           />
         ) : null}
@@ -188,14 +266,14 @@ export function OrbitalSchematic({
           r="11.5"
           fill="#06121f"
           fillOpacity="0.75"
-          stroke="#63d2ee"
-          strokeOpacity="0.6"
+          stroke={orbitColor}
+          strokeOpacity="0.65"
           strokeWidth="1"
         />
         <circle r="4.2" fill="#d9f7ff" />
         <path
           d="M-17 0h-5M17 0h5M0-17v-5M0 17v5"
-          stroke="#8ce2f7"
+          stroke={markerColor}
           strokeOpacity="0.55"
           strokeWidth="1"
         />
