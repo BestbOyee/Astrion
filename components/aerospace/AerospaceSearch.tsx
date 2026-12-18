@@ -200,6 +200,7 @@ export function AerospaceSearch({
   ).length;
 
   const visibleResults = results.slice(0, visibleCount);
+  const suggestionsOpen = showSuggestions && suggestions.length > 0;
 
   return (
     <div className="space-y-6">
@@ -221,8 +222,10 @@ export function AerospaceSearch({
                 id="aerospace-search-input"
                 type="search"
                 role="combobox"
-                aria-expanded={showSuggestions && suggestions.length > 0}
-                aria-controls="aerospace-search-suggestions"
+                aria-expanded={suggestionsOpen}
+                aria-controls={
+                  suggestionsOpen ? "aerospace-search-suggestions" : undefined
+                }
                 aria-autocomplete="list"
                 aria-activedescendant={
                   activeSuggestion >= 0 ? `aerospace-suggestion-${activeSuggestion}` : undefined
@@ -255,7 +258,7 @@ export function AerospaceSearch({
                 </button>
               ) : null}
 
-              {showSuggestions && suggestions.length > 0 ? (
+              {suggestionsOpen ? (
                 <ul
                   id="aerospace-search-suggestions"
                   role="listbox"
@@ -268,27 +271,23 @@ export function AerospaceSearch({
                       id={`aerospace-suggestion-${index}`}
                       role="option"
                       aria-selected={index === activeSuggestion}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => chooseSuggestion(suggestion)}
+                      className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                        index === activeSuggestion
+                          ? "bg-signal/[0.12] text-frost"
+                          : "text-mist hover:bg-white/[0.04] hover:text-frost"
+                      }`}
                     >
-                      <button
-                        type="button"
-                        onMouseDown={(event) => event.preventDefault()}
-                        onClick={() => chooseSuggestion(suggestion)}
-                        className={`flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors ${
-                          index === activeSuggestion
-                            ? "bg-signal/[0.12] text-frost"
-                            : "text-mist hover:bg-white/[0.04] hover:text-frost"
-                        }`}
-                      >
-                        <span className="min-w-0">
-                          <span className="block truncate text-sm">{suggestion.title}</span>
-                          <span className="block truncate text-[11px] text-dim">
-                            {suggestion.kindLabel} · {suggestion.categoryLabel}
-                          </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm">{suggestion.title}</span>
+                        <span className="block truncate text-[11px] text-dim">
+                          {suggestion.kindLabel} · {suggestion.categoryLabel}
                         </span>
-                        <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
-                          {suggestion.kindLabel}
-                        </span>
-                      </button>
+                      </span>
+                      <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
+                        {suggestion.kindLabel}
+                      </span>
                     </li>
                   ))}
                 </ul>

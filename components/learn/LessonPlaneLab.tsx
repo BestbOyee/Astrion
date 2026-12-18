@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { GroundTrackMap } from "@/components/orbits/GroundTrackMap";
 import { REFERENCE_ORBIT } from "@/content/referenceMission";
 import {
@@ -16,6 +16,7 @@ import {
   formatPeriodMinutes,
 } from "@/lib/format";
 import { useLessonClock } from "@/lib/hooks/useLessonClock";
+import { useSceneVisibility } from "@/lib/hooks/useSceneVisibility";
 import { cn } from "@/lib/cn";
 import { LessonSceneShell } from "./LessonSceneShell";
 import { LiveEquation } from "./LiveEquation";
@@ -78,8 +79,16 @@ export function LessonPlaneLab() {
     [inclinationDeg, raanDeg],
   );
 
+  const labRef = useRef<HTMLElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const labVisible = useSceneVisibility(labRef);
+  const sceneVisible = useSceneVisibility(sceneRef);
   const { timeRef, elapsedSeconds, playing, togglePlaying, reset } =
-    useLessonClock({ timeScale: orbit.periodSeconds / 24, intervalMs: 80 });
+    useLessonClock({
+      timeScale: orbit.periodSeconds / 24,
+      intervalMs: 80,
+      active: labVisible,
+    });
 
   const trackPoints = useMemo(
     () => groundTrackOverOrbits(orbit, { orbitCount: 2, samplesPerOrbit: 100 }),
@@ -100,6 +109,7 @@ export function LessonPlaneLab() {
 
   return (
     <section
+      ref={labRef}
       aria-labelledby={`${uid}-title`}
       className="surface-card p-5 sm:p-6"
     >
@@ -211,16 +221,17 @@ export function LessonPlaneLab() {
       </div>
 
       <LessonSceneShell
+        containerRef={sceneRef}
         scene={
           <LessonCircularScene
             orbit={orbit}
             mode="plane"
             simulationTimeRef={timeRef}
-            playing={playing}
+            playing={playing && sceneVisible}
             invalidateSignal={elapsedSeconds}
           />
         }
-        playing={playing}
+        playing={playing && sceneVisible}
         onTogglePlay={togglePlaying}
         onReset={reset}
         elapsedSeconds={elapsedSeconds}

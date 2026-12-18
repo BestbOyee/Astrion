@@ -15,6 +15,10 @@ import {
   getUnavailableFields,
   type AerospaceObject,
 } from "@/content/aerospace";
+import {
+  getPathwayById,
+  getSatelliteLearningInfo,
+} from "@/content/pathways";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import {
@@ -67,6 +71,12 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
   const labTransfer = missionProfile
     ? getLabMissionTransfer(missionProfile.id)
     : null;
+  const learningInfo = missionProfile
+    ? getSatelliteLearningInfo(missionProfile.inclinationDeg)
+    : null;
+  const pathway = learningInfo
+    ? getPathwayById(learningInfo.pathwayId)
+    : undefined;
 
   return (
     <div className="page-glow border-b border-line/60">
@@ -294,6 +304,14 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                     >
                       Read the Discover profile
                     </Link>
+                    {pathway ? (
+                      <Link
+                        href={`/learn/pathways/${pathway.slug}`}
+                        className="inline-flex h-9 items-center rounded-lg border border-signal/35 bg-signal/[0.08] px-3.5 text-xs font-medium text-signal transition-colors hover:border-signal/60 hover:text-signal-strong"
+                      >
+                        Follow the {pathway.title} pathway →
+                      </Link>
+                    ) : null}
                   </div>
                 </aside>
               ) : null}
@@ -507,7 +525,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                     <a
                       href={source.url}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="group inline-flex items-start gap-1.5 text-sm font-medium text-frost transition-colors hover:text-signal"
                     >
                       <span>{source.title}</span>
@@ -533,7 +551,7 @@ export function ObjectProfile({ object }: { object: AerospaceObject }) {
                         <a
                           href={dataset.url}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 text-frost underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal"
                         >
                           {dataset.name}

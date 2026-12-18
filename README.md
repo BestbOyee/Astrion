@@ -2,7 +2,7 @@
 
 ASTRION is an interactive aerospace engineering education platform that makes the science and engineering behind space accessible through 3D exploration, real-world aerospace data, and virtual engineering experiments.
 
-Its mission is access: students should be able to explore aerospace engineering regardless of their financial resources, location, prior experience, or access to specialized equipment. It runs in a browser with no account, backend, or live-data subscription.
+Its mission is access: students should be able to explore aerospace engineering regardless of cost, location, prior experience, or equipment. It runs in a browser with no account, backend, or live-data subscription.
 
 ## Visual Preview
 
@@ -20,30 +20,31 @@ Its mission is access: students should be able to explore aerospace engineering 
 
 **Explore**
 
-- Explore Earth and satellite models in an interactive 3D environment.
-- Inspect satellite details, orbital paths, and simulated telemetry.
+- Explore Earth and satellite models in interactive 3D.
+- Inspect satellite details, orbits, and simulated telemetry.
 - Switch to a 2D view when 3D graphics are unavailable or a simpler diagram is preferred.
 
 **Experiment**
 
 - Investigate circular and elliptical orbital mechanics around Earth, the Moon, and Mars.
 - Change orbital parameters and observe the effects on orbits, calculated results, and graphs.
-- Compare orbits and investigate Hohmann and bi-elliptic transfers, burn sequences, and plane-change costs.
-- Work through five guided experiments connecting controls to the underlying physics.
+- Compare orbits and investigate Hohmann and bi-elliptic transfers, burns, and plane-change costs.
+- Work through five guided experiments connecting controls to physics.
 
 **Learn**
 
-- Understand orbital mechanics through three interactive lessons with visual demonstrations and knowledge checks.
-- Progress from circular orbits and orbit planes to elliptical orbits and energy.
-- See equations evaluated live alongside the corresponding 3D and 2D views.
+- Understand orbital mechanics through three interactive lessons with visual demos and knowledge checks.
+- Progress from circular orbits and orbit planes to ellipses and energy.
+- See equations evaluated live alongside the 3D and 2D views.
+- Follow three guided pathways that connect each lesson to labs, Explore, and an engineering question or challenge. Application checks complete automatically; progress stays in your browser and can be backed up.
 
 **Discover** adds eight sourced mission profiles and public NASA dataset links; the **Aerospace database** connects 45 objects, 35 missions, 22 components, 43 organizations, and 78 sources; **Challenges** has a constraint-checked polar-orbit challenge; and **Resources** indexes 14 free textbooks, courses, datasets, and reports.
 
 ## Why ASTRION Matters
 
-ASTRION is built for learners who lack a laboratory, specialist software, or a guide. Lessons and labs pair plain-language controls with the equation, units, and result, so beginners see why an orbit changes instead of memorizing a formula. Guided experiments, knowledge checks, and explanations give feedback without a tutor.
+ASTRION is built for learners without a laboratory, specialist software, or a tutor. Lessons and labs pair plain-language controls with the equation, units, and result, so beginners see why an orbit changes instead of memorizing a formula.
 
-Browser experiments replace expensive hardware: learners can raise an orbit, switch bodies, compare transfer plans, test a polar-orbit design, and read ground tracks without a ground station. 2D fallbacks, keyboard camera controls, touch-friendly sliders, and responsive layouts keep core experiences usable without WebGL 2 or high-end devices. ASTRION is a place to experiment, not only consume information.
+Browser experiments replace expensive hardware: learners can raise an orbit, switch bodies, compare transfer plans, test a polar-orbit design, and read ground tracks without a ground station. 2D fallbacks, keyboard controls, touch-friendly sliders, and responsive layouts keep the core usable without WebGL 2 or high-end devices. Simulations pause when offscreen or in a hidden tab, and a short first-visit tour on the homepage links the main tools in four stops.
 
 ## Technology
 
@@ -52,9 +53,9 @@ Browser experiments replace expensive hardware: learners can raise an orbit, swi
 | Framework | Next.js 16.5.2 (App Router, Turbopack), React 19.3.1, TypeScript 5.9.3 |
 | Styling | Tailwind CSS 4.3.3, shared design tokens and components, Geist and Geist Mono |
 | Visualization | Three.js 0.187.0, React Three Fiber 9.8.2, Drei 10.7.9, Recharts 3.11.3 |
-| Testing and tooling | Vitest 5.1.2 (201 tests), ESLint 10.17.0 |
+| Testing and tooling | Vitest 5.1.2 (212 tests), ESLint 10.17.0 |
 
-All data and calculations are local and static, with no backend, database, authentication service, or runtime API fetch.
+All data and calculations are local and static; there is no backend, database, auth service, or runtime API fetch. Saved progress stays in browser storage.
 
 ## Running Locally
 

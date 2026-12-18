@@ -47,7 +47,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-abyss/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8">
-        <Logo className="shrink-0" />
+        <Logo className="shrink-0" onClick={closeMenu} />
 
         <nav aria-label="Primary" className="hidden h-16 items-center gap-7 lg:flex">
           {PRIMARY_SECTIONS.map((section) => {
@@ -93,11 +93,11 @@ export function SiteHeader() {
         </button>
       </div>
 
-      {menuOpen ? (
-        <div
-          id="mobile-navigation"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-navy/95 shadow-[0_30px_60px_rgba(0,0,0,0.55)] backdrop-blur-md lg:hidden"
-        >
+      <div
+        id="mobile-navigation"
+        hidden={!menuOpen}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-navy/95 shadow-[0_30px_60px_rgba(0,0,0,0.55)] backdrop-blur-md lg:hidden"
+      >
           <nav
             aria-label="Mobile primary"
             className="mx-auto max-w-[1280px] px-5 pb-6 pt-2 sm:px-8"
@@ -154,7 +154,6 @@ export function SiteHeader() {
             </p>
           </nav>
         </div>
-      ) : null}
     </header>
   );
 }

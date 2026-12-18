@@ -1,11 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import {
   LAB_ALTITUDE_LIMITS,
   LAB_ECCENTRICITY_LIMITS,
   type GuidedExperiment,
 } from "@/content/orbitalLab";
+import {
+  getPathwayById,
+  getPathwayForGuidedExperiment,
+} from "@/content/pathways";
 import { Button } from "@/components/ui/Button";
 import {
   ChevronDownIcon,
@@ -286,6 +291,10 @@ function GuidedExperimentCard({
   onLoadSetup: (experiment: GuidedExperiment) => void;
 }) {
   const liveItems = buildLiveItems(experiment, lab);
+  const connection = getPathwayForGuidedExperiment(experiment.id);
+  const pathway = connection
+    ? getPathwayById(connection.pathwayId)
+    : undefined;
 
   return (
     <article className="min-w-0 scroll-mt-24 surface-card p-4 sm:p-6">
@@ -319,6 +328,20 @@ function GuidedExperimentCard({
       <p className="mt-4 border-l-2 border-signal/50 pl-3 text-sm leading-6 text-frost">
         {experiment.question}
       </p>
+
+      {pathway && connection ? (
+        <p className="mt-3 text-xs leading-5 text-dim">
+          <Link
+            href={`/learn/pathways/${pathway.slug}${connection.stepId ? `#step-${connection.stepId}` : ""}`}
+            className="rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+          >
+            Guided pathway: {pathway.title}
+          </Link>{" "}
+          {connection.stepId
+            ? "· This experiment is a step in the pathway."
+            : "· Use this experiment to explore the pathway's ideas."}
+        </p>
+      ) : null}
 
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,390px)] lg:items-start">
         <div className="min-w-0 space-y-4">
@@ -411,14 +434,22 @@ export interface GuidedExperimentsProps {
   experiments: readonly GuidedExperiment[];
   lab: OrbitalLabController;
   onLoadSetup: (experiment: GuidedExperiment) => void;
+  /** Optional deep-linked experiment that was also loaded into the lab. */
+  initialActiveId?: string | null;
 }
 
 export function GuidedExperiments({
   experiments,
   lab,
   onLoadSetup,
+  initialActiveId = null,
 }: GuidedExperimentsProps) {
-  const [activeId, setActiveId] = useState(experiments[0]?.id ?? "");
+  const [activeId, setActiveId] = useState(() => {
+    const requested = experiments.find(
+      (experiment) => experiment.id === initialActiveId,
+    );
+    return requested?.id ?? experiments[0]?.id ?? "";
+  });
   const active =
     experiments.find((experiment) => experiment.id === activeId) ??
     experiments[0];

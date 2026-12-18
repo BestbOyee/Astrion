@@ -36,14 +36,16 @@ export function LogoMark({ className }: { className?: string }) {
 
 interface LogoProps {
   className?: string;
+  onClick?: () => void;
 }
 
 /** Brand link. The product name is read from lib/brand.ts. */
-export function Logo({ className }: LogoProps) {
+export function Logo({ className, onClick }: LogoProps) {
   return (
     <Link
       href="/"
       aria-label={`${BRAND.name} home`}
+      onClick={onClick}
       className={cn(
         "inline-flex items-center gap-2.5 rounded-sm text-frost",
         className,

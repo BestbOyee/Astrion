@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { POLAR_OBSERVER_CHALLENGE } from "@/content/challenges";
 import { GroundTrackMap } from "@/components/orbits/GroundTrackMap";
 import { Button } from "@/components/ui/Button";
@@ -26,6 +26,9 @@ import {
   formatNumber,
   formatPeriodMinutes,
 } from "@/lib/format";
+import { usePathwayProgress } from "@/lib/hooks/usePathwayProgress";
+import type { PathwayStepContext } from "@/lib/pathwayLinks";
+import { isStepCompleted } from "@/lib/pathwayProgress";
 
 interface DesignState {
   altitudeKm: number;
@@ -51,8 +54,13 @@ function marginText(check: ConstraintCheck, unit: string, digits: number): strin
  * result comes from `modules/orbits`; this component only renders controls,
  * requirement checks, and a ground-track map.
  */
-export function ChallengeDesigner() {
+export function ChallengeDesigner({
+  pathwayContext = null,
+}: {
+  pathwayContext?: PathwayStepContext | null;
+}) {
   const rawId = useId();
+  const { progress, ready, toggleStep } = usePathwayProgress();
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
   const challenge = POLAR_OBSERVER_CHALLENGE;
   const [design, setDesign] = useState<DesignState>({
@@ -151,6 +159,14 @@ export function ChallengeDesigner() {
 
   const metCount = checks.filter((check) => check.met).length;
   const allMet = metCount === checks.length;
+  const pathwayStepDone = pathwayContext
+    ? isStepCompleted(progress, pathwayContext.pathwayId, pathwayContext.stepId)
+    : false;
+
+  useEffect(() => {
+    if (!pathwayContext || !ready || !allMet || pathwayStepDone) return;
+    toggleStep(pathwayContext.pathwayId, pathwayContext.stepId, true);
+  }, [allMet, pathwayContext, pathwayStepDone, ready, toggleStep]);
 
   const mapTitle = `Equirectangular world map with a two-orbit ground track for your design: altitude ${formatNumber(orbit.altitudeKm, 0)} kilometres, inclination ${formatFixed(orbit.inclinationDeg, 1)} degrees, peak latitude ${formatFixed(peakLatitude, 1)} degrees. Dashed line: first orbit. Solid line: second orbit. The track shifts ${formatFixed(earthTurn, 1)} degrees west each orbit.`;
 
@@ -177,6 +193,11 @@ export function ChallengeDesigner() {
       aria-label="Challenge design workspace"
       className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,390px)_minmax(0,1fr)] xl:gap-6"
     >
+      <p className="sr-only" role="status" aria-live="polite">
+        {allMet
+          ? "All four mission requirements are met."
+          : `${metCount} of ${checks.length} mission requirements met.`}
+      </p>
       <div className="min-w-0 surface-card p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
@@ -334,6 +355,16 @@ export function ChallengeDesigner() {
               ? "This design meets every requirement in the simplified model. Move a slider to see how much margin remains."
               : "Adjust altitude or inclination and watch the margins. A negative margin means the design misses that limit."}
           </p>
+          {pathwayContext ? (
+            <p
+              role={allMet && pathwayStepDone ? "status" : undefined}
+              className="mt-2 text-xs leading-5 text-signal"
+            >
+              {allMet && pathwayStepDone
+                ? "This step is now complete on Designing an Orbit. Use the pathway link in the banner above to return."
+                : "Meet all four requirements to complete the Designing an Orbit application step automatically."}
+            </p>
+          ) : null}
         </div>
 
         <div className="mt-5 flex flex-wrap gap-3">

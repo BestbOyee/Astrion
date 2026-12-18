@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import { REFERENCE_ORBIT, REFERENCE_MISSION } from "@/content/referenceMission";
 import { useOrbitSimulation } from "@/lib/hooks/useOrbitSimulation";
+import { useSceneVisibility } from "@/lib/hooks/useSceneVisibility";
 import { formatElapsed } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { OrbitalSchematic } from "@/components/orbits/OrbitalSchematic";
@@ -18,16 +20,19 @@ import {
  * does not load WebGL.
  */
 export function HeroOrbitVisual() {
+  const visualRef = useRef<HTMLDivElement>(null);
+  const visible = useSceneVisibility(visualRef);
   const { telemetry, playing, togglePlaying, reset, timeScale } =
     useOrbitSimulation({
       orbit: REFERENCE_ORBIT,
       initialTimeScale: 60,
       telemetryIntervalMs: 50,
       autoPlay: false,
+      active: visible,
     });
 
   return (
-    <div className="surface-card overflow-hidden bg-navy/90">
+    <div ref={visualRef} className="surface-card overflow-hidden bg-navy/90">
       <div className="flex items-center justify-between gap-3 border-b border-line/60 px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2.5">
           <span

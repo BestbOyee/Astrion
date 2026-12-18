@@ -85,7 +85,7 @@ export function EllipticalOrbitSchematic({
         aria-hidden="true"
         className="hidden sm:block"
         fill={DESIGN_TOKENS.textSubtle}
-        fontSize={10}
+        fontSize={11}
         letterSpacing="1.4"
         fontFamily="var(--font-geist-mono), ui-monospace, monospace"
       >
@@ -198,7 +198,7 @@ export function EllipticalOrbitSchematic({
         aria-hidden="true"
         className="hidden sm:block"
         fill={DESIGN_TOKENS.textSubtle}
-        fontSize={10}
+        fontSize={11}
         letterSpacing="1.2"
         textAnchor="middle"
         fontFamily="var(--font-geist-mono), ui-monospace, monospace"

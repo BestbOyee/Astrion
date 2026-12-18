@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ORBITAL_MECHANICS_PATH } from "@/content/lessons";
+import { getPathwayForLesson } from "@/content/pathways";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/Badge";
-import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
 
 interface LearningPathProps {
   /** Matches one of the live lesson ids in `ORBITAL_MECHANICS_PATH`. */
@@ -14,6 +15,8 @@ interface LearningPathProps {
  * clearly marked future lessons.
  */
 export function LearningPath({ currentLessonId }: LearningPathProps) {
+  const pathway = getPathwayForLesson(currentLessonId);
+
   return (
     <aside
       id="learning-path"
@@ -88,9 +91,32 @@ export function LearningPath({ currentLessonId }: LearningPathProps) {
         </ol>
 
         <p className="mt-4 text-xs leading-5 text-dim">
-          More lessons and additional learning paths are in development.
+          Three guided pathways connect these lessons to labs, real missions,
+          and engineering decisions.
         </p>
       </div>
+
+      {pathway ? (
+        <div className="mt-4 surface-card p-5">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-signal">
+            Guided pathway
+          </p>
+          <h2 className="mt-2 text-base font-medium tracking-[-0.01em] text-frost">
+            {pathway.title}
+          </h2>
+          <p className="mt-1.5 text-xs leading-5 text-mist">
+            This lesson is Step 1 of {pathway.steps.length}. Continue to a lab,
+            a real spacecraft or mission, and an engineering application.
+          </p>
+          <Link
+            href={`/learn/pathways/${pathway.slug}`}
+            className="mt-3 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+          >
+            Open pathway
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </div>
+      ) : null}
 
       <div className="mt-4 surface-inset p-4">
         <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-dim">

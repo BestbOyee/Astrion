@@ -10,6 +10,10 @@ interface KnowledgeCheckProps {
   questions: readonly KnowledgeCheckQuestion[];
   /** Shown with the score when every answer is correct. */
   completionMessage?: string;
+  /** Shown under the result instead of the default local-only note. */
+  storageNote?: string;
+  /** Called once when a submitted attempt answers every question correctly. */
+  onAllCorrect?: () => void;
 }
 
 /**
@@ -19,6 +23,8 @@ interface KnowledgeCheckProps {
 export function KnowledgeCheck({
   questions,
   completionMessage = "All answers are correct. Try the Experiment lab to see the same ideas in action.",
+  storageNote = "This check runs only in your browser; nothing is saved.",
+  onAllCorrect,
 }: KnowledgeCheckProps) {
   const rawId = useId();
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
@@ -36,6 +42,7 @@ export function KnowledgeCheck({
     event.preventDefault();
     if (!allAnswered) return;
     setSubmitted(true);
+    if (score === questions.length) onAllCorrect?.();
   };
 
   const handleReset = () => {
@@ -166,7 +173,7 @@ export function KnowledgeCheck({
               {score === questions.length
                 ? completionMessage
                 : "Read the explanations above, then try again when you are ready."}{" "}
-              This check runs only in your browser; nothing is saved.
+              {storageNote}
             </p>
           </div>
         ) : (

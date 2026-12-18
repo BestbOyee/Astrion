@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import {
   EARTH_MEAN_RADIUS_KM,
   EARTH_MU_KM3_S2,
@@ -14,6 +14,7 @@ import {
   formatPeriodMinutes,
 } from "@/lib/format";
 import { useLessonClock } from "@/lib/hooks/useLessonClock";
+import { useSceneVisibility } from "@/lib/hooks/useSceneVisibility";
 import { cn } from "@/lib/cn";
 import { OrbitalSchematic } from "@/components/orbits/OrbitalSchematic";
 import { LessonSceneShell } from "./LessonSceneShell";
@@ -59,8 +60,16 @@ export function LessonOrbitLab() {
     [altitudeKm],
   );
 
+  const labRef = useRef<HTMLElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const labVisible = useSceneVisibility(labRef);
+  const sceneVisible = useSceneVisibility(sceneRef);
   const { timeRef, elapsedSeconds, playing, togglePlaying, reset } =
-    useLessonClock({ timeScale: orbit.periodSeconds / 24, intervalMs: 80 });
+    useLessonClock({
+      timeScale: orbit.periodSeconds / 24,
+      intervalMs: 80,
+      active: labVisible,
+    });
 
   const radius = formatNumber(orbit.radiusKm, 1);
   const periodMinutes = formatPeriodMinutes(orbit.periodSeconds);
@@ -70,6 +79,7 @@ export function LessonOrbitLab() {
 
   return (
     <section
+      ref={labRef}
       aria-labelledby={`${uid}-title`}
       className="surface-card p-5 sm:p-6"
     >
@@ -140,16 +150,17 @@ export function LessonOrbitLab() {
       </div>
 
       <LessonSceneShell
+        containerRef={sceneRef}
         scene={
           <LessonCircularScene
             orbit={orbit}
             mode="circular"
             simulationTimeRef={timeRef}
-            playing={playing}
+            playing={playing && sceneVisible}
             invalidateSignal={elapsedSeconds}
           />
         }
-        playing={playing}
+        playing={playing && sceneVisible}
         onTogglePlay={togglePlaying}
         onReset={reset}
         elapsedSeconds={elapsedSeconds}

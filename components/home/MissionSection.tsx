@@ -17,9 +17,10 @@ export function MissionSection() {
           </h2>
         </div>
         <p className="max-w-xl text-sm leading-6 text-mist">
-          Every tool runs in the browser with no account. Simulations state
-          their assumptions, show calculated results, and keep a 2D alternative
-          for every 3D view.
+          Aerospace learning should not require a fast laptop or an account.
+          Every tool runs in the browser for free. Simulations state their
+          assumptions, show calculated results, and keep a 2D alternative for
+          every 3D view.
         </p>
       </div>
     </section>

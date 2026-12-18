@@ -103,14 +103,14 @@ export const PRIMARY_SECTIONS: readonly PrimarySection[] = [
         description: "Three interactive lessons",
       },
       {
+        label: "Guided pathways",
+        href: "/learn/pathways",
+        description: "Connect each lesson to labs and applications",
+      },
+      {
         label: "Challenges",
         href: "/challenges",
         description: "Apply the physics to a design brief",
-      },
-      {
-        label: "Learning path",
-        href: "/learn#learning-path",
-        description: "See all lessons in order",
       },
     ],
   },
@@ -144,7 +144,11 @@ export function isToolActive(pathname: string, href: string): boolean {
   if (href.includes("#")) return false;
   if (href === "/experiment") return pathname === "/experiment";
   if (href === "/learn") {
-    return pathname === "/learn" || pathname.startsWith("/learn/");
+    return (
+      pathname === "/learn" ||
+      (pathname.startsWith("/learn/") &&
+        !pathname.startsWith("/learn/pathways"))
+    );
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }

@@ -1,6 +1,10 @@
 import Link from "next/link";
 import type { ExploreSatellite } from "@/content/exploreSatellites";
 import {
+  getPathwayById,
+  getSatelliteLearningInfo,
+} from "@/content/pathways";
+import {
   EARTH_MEAN_RADIUS_KM,
   EARTH_MU_KM3_S2,
 } from "@/modules/orbits";
@@ -39,6 +43,8 @@ export function OrbitInfoPanel({
   telemetry,
 }: OrbitInfoPanelProps) {
   const { orbit } = satellite;
+  const learningInfo = getSatelliteLearningInfo(orbit.inclinationDeg);
+  const pathway = getPathwayById(learningInfo.pathwayId);
   const orbitParameters = [
     {
       label: "Altitude",
@@ -89,7 +95,7 @@ export function OrbitInfoPanel({
                 Selected
               </>
             ) : (
-              "Not selected"
+              "Default view"
             )}
           </Badge>
         </div>
@@ -104,30 +110,51 @@ export function OrbitInfoPanel({
         </h2>
         <p className="mt-1 text-sm text-mist">{satellite.role}</p>
         <p className="mt-3 text-sm leading-6 text-mist">{satellite.summary}</p>
-        {satellite.missionProfileId ? (
-          <div className="mt-3 flex flex-col gap-1.5 text-xs leading-5">
+        <div className="mt-4 border-t border-line/60 pt-3">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
+            Learning connections
+          </p>
+          <div className="mt-2 flex flex-col gap-1.5 text-xs leading-5">
+            {satellite.missionProfileId ? (
+              <>
+                <Link
+                  href={`/discover#mission-${satellite.missionProfileId}`}
+                  className="self-start rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+                >
+                  View the published mission profile in Discover
+                </Link>
+                <Link
+                  href={missionCircularLabHref(satellite.missionProfileId)}
+                  className="self-start rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+                >
+                  Run this orbit in the circular lab →
+                </Link>
+                {getLabMissionTransfer(satellite.missionProfileId) ? (
+                  <Link
+                    href={missionOrbitalLabHref(satellite.missionProfileId)}
+                    className="self-start rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+                  >
+                    Test eccentricity in the orbital mechanics lab →
+                  </Link>
+                ) : null}
+              </>
+            ) : null}
             <Link
-              href={`/discover#mission-${satellite.missionProfileId}`}
-              className="self-start rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+              href={learningInfo.lessonHref}
+              className="self-start rounded-sm font-medium text-mist transition-colors hover:text-frost"
             >
-              View the published mission profile in Discover
+              {learningInfo.lessonLabel} →
             </Link>
-            <Link
-              href={missionCircularLabHref(satellite.missionProfileId)}
-              className="self-start rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
-            >
-              Run this orbit in the circular lab →
-            </Link>
-            {getLabMissionTransfer(satellite.missionProfileId) ? (
+            {pathway ? (
               <Link
-                href={missionOrbitalLabHref(satellite.missionProfileId)}
+                href={`/learn/pathways/${pathway.slug}`}
                 className="self-start rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
               >
-                Test eccentricity in the orbital mechanics lab →
+                Guided pathway: {pathway.title} →
               </Link>
             ) : null}
           </div>
-        ) : null}
+        </div>
       </div>
 
       <dl className="grid grid-cols-2 gap-x-5 gap-y-4 border-y border-line/70 px-5 py-4">

@@ -337,7 +337,7 @@ export default async function AerospaceMissionPage({
                         <a
                           href={dataset.url}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 font-medium text-frost underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal"
                         >
                           {dataset.name}
@@ -394,7 +394,7 @@ export default async function AerospaceMissionPage({
                     <a
                       href={source.url}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="group inline-flex items-start gap-1.5 text-sm font-medium text-frost transition-colors hover:text-signal"
                     >
                       <span>{source.title}</span>

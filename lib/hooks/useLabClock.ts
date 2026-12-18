@@ -20,6 +20,8 @@ export interface UseLabClockOptions {
   telemetryIntervalMs?: number;
   /** Auto-start after hydration unless the user prefers reduced motion. */
   autoPlay?: boolean;
+  /** False pauses the clock while its visualization is offscreen or the tab is hidden. */
+  active?: boolean;
 }
 
 export interface LabClock {
@@ -56,6 +58,7 @@ export function useLabClock({
   maxTimeScale = 600,
   telemetryIntervalMs = DEFAULT_TELEMETRY_INTERVAL_MS,
   autoPlay = true,
+  active = true,
 }: UseLabClockOptions): LabClock {
   const safeInitialScale =
     Number.isFinite(initialTimeScale) &&
@@ -97,9 +100,9 @@ export function useLabClock({
     return () => query.removeEventListener("change", handleChange);
   }, []);
 
-  // Advance simulated time while playing.
+  // Advance simulated time only while playing and visible.
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !active) return;
 
     let frameId = 0;
     let lastFrameTime = performance.now();
@@ -123,7 +126,7 @@ export function useLabClock({
 
     frameId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frameId);
-  }, [playing, timeScale, intervalMs]);
+  }, [playing, active, timeScale, intervalMs]);
 
   const togglePlaying = useCallback(() => {
     const nextPlaying = !playing;

@@ -5,6 +5,7 @@ import {
   getSecondaryTools,
   type PrimarySectionId,
 } from "@/content/navigation";
+import { PATHWAYS } from "@/content/pathways";
 import { ArrowRightIcon, BookOpenIcon, FlaskIcon, OrbitIcon, type IconProps } from "@/components/ui/Icons";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
@@ -89,6 +90,52 @@ export function JourneySection() {
             );
           })}
         </ol>
+
+        <div className="mt-6 surface-card p-5 sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+            <div className="max-w-xl">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-signal">
+                Guided pathways
+              </p>
+              <h3 className="mt-2 text-lg font-semibold tracking-[-0.015em] text-frost">
+                Follow one idea from lesson to engineering decision.
+              </h3>
+              <p className="mt-1.5 text-sm leading-6 text-mist">
+                Each pathway links a lesson, simulations, a real mission or
+                spacecraft, and an application. Progress stays in your browser.
+              </p>
+            </div>
+            <Link
+              href="/learn/pathways"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-sm text-sm font-medium text-signal transition-colors hover:text-signal-strong"
+            >
+              Compare all pathways
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {PATHWAYS.map((pathway) => (
+              <li key={pathway.id} className="min-w-0">
+                <Link
+                  href={`/learn/pathways/${pathway.slug}`}
+                  className="surface-interactive flex h-full flex-col rounded-xl border border-line/80 bg-white/[0.015] px-4 py-3.5"
+                >
+                  <span className="font-mono text-[11px] text-dim">
+                    {pathway.index}
+                  </span>
+                  <span className="mt-1.5 text-sm font-medium text-frost">
+                    {pathway.title}
+                  </span>
+                  <span className="mt-0.5 text-[11px] leading-5 text-dim">
+                    About {pathway.estimatedMinutes} min · {pathway.steps.length}{" "}
+                    steps
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

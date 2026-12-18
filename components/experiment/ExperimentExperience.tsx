@@ -229,6 +229,11 @@ export function ExperimentExperience({
 
   return (
     <div className="space-y-8 lg:space-y-10">
+      <p className="sr-only" role="status" aria-live="polite">
+        {hasErrors
+          ? "Some inputs are invalid. The displayed results keep the last valid values."
+          : `Calculated orbit: altitude ${formatNumber(orbit.altitudeKm, 0)} kilometres, inclination ${formatFixed(orbit.inclinationDeg, 1)} degrees, orbital period ${formatNumber(orbit.periodSeconds / 60, 1)} minutes, orbital speed ${formatFixed(orbit.speedKmPerSecond, 2)} kilometres per second.`}
+      </p>
       {transfer ? (
         <section
           aria-labelledby="experiment-transfer-heading"

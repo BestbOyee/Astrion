@@ -160,7 +160,7 @@ export default function ResourcesPage() {
                         <a
                           href={item.url}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className={buttonClasses({
                             variant: "secondary",
                             size: "sm",

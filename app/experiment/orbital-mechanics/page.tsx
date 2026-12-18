@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { OrbitalLab } from "@/components/lab/OrbitalLab";
 import { JourneyNav } from "@/components/journey/JourneyNav";
+import { PathwayConnections } from "@/components/pathways/PathwayConnections";
 import { Badge } from "@/components/ui/Badge";
 import { getLabMissionTransfer } from "@/lib/missionTransfer";
+import { resolveGuidedExperimentId } from "@/lib/pathwayLinks";
 
 export const metadata: Metadata = {
   title: "Orbital mechanics lab",
@@ -15,18 +17,27 @@ export const metadata: Metadata = {
 async function OrbitalLabWithTransfer({
   searchParams,
 }: {
-  searchParams: Promise<{ mission?: string | string[] }>;
+  searchParams: Promise<{
+    mission?: string | string[];
+    experiment?: string | string[];
+  }>;
 }) {
   const query = await searchParams;
+  const experimentId = resolveGuidedExperimentId(query.experiment);
   const missionId = Array.isArray(query.mission) ? query.mission[0] : query.mission;
-  const transfer = getLabMissionTransfer(missionId);
-  return <OrbitalLab transfer={transfer} />;
+  const transfer = experimentId ? null : getLabMissionTransfer(missionId);
+  return (
+    <OrbitalLab transfer={transfer} initialExperimentId={experimentId} />
+  );
 }
 
 export default function OrbitalMechanicsLabPage({
   searchParams,
 }: {
-  searchParams: Promise<{ mission?: string | string[] }>;
+  searchParams: Promise<{
+    mission?: string | string[];
+    experiment?: string | string[];
+  }>;
 }) {
   return (
     <div className="page-glow border-b border-line/60">
@@ -88,6 +99,19 @@ export default function OrbitalMechanicsLabPage({
         >
           <OrbitalLabWithTransfer searchParams={searchParams} />
         </Suspense>
+
+        <PathwayConnections
+          pathwayIds={[
+            "understanding-orbital-mechanics",
+            "elliptical-orbits-and-energy",
+          ]}
+          concepts={[
+            "circular and elliptical orbits",
+            "vis-viva speed and orbital energy",
+            "periapsis and apoapsis",
+            "escape speed and transfers",
+          ]}
+        />
 
         <JourneyNav current="experiment" />
       </div>

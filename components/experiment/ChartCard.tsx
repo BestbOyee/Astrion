@@ -31,7 +31,9 @@ export function ChartCard({
         <p className="mt-1.5 text-sm leading-6 text-mist">{description}</p>
       </figcaption>
 
-      <div className="mt-4 min-w-0">{children}</div>
+      <div className="mt-4 min-w-0" aria-hidden="true">
+        {children}
+      </div>
 
       {note ? (
         <p className="mt-2 text-[11px] leading-5 text-dim">{note}</p>

@@ -21,6 +21,8 @@ export interface UseLessonClockOptions {
   timeScale?: number;
   /** How often React state refreshes with the simulated time. Defaults to 100 ms. */
   intervalMs?: number;
+  /** False pauses the clock while its visualization is offscreen or the tab is hidden. */
+  active?: boolean;
 }
 
 /**
@@ -33,6 +35,7 @@ export interface UseLessonClockOptions {
 export function useLessonClock({
   timeScale = 60,
   intervalMs = 100,
+  active = true,
 }: UseLessonClockOptions = {}): LessonClock {
   const timeRef = useRef(0);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -41,7 +44,7 @@ export function useLessonClock({
   const resolvedInterval = Math.max(MIN_UPDATE_INTERVAL_MS, intervalMs);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !active) return;
 
     let frameId = 0;
     let lastFrameTime = performance.now();
@@ -65,7 +68,7 @@ export function useLessonClock({
 
     frameId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frameId);
-  }, [playing, timeScale, resolvedInterval]);
+  }, [playing, active, timeScale, resolvedInterval]);
 
   const togglePlaying = useCallback(() => {
     setPlaying((value) => !value);

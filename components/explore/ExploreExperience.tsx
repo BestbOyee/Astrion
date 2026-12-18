@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { REFERENCE_MISSION, REFERENCE_ORBIT } from "@/content/referenceMission";
 import {
   EXPLORE_SATELLITES,
@@ -9,6 +9,7 @@ import {
 } from "@/content/exploreSatellites";
 import { stateAtTime } from "@/modules/orbits";
 import { useOrbitSimulation } from "@/lib/hooks/useOrbitSimulation";
+import { useSceneVisibility } from "@/lib/hooks/useSceneVisibility";
 import { useWebGL2Support } from "@/lib/hooks/useWebGL2Support";
 import { WebGLBoundary } from "@/components/3d/WebGLBoundary";
 import { Button } from "@/components/ui/Button";
@@ -36,13 +37,21 @@ type ViewportMode = "checking" | "3d" | "fallback";
 const SPINNER_CLASSES =
   "h-3.5 w-3.5 animate-spin rounded-full border border-line-strong border-t-signal";
 
-export function ExploreExperience() {
+export function ExploreExperience({
+  initialSelectedId = null,
+}: {
+  initialSelectedId?: string | null;
+}) {
   const webglSupported = useWebGL2Support();
   const [forceFallback, setForceFallback] = useState(false);
   const [userViewMode, setUserViewMode] = useState<"2d" | "3d">("3d");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(
+    initialSelectedId,
+  );
   const [sceneReady, setSceneReady] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const viewportVisible = useSceneVisibility(viewportRef);
 
   const canUse3D = webglSupported === true && !forceFallback;
   const mode: ViewportMode =
@@ -67,6 +76,7 @@ export function ExploreExperience() {
     orbit: REFERENCE_ORBIT,
     initialTimeScale: 60,
     telemetryIntervalMs: 100,
+    active: viewportVisible,
   });
 
   const activeSatellite = getExploreSatellite(selectedId);
@@ -116,7 +126,10 @@ export function ExploreExperience() {
     <section aria-label="Earth orbit viewport" className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px] xl:gap-6">
       <div className="min-w-0">
         <div className="overflow-hidden surface-card">
-          <div className="space-backdrop relative h-[430px] overflow-hidden sm:h-[520px] lg:h-[590px] xl:h-[630px]">
+          <div
+            ref={viewportRef}
+            className="space-backdrop relative h-[430px] overflow-hidden sm:h-[520px] lg:h-[590px] xl:h-[630px]"
+          >
             {mode === "checking" ? (
               <div className="absolute inset-0 flex items-center justify-center">
                 <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
@@ -146,7 +159,7 @@ export function ExploreExperience() {
                 <OrbitalViewport
                   satellites={EXPLORE_SATELLITES}
                   simulationTimeRef={timeRef}
-                  playing={playing}
+                  playing={playing && viewportVisible}
                   selectedId={selectedId}
                   onSelect={handleSelectSatellite}
                   resetSignal={resetSignal}

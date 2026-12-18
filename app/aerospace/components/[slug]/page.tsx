@@ -300,7 +300,7 @@ export default async function AerospaceComponentPage({
                   <a
                     href={source.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="group inline-flex items-start gap-1.5 text-sm font-medium text-frost transition-colors hover:text-signal"
                   >
                     <span>{source.title}</span>

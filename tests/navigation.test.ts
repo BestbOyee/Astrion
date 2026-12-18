@@ -47,6 +47,17 @@ describe("primary navigation groups", () => {
       false,
     );
     expect(isToolActive("/learn/orbit-planes", "/learn")).toBe(true);
+    expect(isToolActive("/learn/pathways", "/learn")).toBe(false);
+    expect(isToolActive("/learn/pathways/designing-an-orbit", "/learn")).toBe(
+      false,
+    );
+    expect(isToolActive("/learn/pathways", "/learn/pathways")).toBe(true);
+    expect(
+      isToolActive("/learn/pathways/designing-an-orbit", "/learn/pathways"),
+    ).toBe(true);
+    expect(isToolActive("/learn/orbit-planes", "/learn/pathways")).toBe(
+      false,
+    );
     expect(isToolActive("/aerospace/objects/iss", "/aerospace")).toBe(true);
     expect(
       isToolActive(

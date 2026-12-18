@@ -29,7 +29,8 @@ export function HomeHero() {
 
             <p className="mt-5 max-w-xl text-base leading-7 text-mist sm:text-[17px] sm:leading-8">
               Discover spacecraft, investigate orbital mechanics, and learn
-              aerospace engineering through interactive experiences.
+              aerospace engineering through interactive experiences. Free, no
+              account, and built for ordinary school laptops and phones.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -57,7 +58,7 @@ export function HomeHero() {
             </div>
 
             <p className="mt-4 font-mono text-[11px] tracking-[0.02em] text-dim">
-              No account needed · Works on any device
+              No account needed · 2D alternative for every 3D view
             </p>
           </div>
 

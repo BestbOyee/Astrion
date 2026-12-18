@@ -23,7 +23,10 @@ const OrbitalLabScene = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full items-center justify-center">
+      <div
+        role="status"
+        className="flex h-full w-full items-center justify-center"
+      >
         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
           Loading 3D view…
         </span>

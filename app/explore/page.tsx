@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ExploreExperience } from "@/components/explore/ExploreExperience";
 import { JourneyNav } from "@/components/journey/JourneyNav";
 import { Badge } from "@/components/ui/Badge";
+import { resolveExploreSatelliteId } from "@/lib/pathwayLinks";
 
 export const metadata: Metadata = {
   title: "Explore Earth orbit",
@@ -9,7 +11,21 @@ export const metadata: Metadata = {
     "Explore a 3D Earth with the ASTRION-1 reference satellite and four real satellites on documented circular model orbits.",
 };
 
-export default function ExplorePage() {
+async function ExploreWithSelection({
+  searchParams,
+}: {
+  searchParams: Promise<{ satellite?: string | string[] }>;
+}) {
+  const query = await searchParams;
+  const initialSelectedId = resolveExploreSatelliteId(query.satellite);
+  return <ExploreExperience initialSelectedId={initialSelectedId} />;
+}
+
+export default function ExplorePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ satellite?: string | string[] }>;
+}) {
   return (
     <div className="page-glow border-b border-line/60">
       <div className="page-shell">
@@ -47,7 +63,15 @@ export default function ExplorePage() {
           </div>
         </header>
 
-        <ExploreExperience />
+        <Suspense
+          fallback={
+            <p role="status" className="surface-card p-5 text-sm text-mist">
+              Loading the Earth orbit viewport…
+            </p>
+          }
+        >
+          <ExploreWithSelection searchParams={searchParams} />
+        </Suspense>
 
         <JourneyNav current="explore" />
       </div>

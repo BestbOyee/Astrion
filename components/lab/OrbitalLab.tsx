@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import {
   ChevronDownIcon,
@@ -15,7 +15,9 @@ import {
   type GuidedExperiment,
 } from "@/content/orbitalLab";
 import { useLabClock } from "@/lib/hooks/useLabClock";
+import { useSceneVisibility } from "@/lib/hooks/useSceneVisibility";
 import { formatElapsed, formatFixed, formatNumber } from "@/lib/format";
+import { getPathwayById } from "@/content/pathways";
 import { describeOrbitChange } from "@/lib/orbitalLab";
 import type { BoundOrbit } from "@/modules/orbital-mechanics";
 import {
@@ -96,6 +98,11 @@ function LabDisclosure({
 
 function NextStepLinks({ orbit }: { orbit: BoundOrbit }) {
   const isCircular = orbit.classification === "circular";
+  const pathway = getPathwayById(
+    isCircular
+      ? "understanding-orbital-mechanics"
+      : "elliptical-orbits-and-energy",
+  );
   return (
     <details className="group surface-card">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-xs font-medium text-mist transition-colors hover:bg-white/[0.025] hover:text-frost sm:px-5">
@@ -124,8 +131,27 @@ function NextStepLinks({ orbit }: { orbit: BoundOrbit }) {
               </>
             )}
           </li>
+          {pathway ? (
+            <li>
+              <Link
+                href={`/learn/pathways/${pathway.slug}`}
+                className={TEXT_LINK}
+              >
+                Follow the {pathway.title} pathway
+              </Link>{" "}
+              to connect this lab to a lesson, a real spacecraft or mission, and
+              an engineering application.
+            </li>
+          ) : null}
           <li>
-            <Link href="#lab-maneuvers" className={TEXT_LINK}>
+            <Link
+              href="#lab-maneuvers"
+              onClick={() => {
+                const panel = document.getElementById("lab-maneuvers");
+                if (panel instanceof HTMLDetailsElement) panel.open = true;
+              }}
+              className={TEXT_LINK}
+            >
               Open the maneuver planner section
             </Link>{" "}
             to compare Hohmann and bi-elliptic transfers from this periapsis
@@ -146,19 +172,36 @@ function NextStepLinks({ orbit }: { orbit: BoundOrbit }) {
 
 export function OrbitalLab({
   transfer = null,
+  initialExperimentId = null,
 }: {
   transfer?: MissionLabTransfer | null;
+  initialExperimentId?: string | null;
 }) {
+  const initialExperiment = useMemo(
+    () =>
+      GUIDED_EXPERIMENTS.find(
+        (experiment) => experiment.id === initialExperimentId,
+      ) ?? null,
+    [initialExperimentId],
+  );
   const lab = useOrbitalLab(
-    transfer
+    initialExperiment
       ? {
-          params: transfer.params,
+          params: initialExperiment.setup,
           change: {
-            kind: "mission",
-            label: `${transfer.missionName}: published ${formatNumber(transfer.publishedAltitudeKm, 0)} km altitude`,
+            kind: "experiment",
+            label: initialExperiment.setupLabel,
           },
         }
-      : undefined,
+      : transfer
+        ? {
+            params: transfer.params,
+            change: {
+              kind: "mission",
+              label: `${transfer.missionName}: published ${formatNumber(transfer.publishedAltitudeKm, 0)} km altitude`,
+            },
+          }
+        : undefined,
   );
   const {
     orbit,
@@ -179,11 +222,14 @@ export function OrbitalLab({
     resetAll,
   } = lab;
 
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const viewportVisible = useSceneVisibility(viewportRef);
   const clock = useLabClock({
     orbit,
     initialTimeScale: LAB_SIM_SPEED_LIMITS.defaultValue,
     minTimeScale: LAB_SIM_SPEED_LIMITS.min,
     maxTimeScale: LAB_SIM_SPEED_LIMITS.max,
+    active: viewportVisible,
   });
   const {
     timeRef,
@@ -241,6 +287,11 @@ export function OrbitalLab({
 
   return (
     <div className="space-y-10 lg:space-y-12">
+      <p className="sr-only" role="status" aria-live="polite">
+        {hasErrors
+          ? "Some inputs are invalid. Calculated results keep the last valid orbit."
+          : `Calculated ${orbit.classification} orbit: periapsis altitude ${formatNumber(orbit.periapsisAltitudeM / 1000, 0)} kilometres, eccentricity ${formatFixed(orbit.eccentricity, 3)}, orbital period ${formatNumber(orbit.periodSeconds / 60, 1)} minutes.`}
+      </p>
       {transfer ? (
         <section
           aria-labelledby="lab-transfer-heading"
@@ -309,12 +360,15 @@ export function OrbitalLab({
             aria-label="Orbit visualization and simulation controls"
             className="overflow-hidden surface-card"
           >
-            <div className="space-backdrop relative h-[340px] overflow-hidden sm:h-[440px] xl:h-[560px]">
+            <div
+              ref={viewportRef}
+              className="space-backdrop relative h-[340px] overflow-hidden sm:h-[440px] xl:h-[560px]"
+            >
               <OrbitLabViewport
                 orbit={orbit}
                 telemetry={telemetry}
                 simulationTimeRef={timeRef}
-                playing={playing}
+                playing={playing && viewportVisible}
                 invalidateSignal={revision}
                 settings={viewSettings}
                 maneuverPlan={
@@ -469,6 +523,7 @@ export function OrbitalLab({
           experiments={GUIDED_EXPERIMENTS}
           lab={lab}
           onLoadSetup={handleLoadExperiment}
+          initialActiveId={initialExperiment?.id ?? null}
         />
       </section>
 

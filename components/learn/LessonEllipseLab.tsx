@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { EllipticalOrbitSchematic } from "@/components/orbits/EllipticalOrbitSchematic";
 import {
   EARTH_MEAN_RADIUS_KM,
@@ -12,6 +12,7 @@ import {
 } from "@/modules/orbits";
 import { formatFixed, formatNumber, formatPeriodMinutes } from "@/lib/format";
 import { useLessonClock } from "@/lib/hooks/useLessonClock";
+import { useSceneVisibility } from "@/lib/hooks/useSceneVisibility";
 import { cn } from "@/lib/cn";
 import { LessonSceneShell } from "./LessonSceneShell";
 import { LiveEquation } from "./LiveEquation";
@@ -97,8 +98,16 @@ export function LessonEllipseLab() {
     [design.perigeeAltitudeKm],
   );
 
+  const labRef = useRef<HTMLElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const labVisible = useSceneVisibility(labRef);
+  const sceneVisible = useSceneVisibility(sceneRef);
   const { timeRef, elapsedSeconds, playing, togglePlaying, reset } =
-    useLessonClock({ timeScale: orbit.periodSeconds / 24, intervalMs: 80 });
+    useLessonClock({
+      timeScale: orbit.periodSeconds / 24,
+      intervalMs: 80,
+      active: labVisible,
+    });
 
   const satellitePoint = ellipsePositionAtTime(orbit, elapsedSeconds);
   const satelliteRadius = Math.min(
@@ -124,6 +133,7 @@ export function LessonEllipseLab() {
 
   return (
     <section
+      ref={labRef}
       aria-labelledby={`${uid}-title`}
       className="surface-card p-5 sm:p-6"
     >
@@ -246,15 +256,16 @@ export function LessonEllipseLab() {
       </div>
 
       <LessonSceneShell
+        containerRef={sceneRef}
         scene={
           <LessonEllipseScene
             orbit={orbit}
             simulationTimeRef={timeRef}
-            playing={playing}
+            playing={playing && sceneVisible}
             invalidateSignal={elapsedSeconds}
           />
         }
-        playing={playing}
+        playing={playing && sceneVisible}
         onTogglePlay={togglePlaying}
         onReset={reset}
         elapsedSeconds={elapsedSeconds}

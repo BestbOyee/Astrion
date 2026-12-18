@@ -28,6 +28,8 @@ export interface UseOrbitSimulationOptions {
   telemetryIntervalMs?: number;
   /** Run after hydration unless the user prefers reduced motion. */
   autoPlay?: boolean;
+  /** False pauses the clock while its visualization is offscreen or the tab is hidden. */
+  active?: boolean;
 }
 
 export interface OrbitSimulation {
@@ -80,6 +82,7 @@ export function useOrbitSimulation({
   initialTimeSeconds = 0,
   telemetryIntervalMs = 100,
   autoPlay = true,
+  active = true,
 }: UseOrbitSimulationOptions): OrbitSimulation {
   const safeInitialTime =
     Number.isFinite(initialTimeSeconds) && initialTimeSeconds > 0
@@ -125,9 +128,9 @@ export function useOrbitSimulation({
     return () => query.removeEventListener("change", handleChange);
   }, [orbit]);
 
-  // Advance simulated time while playing.
+  // Advance simulated time only while playing and visible.
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !active) return;
 
     let frameId = 0;
     let lastFrameTime = performance.now();
@@ -151,7 +154,7 @@ export function useOrbitSimulation({
 
     frameId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frameId);
-  }, [playing, timeScale, intervalMs, orbit]);
+  }, [playing, active, timeScale, intervalMs, orbit]);
 
   const togglePlaying = useCallback(() => {
     const nextPlaying = !playing;

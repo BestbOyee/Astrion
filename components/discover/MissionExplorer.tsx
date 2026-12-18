@@ -406,7 +406,7 @@ export function MissionExplorer() {
                               <a
                                 href={source.url}
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                                 className="inline-flex items-start gap-1.5 rounded-sm text-xs font-medium leading-5 text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
                               >
                                 <span>

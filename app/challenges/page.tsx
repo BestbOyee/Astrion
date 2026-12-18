@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { POLAR_OBSERVER_CHALLENGE } from "@/content/challenges";
 import { ChallengeDesigner } from "@/components/challenges/ChallengeDesigner";
 import { Badge } from "@/components/ui/Badge";
-import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import { buttonClasses } from "@/components/ui/Button";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
+import { resolvePathwayStepContext } from "@/lib/pathwayLinks";
 
 export const metadata: Metadata = {
   title: "Polar climate observer challenge",
@@ -18,7 +21,27 @@ const MODEL_POINTS = [
   "This is a simplified educational design check. Real missions also study drag, Earth's oblateness (J2), power, thermal limits, launch, and communications.",
 ] as const;
 
-export default function ChallengesPage() {
+async function ChallengeWithPathway({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    pathway?: string | string[];
+    step?: string | string[];
+  }>;
+}) {
+  const query = await searchParams;
+  const pathwayContext = resolvePathwayStepContext(query.pathway, query.step);
+  return <ChallengeDesigner pathwayContext={pathwayContext} />;
+}
+
+export default function ChallengesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    pathway?: string | string[];
+    step?: string | string[];
+  }>;
+}) {
   return (
     <div className="page-glow border-b border-line/60">
       <div className="page-shell">
@@ -53,11 +76,46 @@ export default function ChallengesPage() {
           <div className="flex max-w-lg flex-col items-start gap-2 lg:items-end lg:text-right">
             <Badge tone="signal">4 mission requirements</Badge>
             <p className="text-xs leading-5 text-dim">
-              Calculated margins update as you move the sliders. Nothing is
-              saved.
+              Calculated margins update as you move the sliders. The design is
+              not saved; pathway completion is stored locally when you arrive
+              from Designing an Orbit.
             </p>
           </div>
         </header>
+
+        <section
+          aria-labelledby="challenge-pathway-heading"
+          className="mb-6 flex flex-col gap-4 rounded-2xl border border-signal/25 bg-signal/[0.045] p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6"
+        >
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal">
+              Guided pathway · Step 05
+            </p>
+            <h2
+              id="challenge-pathway-heading"
+              className="mt-2 text-lg font-semibold tracking-[-0.015em] text-frost"
+            >
+              This brief is the final step of Designing an Orbit
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-mist">
+              Practice inclination and ground tracks in Lesson 02 and the
+              Landsat 9 lab, then return here to apply them. Meet all four
+              requirements to complete this step automatically. Pathway
+              progress stays in this browser.
+            </p>
+          </div>
+          <Link
+            href="/learn/pathways/designing-an-orbit#step-apply"
+            className={buttonClasses({
+              variant: "secondary",
+              size: "sm",
+              className: "mt-1 shrink-0 self-start sm:mt-0 sm:self-center",
+            })}
+          >
+            Open the pathway
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </section>
 
         <div className="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <section
@@ -100,7 +158,15 @@ export default function ChallengesPage() {
           </section>
         </div>
 
-        <ChallengeDesigner />
+        <Suspense
+          fallback={
+            <p role="status" className="surface-card p-5 text-sm text-mist">
+              Loading the challenge workspace…
+            </p>
+          }
+        >
+          <ChallengeWithPathway searchParams={searchParams} />
+        </Suspense>
 
         <section
           aria-labelledby="approach-heading"
@@ -164,6 +230,13 @@ export default function ChallengesPage() {
               className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
             >
               Review orbit planes and ground tracks
+              <ArrowUpRightIcon className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/learn"
+              className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-mist transition-colors hover:text-frost"
+            >
+              Review altitude and period in Lesson 01
               <ArrowUpRightIcon className="h-4 w-4" />
             </Link>
             <Link

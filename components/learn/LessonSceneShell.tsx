@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import { WebGLBoundary } from "@/components/3d/WebGLBoundary";
 import { useWebGL2Support } from "@/lib/hooks/useWebGL2Support";
 import { formatElapsed } from "@/lib/format";
@@ -20,6 +20,8 @@ interface LessonSceneShellProps {
   legend?: ReactNode;
   /** Text shown in place of the 3D scene when WebGL 2 is not available. */
   fallbackNote: string;
+  /** Optional ref used by the parent to pause its clock when the scene is offscreen. */
+  containerRef?: RefObject<HTMLDivElement | null>;
 }
 
 /**
@@ -36,6 +38,7 @@ export function LessonSceneShell({
   caption,
   legend,
   fallbackNote,
+  containerRef,
 }: LessonSceneShellProps) {
   const webglSupported = useWebGL2Support();
   const [failed, setFailed] = useState(false);
@@ -86,7 +89,10 @@ export function LessonSceneShell({
         </div>
       </div>
 
-      <div className="space-backdrop relative h-[320px] overflow-hidden sm:h-[380px]">
+      <div
+        ref={containerRef}
+        className="space-backdrop relative h-[320px] overflow-hidden sm:h-[380px]"
+      >
         {canUse3D ? (
           <WebGLBoundary
             onError={() => setFailed(true)}

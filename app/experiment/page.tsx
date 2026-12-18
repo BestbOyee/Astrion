@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ExperimentExperience } from "@/components/experiment/ExperimentExperience";
 import { JourneyNav } from "@/components/journey/JourneyNav";
+import { PathwayConnections } from "@/components/pathways/PathwayConnections";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { getCircularMissionTransfer } from "@/lib/missionTransfer";
@@ -93,6 +94,20 @@ export default function ExperimentPage({
             <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
+
+        <PathwayConnections
+          pathwayIds={[
+            "understanding-orbital-mechanics",
+            "designing-an-orbit",
+            "elliptical-orbits-and-energy",
+          ]}
+          concepts={[
+            "circular orbits and altitude",
+            "inclination and orbit planes",
+            "ground tracks and Earth's rotation",
+            "eccentricity and transfer ellipses",
+          ]}
+        />
 
         <JourneyNav current="experiment" />
       </div>

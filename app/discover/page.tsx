@@ -170,7 +170,7 @@ export default function DiscoverPage() {
                     <a
                       href={dataset.url}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className={buttonClasses({ variant: "secondary", size: "sm" })}
                     >
                       {dataset.linkLabel}
@@ -255,6 +255,23 @@ export default function DiscoverPage() {
                   Open the circular orbit lab
                 </Link>
               </div>
+              <p className="mt-4 text-xs leading-5 text-mist">
+                Want the full sequence? Follow the{" "}
+                <Link
+                  href="/learn/pathways/designing-an-orbit"
+                  className="rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+                >
+                  Designing an Orbit
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/learn/pathways/understanding-orbital-mechanics"
+                  className="rounded-sm font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:text-signal-strong hover:decoration-signal"
+                >
+                  Understanding Orbital Mechanics
+                </Link>{" "}
+                pathway.
+              </p>
               <p className="mt-4 text-xs leading-5 text-dim">
                 ASTRION is an independent education project. It summarizes
                 public mission pages and links to official sources; it is not

@@ -238,7 +238,7 @@ export const GUIDED_EXPERIMENTS: readonly GuidedExperiment[] = [
       "At a fixed periapsis radius, circular speed v_c = √(μ/r_p) is the minimum speed for a bound orbit with a periapsis at that point. Speeds between v_c and escape speed v_esc = √(2μ/r_p) = √2·v_c produce ellipses with periapsis at that point. Raising periapsis speed increases eccentricity, e = v_p²·r_p/μ − 1, stretches apoapsis r_a = a(1 + e), raises semi-major axis and period, and raises specific energy ε = v²/2 − μ/r toward zero. Angular momentum is conserved, so speed falls as radius grows and reaches its minimum at apoapsis. At v_esc, ε = 0 and the orbit is no longer bound; the lab does not simulate escape trajectories.",
     resultsAndInterpretation: [
       "At Earth with a 420 km periapsis, circular speed is 7.661 km/s and escape speed is 10.835 km/s.",
-      "Raising speed from 7.661 to 9.383 km/s gives e ≈ 0.50. Apoapsis moves to about 14,002 km altitude and the period grows from 92.8 min to 262.5 min.",
+      "Raising speed from 7.661 to 9.383 km/s gives e ≈ 0.50. Apoapsis moves to about 14,000 km altitude and the period grows from 92.8 min to 262.5 min.",
       "A speed of 10.0 km/s gives e ≈ 0.70, so the same extra speed near circular produces a much larger shape change than near escape.",
       "Specific energy starts at −29.35 MJ/kg for the circular orbit and becomes less negative as speed rises; it reaches zero at escape speed.",
       "The orbit stays bound below escape speed: fast at periapsis and slow at apoapsis, as the speed graph shows.",
